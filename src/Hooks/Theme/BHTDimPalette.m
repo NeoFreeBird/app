@@ -1,5 +1,6 @@
 #import "BHTDimPalette.h"
 #import "../HookHelpers.h"
+#import "LiquidGlass.h"
 
 BOOL BHTDimPaletteHasRendered(void) {
     return BHTDimPaletteDidRender;
@@ -866,6 +867,10 @@ static void BHTRefreshDimView(UIView* view, UITraitCollection* traits) {
     });
 
     BHTRefreshDimBackgroundAs(view, traits ?: view.traitCollection);
+    Class glassButtonClass = NSClassFromString(@"XDSButton");
+    if (glassButtonClass && [view isKindOfClass:glassButtonClass]) {
+        BHTRefreshDimGlassButtonLabels((UIControl*)view);
+    }
     if (barClass && [view isKindOfClass:barClass]) {
         BHTApplyDimBarBackground(view);
     } else if (solidClass && [view isKindOfClass:solidClass]) {

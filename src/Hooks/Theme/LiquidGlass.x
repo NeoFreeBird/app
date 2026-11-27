@@ -45,6 +45,33 @@
 
 %end
 
+%hook XDSButton
+
+- (void)layoutSubviews {
+    %orig;
+    BHTUpdateNavigationGlassButton((UIView*)self);
+    BHTRefreshDimGlassButtonLabels((UIControl*)self);
+}
+
+- (void)didMoveToWindow {
+    %orig;
+    BHTUpdateNavigationGlassButton((UIView*)self);
+    BHTRefreshDimGlassButtonLabels((UIControl*)self);
+}
+
+- (void)traitCollectionDidChange:(UITraitCollection*)previousTraits {
+    %orig;
+    BHTUpdateNavigationGlassButton((UIView*)self);
+    BHTRefreshDimGlassButtonLabels((UIControl*)self);
+}
+
+- (void)setEnabled:(BOOL)enabled {
+    %orig(enabled);
+    BHTRefreshDimGlassButtonLabels((UIControl*)self);
+}
+
+%end
+
 %hook T1TabBarViewController
 
 // The scroll-driven hide only reaches the tab bar as a collapse ratio, so
