@@ -6,3 +6,6 @@ BOOL BHTIsGlassIcon(UIImageView* icon);
 void BHTApplyGlassTabLabels(UIView* bar);
 void BHTApplyGlassTabAccent(UIView* item);
 void BHTLayoutGlassTabItem(UIView* item);
+
+void BHTUpdateNavigationGlassButton(UIView* button);
+void BHTRefreshDimGlassButtonLabels(UIControl* button);

@@ -259,6 +259,78 @@ void BHTApplyGlassTabAccent(UIView* item) {
     if (![imageView.tintColor isEqual:tint]) imageView.tintColor = tint;
 }
 
+// XDSButton's slots can sit alongside the material rather than inside it.
+static UIView* BHTGlassButtonSlots(UIView* button) {
+    if (![objectIvar(button, "glassView") isKindOfClass:NSClassFromString(@"XDSGlass")]) return nil;
+    UIView* slots = objectIvar(button, "slotsContainer");
+    return [slots isKindOfClass:UIView.class] && [slots isDescendantOfView:button] ? slots : nil;
+}
+
+static BOOL BHTDimGlassCanBrightenLabel(UILabel* label) {
+    return label.enabled && label.tintAdjustmentMode != UIViewTintAdjustmentModeDimmed;
+}
+
+static BOOL BHTGlassLabelHasUniformColor(UILabel* label, UIColor* color) {
+    NSAttributedString* text = label.attributedText;
+    if (!text.length) return YES;
+    NSRange range;
+    UIColor* attribute = [text attribute:NSForegroundColorAttributeName
+                                 atIndex:0
+                   longestEffectiveRange:&range
+                                 inRange:NSMakeRange(0, text.length)];
+    return range.length == text.length && (!attribute || [attribute isEqual:color]);
+}
+
+static char BHTGlassButtonLabelColorsKey;
+
+void BHTRefreshDimGlassButtonLabels(UIControl* button) {
+    if (!NSClassFromString(@"UIGlassEffect")) return;
+
+    NSMapTable<UILabel*, UIColor*>* originals = objc_getAssociatedObject(button, &BHTGlassButtonLabelColorsKey);
+    UITraitCollection* traits = button.window.traitCollection;
+    BOOL enabled = traits.userInterfaceStyle == UIUserInterfaceStyleDark && button.enabled &&
+                   NFBLiquidGlassEnabled() && BHTDimThemeEnabled();
+    UIView* slots = enabled ? BHTGlassButtonSlots(button) : nil;
+    if (!slots && !originals.count) return;
+
+    UIColor* white = UIColor.whiteColor;
+
+    // Restore labels when a button changes material or the app replaces its slots.
+    for (UILabel* label in originals.keyEnumerator.allObjects) {
+        if (slots && [label isDescendantOfView:slots] && BHTDimGlassCanBrightenLabel(label)) continue;
+        if (label.textColor == white && BHTGlassLabelHasUniformColor(label, white)) {
+            label.textColor = [originals objectForKey:label];
+        }
+        [originals removeObjectForKey:label];
+    }
+
+    NSMutableArray<UIView*>* pending = [slots.subviews mutableCopy];
+    while (pending.count) {
+        UIView* view = pending.lastObject;
+        [pending removeLastObject];
+        if ([view isKindOfClass:UIControl.class]) continue;
+        if (![view isKindOfClass:UILabel.class]) {
+            [pending addObjectsFromArray:view.subviews];
+            continue;
+        }
+
+        UILabel* label = (UILabel*)view;
+        UIColor* color = label.textColor;
+        if (color == white || !BHTDimGlassCanBrightenLabel(label)) continue;
+        [originals removeObjectForKey:label];
+        if (!BHTColorIsCloseToWhite([color resolvedColorWithTraitCollection:traits]) ||
+            !BHTGlassLabelHasUniformColor(label, color)) continue;
+
+        if (!originals) {
+            originals = [NSMapTable weakToStrongObjectsMapTable];
+            objc_setAssociatedObject(button, &BHTGlassButtonLabelColorsKey, originals,
+                                     OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+        }
+        [originals setObject:color forKey:label];
+        label.textColor = white;
+    }
+}
+
 BOOL BHTIsGlassIcon(UIImageView* icon) {
     Class glassClass = NSClassFromString(@"XDSGlass");
     Class containerClass = NSClassFromString(@"XDSGlassContainer");
@@ -284,5 +356,80 @@ void BHTRefreshLiquidGlassForView(UIView* view) {
             BHTUpdateDimGlass(parent);
             break;
         }
+    }
+}
+
+// Keep the app's glass configuration so it can be restored after a theme change.
+@interface BHTNavigationGlassEffect : NSObject
+@property (nonatomic, weak) UIVisualEffectView* view;
+@property (nonatomic, strong) UIVisualEffect* original;
+@property (nonatomic, strong) UIVisualEffect* applied;
+@end
+@implementation BHTNavigationGlassEffect
+@end
+
+static char BHTNavigationGlassEffectKey;
+
+static BOOL BHTGlassButtonInNavigation(UIView* button) {
+    Class containerClass = NSClassFromString(@"XDSGlassContainer");
+    Class navigationClass = NSClassFromString(@"XNAVNavigationController");
+    if (!containerClass || !navigationClass) return NO;
+    BOOL containerFound = NO;
+    BOOL navigationFound = NO;
+    for (UIResponder* responder = button; responder; responder = responder.nextResponder) {
+        if ([responder isKindOfClass:containerClass]) containerFound = YES;
+        if ([responder isKindOfClass:navigationClass]) navigationFound = YES;
+    }
+    return containerFound && navigationFound;
+}
+
+void BHTUpdateNavigationGlassButton(UIView* button) {
+    BHTNavigationGlassEffect* state = objc_getAssociatedObject(button, &BHTNavigationGlassEffectKey);
+    UIView* glass = objectIvar(button, "glassView");
+    Class glassClass = NSClassFromString(@"XDSGlass");
+    BOOL enabled = button.window && [glass isKindOfClass:glassClass] &&
+                   NFBLiquidGlassEnabled() && BHTDimThemeEnabled() &&
+                   button.traitCollection.userInterfaceStyle == UIUserInterfaceStyleDark &&
+                   BHTGlassButtonInNavigation(button);
+    UIVisualEffectView* effectView = nil;
+    if (enabled && [glass respondsToSelector:@selector(contentView)]) {
+        UIView* host = ((id (*)(id, SEL))objc_msgSend)(glass, @selector(contentView));
+        UIView* parent = host.superview;
+        // The existing foreground fix can move the host out of the effect view.
+        if (parent == glass) {
+            BHTDimGlassPlacement* placement = objc_getAssociatedObject(glass, &BHTDimGlassPlacementKey);
+            parent = placement.originalParent;
+        }
+        if ([parent.superview isKindOfClass:UIVisualEffectView.class]) {
+            UIVisualEffectView* candidate = (UIVisualEffectView*)parent.superview;
+            if (parent == candidate.contentView &&
+                [candidate.effect isKindOfClass:NSClassFromString(@"UIGlassEffect")]) effectView = candidate;
+        }
+    }
+    if (state && (!effectView || state.view != effectView || ![state.view.effect isEqual:state.applied])) {
+        if (state.view && [state.view.effect isEqual:state.applied]) state.view.effect = state.original;
+        objc_setAssociatedObject(button, &BHTNavigationGlassEffectKey, nil, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+        state = nil;
+    }
+    if (!effectView || state) return;
+    if (@available(iOS 26.0, *)) {
+        UIGlassEffect* original = (UIGlassEffect*)effectView.effect;
+        UIGlassEffect* adjusted = [original copy];
+        UIColor* tint = original.tintColor;
+        CGFloat r = 0, g = 0, b = 0, a = 0;
+        UIColor* resolved = [tint resolvedColorWithTraitCollection:button.traitCollection];
+        if (resolved && ![resolved getRed:&r green:&g blue:&b alpha:&a]) return;
+        // Keep the hue of app-provided tints while lowering their brightness.
+        adjusted.tintColor = tint ? [UIColor colorWithRed:r * 0.72
+                                                    green:g * 0.72
+                                                     blue:b * 0.72
+                                                    alpha:a]
+                                  : [UIColor colorWithWhite:0 alpha:0.28];
+        state = [BHTNavigationGlassEffect new];
+        state.view = effectView;
+        state.original = original;
+        effectView.effect = adjusted;
+        state.applied = effectView.effect;
+        objc_setAssociatedObject(button, &BHTNavigationGlassEffectKey, state, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
     }
 }
