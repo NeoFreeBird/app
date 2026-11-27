@@ -1,0 +1,8 @@
+#import <UIKit/UIKit.h>
+
+void BHTUpdateDimGlass(UIView* glass);
+void BHTRefreshLiquidGlassForView(UIView* view);
+BOOL BHTIsGlassIcon(UIImageView* icon);
+void BHTApplyGlassTabLabels(UIView* bar);
+void BHTApplyGlassTabAccent(UIView* item);
+void BHTLayoutGlassTabItem(UIView* item);
