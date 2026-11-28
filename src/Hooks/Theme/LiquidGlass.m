@@ -3,6 +3,15 @@
 #import "../HookHelpers.h"
 #import "ThemeColor/Palette.h"
 
+// Nested UIKit calls during button configuration should see the native Dark colors.
+static __thread NSUInteger BHTGlassButtonColorDepth;
+
+void BHTBeginGlassButtonColors(void) { BHTGlassButtonColorDepth++; }
+void BHTEndGlassButtonColors(void) { if (BHTGlassButtonColorDepth) BHTGlassButtonColorDepth--; }
+BOOL BHTGlassButtonUsesNativeColors(void) {
+    return BHTGlassButtonColorDepth && NFBLiquidGlassEnabled() && BHTDimThemeEnabled();
+}
+
 static UIView* BHTGlassAncestorOfClass(UIView* view, Class ancestorClass) {
     for (UIView* ancestor = view.superview; ancestor; ancestor = ancestor.superview) {
         if ([ancestor isKindOfClass:ancestorClass]) return ancestor;
@@ -259,9 +268,14 @@ void BHTApplyGlassTabAccent(UIView* item) {
     if (![imageView.tintColor isEqual:tint]) imageView.tintColor = tint;
 }
 
-// XDSButton's slots can sit alongside the material rather than inside it.
 static UIView* BHTGlassButtonSlots(UIView* button) {
-    if (![objectIvar(button, "glassView") isKindOfClass:NSClassFromString(@"XDSGlass")]) return nil;
+    Class glassClass = NSClassFromString(@"XDSGlass");
+    if (!glassClass) return nil;
+    UIView* glass = objectIvar(button, "glassView");
+    if (![glass isKindOfClass:glassClass]) {
+        glass = BHTGlassAncestorOfClass(button, glassClass);
+    }
+    if (!glass) return nil;
     UIView* slots = objectIvar(button, "slotsContainer");
     return [slots isKindOfClass:UIView.class] && [slots isDescendantOfView:button] ? slots : nil;
 }
@@ -331,22 +345,45 @@ void BHTRefreshDimGlassButtonLabels(UIControl* button) {
     }
 }
 
+void BHTRefreshDimGlassLabelForConfiguration(UILabel* label) {
+    static __thread BOOL refreshing;
+    if (refreshing || !label.window ||
+        label.window.traitCollection.userInterfaceStyle != UIUserInterfaceStyleDark) return;
+
+    Class buttonClass = NSClassFromString(@"XDSButton");
+    if (!buttonClass) return;
+    for (UIView* parent = label.superview; parent; parent = parent.superview) {
+        if ([parent isKindOfClass:UIControl.class] && ![parent isKindOfClass:buttonClass]) return;
+        if (![parent isKindOfClass:buttonClass]) continue;
+        UIView* slots = BHTGlassButtonSlots(parent);
+        if (slots && [label isDescendantOfView:slots] && BHTDimThemeEnabled() &&
+            NFBLiquidGlassEnabled()) {
+            refreshing = YES;
+            BHTRefreshDimGlassButtonLabels((UIControl*)parent);
+            refreshing = NO;
+        }
+        return;
+    }
+}
+
 BOOL BHTIsGlassIcon(UIImageView* icon) {
     Class glassClass = NSClassFromString(@"XDSGlass");
     Class containerClass = NSClassFromString(@"XDSGlassContainer");
     Class buttonClass = NSClassFromString(@"XDSButton");
     for (UIView* parent = icon.superview; parent; parent = parent.superview) {
         if ([parent isKindOfClass:glassClass] || [parent isKindOfClass:containerClass]) return YES;
-        if ([parent isKindOfClass:buttonClass] &&
-            [objectIvar(parent, "glassView") isKindOfClass:glassClass]) {
-            UIView* slots = objectIvar(parent, "slotsContainer");
-            if ([slots isKindOfClass:UIView.class] && [icon isDescendantOfView:slots]) return YES;
+        if ([parent isKindOfClass:buttonClass]) {
+            UIView* slots = BHTGlassButtonSlots(parent);
+            if (slots && [icon isDescendantOfView:slots]) return YES;
         }
     }
     return NO;
 }
 
 void BHTRefreshLiquidGlassForView(UIView* view) {
+    if ([view isKindOfClass:UILabel.class]) {
+        BHTRefreshDimGlassLabelForConfiguration((UILabel*)view);
+    }
     if (!view.window || !NFBLiquidGlassEnabled() || !BHTDimThemeEnabled() ||
         (![view isKindOfClass:UILabel.class] && ![view isKindOfClass:UIImageView.class] &&
          ![view isKindOfClass:NSClassFromString(@"TFNButton")])) return;

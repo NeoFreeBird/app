@@ -9,3 +9,10 @@ void BHTLayoutGlassTabItem(UIView* item);
 
 void BHTUpdateNavigationGlassButton(UIView* button);
 void BHTRefreshDimGlassButtonLabels(UIControl* button);
+void BHTRefreshDimGlassLabelForConfiguration(UILabel* label);
+
+void BHTBeginGlassButtonColors(void);
+void BHTEndGlassButtonColors(void);
+BOOL BHTGlassButtonUsesNativeColors(void);
+
+NSString* BHTCopyGlassContrastReport(UIView* selectedView);

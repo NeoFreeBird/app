@@ -6,6 +6,7 @@
 
 - (void)layoutSubviews {
     %orig;
+    BHTUpdateDimVideoControls((UIView*)self);
 
     if (![BHTSettings boolForKey:@"restore_video_timestamp"] ||
         objc_getAssociatedObject(self, kBHTRestoredTimestampKey)) {
@@ -25,6 +26,21 @@
     // back to the remaining-time countdown.
     uint8_t* mode = (uint8_t*)(__bridge void*)self + ivar_getOffset(modeIvar);
     *mode = ProgressLabelModeTotal;
+}
+
+- (void)didMoveToSuperview {
+    %orig;
+    BHTUpdateDimVideoControls((UIView*)self);
+}
+
+- (void)didMoveToWindow {
+    %orig;
+    BHTUpdateDimVideoControls((UIView*)self);
+}
+
+- (void)traitCollectionDidChange:(UITraitCollection*)previousTraits {
+    %orig;
+    BHTUpdateDimVideoControls((UIView*)self);
 }
 
 %end
