@@ -21,3 +21,6 @@ BOOL isImmersiveCardPan(id viewController,
 BOOL isUpwardPan(UIGestureRecognizer* gesture);
 TAVPlayer* immersivePagePlayer(UIView* pageView);
 void togglePlayback(TAVPlayer* player);
+
+void BHTUpdateDimVideoControls(UIView* controls);
+BOOL BHTRestoringVideoControlsBackground(void);

@@ -1,5 +1,6 @@
 #import "BHTDimPalette.h"
 #import "../HookHelpers.h"
+#import "../ImmersivePlayer/ImmersivePlayer.h"
 #import "LiquidGlass.h"
 
 BOOL BHTDimPaletteHasRendered(void) {
@@ -76,6 +77,7 @@ static UIColor* BHTCurrentAccentColor(id<TAEColorPalette> palette) {
 }
 
 UIColor* _Nullable BHTDimReplacementForResolvedColor(UIColor* resolved) {
+    if (BHTGlassButtonUsesNativeColors()) return nil;
     CGFloat red = 0, green = 0, blue = 0, alpha = 0;
     if (![resolved getRed:&red green:&green blue:&blue alpha:&alpha]) {
         return nil;
@@ -323,9 +325,10 @@ static UIColor* BHTDimShade(UIColor* real, UIColor* dim) {
 @end
 
 UIColor* BHTDimSystemBackground(UIColor* original, UIColor* dim) {
-    if (!BHTDimThemeEnabled()) return original;
+    if (BHTGlassButtonUsesNativeColors() || !BHTDimThemeEnabled()) return original;
     return [UIColor colorWithDynamicProvider:^UIColor*(UITraitCollection* traits) {
-        return BHTDimThemeEnabled() && traits.userInterfaceStyle == UIUserInterfaceStyleDark
+        return !BHTGlassButtonUsesNativeColors() && BHTDimThemeEnabled() &&
+                       traits.userInterfaceStyle == UIUserInterfaceStyleDark
                    ? dim
                    : original;
     }];
@@ -660,6 +663,8 @@ void BHTRefreshDimBackground(UIView* view) {
 // after the palette has already been resolved, which the palette proxy and the
 // UIColor resolution hooks never see.
 UIColor* BHTThemeViewBackground(UIView* view, UIColor* color) {
+    if (BHTGlassButtonUsesNativeColors()) return color;
+    if (BHTRestoringVideoControlsBackground()) return color;
     // Nothing to apply or undo until Dim has rendered in this process.
     if ((!BHTDimThemeEnabled() && !BHTDimPaletteHasRendered()) || BHTDimLeavesBackgroundAlone(view)) {
         return color;
@@ -867,6 +872,10 @@ static void BHTRefreshDimView(UIView* view, UITraitCollection* traits) {
     });
 
     BHTRefreshDimBackgroundAs(view, traits ?: view.traitCollection);
+    Class videoControlsClass = NSClassFromString(@"_TtC14T1TwitterSwift17VideoControlsView");
+    if (videoControlsClass && [view isKindOfClass:videoControlsClass]) {
+        BHTUpdateDimVideoControls(view);
+    }
     Class glassButtonClass = NSClassFromString(@"XDSButton");
     if (glassButtonClass && [view isKindOfClass:glassButtonClass]) {
         BHTRefreshDimGlassButtonLabels((UIControl*)view);

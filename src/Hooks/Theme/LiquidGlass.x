@@ -45,10 +45,66 @@
 
 %end
 
+// X can configure a slot label after the button's layout pass.
+%hook UILabel
+
+- (void)setTextColor:(UIColor*)color {
+    %orig(color);
+    BHTRefreshDimGlassLabelForConfiguration(self);
+}
+
+- (void)setAttributedText:(NSAttributedString*)text {
+    %orig(text);
+    BHTRefreshDimGlassLabelForConfiguration(self);
+}
+
+%end
+
 %hook XDSButton
 
+- (id)initWithFrame:(CGRect)frame {
+    BHTBeginGlassButtonColors();
+    id result;
+    @try {
+        result = %orig(frame);
+    }
+    @finally {
+        BHTEndGlassButtonColors();
+    }
+    return result;
+}
+
+- (id)initWithCoder:(NSCoder*)coder {
+    BHTBeginGlassButtonColors();
+    id result;
+    @try {
+        result = %orig(coder);
+    }
+    @finally {
+        BHTEndGlassButtonColors();
+    }
+    return result;
+}
+
+- (void)applyConfiguration:(id)configuration animated:(BOOL)animated completion:(id)completion {
+    BHTBeginGlassButtonColors();
+    @try {
+        %orig(configuration, animated, completion);
+    }
+    @finally {
+        BHTEndGlassButtonColors();
+    }
+    BHTRefreshDimGlassButtonLabels((UIControl*)self);
+}
+
 - (void)layoutSubviews {
-    %orig;
+    BHTBeginGlassButtonColors();
+    @try {
+        %orig;
+    }
+    @finally {
+        BHTEndGlassButtonColors();
+    }
     BHTUpdateNavigationGlassButton((UIView*)self);
     BHTRefreshDimGlassButtonLabels((UIControl*)self);
 }
