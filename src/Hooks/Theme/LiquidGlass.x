@@ -65,30 +65,46 @@
 - (id)initWithFrame:(CGRect)frame {
     BHTBeginGlassButtonColors();
     id result;
-    @try { result = %orig(frame); }
-    @finally { BHTEndGlassButtonColors(); }
+    @try {
+        result = %orig(frame);
+    }
+    @finally {
+        BHTEndGlassButtonColors();
+    }
     return result;
 }
 
 - (id)initWithCoder:(NSCoder*)coder {
     BHTBeginGlassButtonColors();
     id result;
-    @try { result = %orig(coder); }
-    @finally { BHTEndGlassButtonColors(); }
+    @try {
+        result = %orig(coder);
+    }
+    @finally {
+        BHTEndGlassButtonColors();
+    }
     return result;
 }
 
 - (void)applyConfiguration:(id)configuration animated:(BOOL)animated completion:(id)completion {
     BHTBeginGlassButtonColors();
-    @try { %orig(configuration, animated, completion); }
-    @finally { BHTEndGlassButtonColors(); }
+    @try {
+        %orig(configuration, animated, completion);
+    }
+    @finally {
+        BHTEndGlassButtonColors();
+    }
     BHTRefreshDimGlassButtonLabels((UIControl*)self);
 }
 
 - (void)layoutSubviews {
     BHTBeginGlassButtonColors();
-    @try { %orig; }
-    @finally { BHTEndGlassButtonColors(); }
+    @try {
+        %orig;
+    }
+    @finally {
+        BHTEndGlassButtonColors();
+    }
     BHTUpdateNavigationGlassButton((UIView*)self);
     BHTRefreshDimGlassButtonLabels((UIControl*)self);
 }

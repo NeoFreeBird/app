@@ -7,7 +7,9 @@
 static __thread NSUInteger BHTGlassButtonColorDepth;
 
 void BHTBeginGlassButtonColors(void) { BHTGlassButtonColorDepth++; }
-void BHTEndGlassButtonColors(void) { if (BHTGlassButtonColorDepth) BHTGlassButtonColorDepth--; }
+void BHTEndGlassButtonColors(void) {
+    if (BHTGlassButtonColorDepth) BHTGlassButtonColorDepth--;
+}
 BOOL BHTGlassButtonUsesNativeColors(void) {
     return BHTGlassButtonColorDepth && NFBLiquidGlassEnabled() && BHTDimThemeEnabled();
 }
