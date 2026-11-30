@@ -65,10 +65,18 @@
 "HIDE_TWEET_BUTTON_DETAIL" = "Убирает кнопку твита из панели навигации.";
 "HIDE_RETWEETS_TITLE" = "Скрывать ретвиты";
 "HIDE_RETWEETS_DETAIL" = "Скрывает ретвиты в вашей ленте.";
+"HIDE_AI_TWEETS_TITLE" = "Скрывать твиты с пометкой «Создано с помощью ИИ»";
+"HIDE_AI_TWEETS_DETAIL" = "Скрывает в вашей ленте твиты с пометкой «Создано с помощью ИИ».";
+"HIDE_PAID_TWEETS_TITLE" = "Скрывать твиты с пометкой «Платное партнёрство»";
+"HIDE_PAID_TWEETS_DETAIL" = "Скрывает в вашей ленте твиты с пометкой «Платное партнёрство».";
 "HIDE_QUOTE_TWEETS_TITLE" = "Скрывать твиты с цитатами";
 "HIDE_QUOTE_TWEETS_DETAIL" = "Скрывает твиты с цитатами в вашей ленте.";
 "HIDE_VERIFIED_TWEETS_TITLE" = "Скрыть твиты верифицированных";
 "HIDE_VERIFIED_TWEETS_DETAIL" = "Скрывает твиты подтвержденных аккаунтов в ленте и ответах, кроме случаев, когда автор ответил на них в той же ветке или вы подписаны на аккаунт.";
+"HIDE_VIDEO_HISTORY_TITLE" = "Скрыть вкладку «Видео» в истории";
+"HIDE_VIDEO_HISTORY_DETAIL" = "Убирает вкладку «Видео» из истории после перезапуска приложения.";
+"HIDE_ARTICLE_HISTORY_TITLE" = "Скрыть вкладку «Статьи» в истории";
+"HIDE_ARTICLE_HISTORY_DETAIL" = "Убирает вкладку «Статьи» из истории после перезапуска приложения.";
 "RESTORE_REFRESH_SOUNDS_TITLE" = "Звуки при обновлении";
 
 /* grok */
@@ -100,6 +108,8 @@
 "FORCE_TWEET_FULL_FRAME_TITLE" = "Показывать большие изображения";
 "RESTORE_VIDEO_TIMESTAMP_TITLE" = "Метка времени видео";
 "RESTORE_VIDEO_TIMESTAMP_DETAIL" = "Показывает метку времени в полноэкранном режиме.";
+"DISABLE_DOUBLE_TAP_LIKE_TITLE" = "Отключить лайк двойным нажатием";
+"DISABLE_DOUBLE_TAP_LIKE_DETAIL" = "Не позволяет поставить лайк видео двойным нажатием.";
 "DISABLE_IMMERSIVE_SCROLL_TITLE" = "Без прокрутки видеоленты";
 "DISABLE_VIDEO_DOCKING_TITLE" = "Не сворачивать видео";
 "DISABLE_VIDEO_DOCKING_DETAIL" = "Не показывает кнопку PiP при перетаскивании видео.";
@@ -167,6 +177,8 @@
 "USE_TENOR_GIFS_DETAIL" = "Использовать GIF-файлы Tenor вместо GIF-файлов Twitter (GIPHY). В Tenor больше вариантов.";
 "DISABLE_MEDIA_CAROUSEL_TITLE" = "Отключить карусель медиа";
 "DISABLE_MEDIA_CAROUSEL_DETAIL" = "Возвращает прежний вид публикаций с несколькими медиафайлами.";
+"HIDE_MEDIA_PREVIEWS_TITLE" = "Скрывать превью медиа";
+"HIDE_MEDIA_PREVIEWS_DETAIL" = "Скрывает фотографии, видео и GIF в лентах (режим экономии трафика).";
 "DISABLE_SENSITIVE_TWEET_WARNINGS_TITLE" = "Без предупреждений о чувствительном контенте";
 "SHOW_POLL_RESULTS_TITLE" = "Результаты опроса до голосования";
 "SHOW_POLL_RESULTS_DETAIL" = "Показывает результаты опроса рядом с вариантами ответа до вашего голосования.";
@@ -225,6 +237,8 @@
 "REPLY_IN_WEBVIEW_DETAIL" = "Открывать окно ответа в веб-браузере, чтобы избежать аттестации.";
 "LIQUID_GLASS_TITLE" = "Включить Liquid Glass";
 "LIQUID_GLASS_DETAIL" = "Включает новый интерфейс X в стиле Liquid Glass. Это экспериментальный редизайн, который может вызывать проблемы.";
+"VERTICAL_TAB_RAIL_TITLE" = "Вертикальная панель вкладок";
+"VERTICAL_TAB_RAIL_DETAIL" = "Перемещает панель вкладок и кнопку публикации на вертикальную боковую панель. Требуется X 12.46 или новее.";
 
 /* web */
 
@@ -268,7 +282,10 @@
 "POST_INTERACTIONS_UNROUNDED_COUNTS_TITLE" = "Цитаты: %lld  Ретвиты: %lld";
 "RESTORE_TWEET_LABELS_TITLE" = "Показать источник твита";
 "RESTORE_TWEET_LABELS_DETAIL" = "Показывает, через какое приложение опубликован твит.";
+"LIQUID_GLASS_RESTART_ALERT_TITLE" = "Требуется перезапуск";
 "LIQUID_GLASS_RESTART_ALERT_MESSAGE" = "Для применения редизайна Liquid Glass необходимо перезапустить приложение.";
+"VERTICAL_TAB_RAIL_RESTART_ALERT_MESSAGE" = "Для применения вертикальной панели вкладок необходимо перезапустить приложение.";
+"LIQUID_GLASS_RESTART_ALERT_RESTART_BUTTON" = "Перезапустить";
 "DEVELOPER_SECTION_HEADER_TITLE" = "Разработчики";
 "CUSTOM_FONTS_NAVIGATION_BUTTON_TITLE" = "Пользовательские шрифты";
 "CUSTOM_FONTS_MENU_TITLE" = "\nВыбор шрифта";
@@ -291,12 +308,10 @@
 "THEME_SETTINGS_NAVIGATION_TITLE" = "Тема";
 "THEME_SETTINGS_NAVIGATION_DETAIL" = "Выберите цвет темы, видимый только вам.";
 "CUSTOM_TAB_BAR_SETTINGS_NAVIGATION_TITLE" = "Настройка вкладок";
+"CUSTOM_TAB_BAR_UNAVAILABLE_MESSAGE" = "Настройка панели навигации недоступна в этой версии приложения.";
 "CUSTOM_TAB_BAR_GRID_DETAIL" = "Коснитесь пункта, чтобы добавить или убрать его. Перетащите панель ниже, чтобы изменить порядок.";
 "CUSTOM_TAB_BAR_RESET_MESSAGE" = "Вы уверены, что хотите сбросить навигацию к настройкам по умолчанию?";
 "REFRESH_PILL_TEXT" = "Пост отправлен";
-"DIM_THEME_RESTART_ALERT_TITLE" = "Требуется перезапуск";
-"DIM_THEME_RESTART_ALERT_MESSAGE" = "Для применения темы Dim необходимо перезапустить приложение.";
-"DIM_THEME_RESTART_ALERT_RESTART_BUTTON" = "Перезапустить";
 "HIDE_QUICK_COMPOSE_TITLE" = "Скрыть кнопку публикации";
 "HIDE_QUICK_COMPOSE_DETAIL" = "Убирает кнопку быстрой публикации из панели навигации (только в режиме Liquid Glass).";
 "MODERN_SETTINGS_PLACEHOLDER_TEXT" = "Здесь пока ничего нет.";
@@ -372,3 +387,6 @@
 "SUBSCRIPTION_UNDO_SEND_DURATION_LABEL" = "%ld секунд";
 "GITHUB_DOWNLOAD_WARNING_TITLE" = "Добро пожаловать!";
 "GITHUB_DOWNLOAD_WARNING_MESSAGE" = "Убедитесь, что NeoFreeBird установлен из нашего официального репозитория на GitHub. Мы не сможем помочь с проблемами сторонних IPA-файлов, и вы не сможете быть уверены, что ваша версия не содержит вредоносный код. Если у вас возникнут вопросы, создайте issue в репозитории на GitHub.";
+"COMPOSITION_COMPLETE_SENDING_TWEET_TOAST_NOTIFICATION_MESSAGE" = "Ответ отправлен!";
+"DM_MESSAGE_ACTION_OPEN_GENERIC_TITLE" = "Открыть твит";
+"DISMISS_LABEL" = "Закрыть";
