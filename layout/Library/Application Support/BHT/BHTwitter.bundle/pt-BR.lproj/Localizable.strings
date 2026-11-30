@@ -237,6 +237,8 @@
 "REPLY_IN_WEBVIEW_DETAIL" = "Alternativa caso uma resposta falhe. Responde pelo x.com em vez do app.";
 "LIQUID_GLASS_TITLE" = "Ativar Liquid Glass";
 "LIQUID_GLASS_DETAIL" = "Ativa a nova interface Liquid Glass do X. É um redesign experimental e pode apresentar problemas.";
+"VERTICAL_TAB_RAIL_TITLE" = "Barra de navegação vertical";
+"VERTICAL_TAB_RAIL_DETAIL" = "Move a barra de navegação e o botão de publicar para uma barra vertical na lateral da tela. Requer X 12.46 ou posterior.";
 
 /* web */
 
@@ -282,6 +284,7 @@
 "RESTORE_TWEET_LABELS_DETAIL" = "Mostra qual cliente foi usado para publicar o Tweet.";
 "LIQUID_GLASS_RESTART_ALERT_TITLE" = "Reinicialização necessária";
 "LIQUID_GLASS_RESTART_ALERT_MESSAGE" = "O Liquid Glass exige reiniciar o app para ser aplicado.";
+"VERTICAL_TAB_RAIL_RESTART_ALERT_MESSAGE" = "É necessário reiniciar o aplicativo para aplicar a barra de navegação vertical.";
 "LIQUID_GLASS_RESTART_ALERT_RESTART_BUTTON" = "Reiniciar";
 "DEVELOPER_SECTION_HEADER_TITLE" = "Desenvolvedores";
 "CUSTOM_FONTS_NAVIGATION_BUTTON_TITLE" = "Fontes personalizadas";
