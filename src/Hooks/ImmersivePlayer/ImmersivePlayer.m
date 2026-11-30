@@ -99,3 +99,65 @@ void togglePlayback(TAVPlayer* player) {
         [player playOrReplay]; // replays instead of no-oping at end of video
     }
 }
+
+// The app owns the controls' container and may replace or reparent it.
+@interface BHTVideoControlsBackground : NSObject
+@property (nonatomic, weak) UIView* container;
+@property (nonatomic, strong) UIColor* originalColor;
+@property (nonatomic, strong) UIColor* appliedColor;
+@end
+@implementation BHTVideoControlsBackground
+@end
+
+static char BHTVideoControlsBackgroundKey;
+static __thread BOOL BHTRestoringVideoBackground;
+
+BOOL BHTRestoringVideoControlsBackground(void) {
+    return BHTRestoringVideoBackground;
+}
+
+static void BHTRestoreVideoControlsBackground(BHTVideoControlsBackground* state) {
+    UIView* container = state.container;
+    if (!container || ![container.backgroundColor isEqual:state.appliedColor]) return;
+    BHTRestoringVideoBackground = YES;
+    container.backgroundColor = state.originalColor;
+    BHTRestoringVideoBackground = NO;
+}
+
+void BHTUpdateDimVideoControls(UIView* controls) {
+    BHTVideoControlsBackground* state = objc_getAssociatedObject(controls, &BHTVideoControlsBackgroundKey);
+    UIView* container = controls.superview;
+    Class bottomBarClass = NSClassFromString(@"_TtC14T1TwitterSwift17BottomBarControls");
+    BOOL inBottomBar = NO;
+    if (bottomBarClass) {
+        for (UIView* parent = container; parent; parent = parent.superview) {
+            if ([parent isKindOfClass:bottomBarClass]) {
+                inBottomBar = YES;
+                break;
+            }
+        }
+    }
+    BOOL enabled = controls.window && inBottomBar && BHTDimThemeEnabled() &&
+                   controls.window.traitCollection.userInterfaceStyle == UIUserInterfaceStyleDark &&
+                   controls.traitCollection.userInterfaceStyle == UIUserInterfaceStyleDark;
+    if (state && (!enabled || state.container != container)) {
+        BHTRestoreVideoControlsBackground(state);
+        objc_setAssociatedObject(controls, &BHTVideoControlsBackgroundKey, nil,
+                                 OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+        state = nil;
+    }
+    if (!enabled || !container) return;
+    if (!state) {
+        state = [BHTVideoControlsBackground new];
+        state.container = container;
+        state.originalColor = container.backgroundColor;
+        objc_setAssociatedObject(controls, &BHTVideoControlsBackgroundKey, state,
+                                 OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+    } else if (state.appliedColor && ![container.backgroundColor isEqual:state.appliedColor]) {
+        // Preserve a new app-supplied color if the player reconfigures the bar.
+        state.originalColor = container.backgroundColor;
+    }
+    UIColor* dim = BHTDimElevatedBackgroundColor();
+    if (![container.backgroundColor isEqual:dim]) container.backgroundColor = dim;
+    state.appliedColor = container.backgroundColor;
+}
