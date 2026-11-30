@@ -50,8 +50,8 @@
 "HIDE_WHO_TO_FOLLOW_DETAIL" = "Elimina las sugerencias de seguimiento.";
 "HIDE_TIMELINE_PROMPTS_TITLE" = "Sin avisos en la cronología";
 "HIDE_TIMELINE_PROMPTS_DETAIL" = "Elimina los banners como \"Añadir contactos\".";
-"HIDE_VIDEOS_FOR_YOU_TITLE" = "Ocultar \"Vídeos para ti\"";
-"HIDE_VIDEOS_FOR_YOU_DETAIL" = "Elimina el módulo de \"Vídeos para ti\" en la cronología.";
+"HIDE_VIDEOS_FOR_YOU_TITLE" = "Ocultar \"videos para ti\"";
+"HIDE_VIDEOS_FOR_YOU_DETAIL" = "Elimina el módulo de \"videos para ti\" en la cronología.";
 "HIDE_SPACES_TITLE" = "Ocultar la barra de Spaces";
 "HIDE_CUSTOM_TIMELINES_TITLE" = "Ocultar cronologías personalizadas";
 "HIDE_CUSTOM_TIMELINES_DETAIL" = "Elimina el botón de Añadir de las pestañas de la cronología de inicio.";
@@ -65,11 +65,19 @@
 "HIDE_TWEET_BUTTON_DETAIL" = "Elimina el botón de Tweet de la barra de navegación.";
 "HIDE_RETWEETS_TITLE" = "Ocultar Retweets";
 "HIDE_RETWEETS_DETAIL" = "Oculta los Retweets en tu cronología.";
+"HIDE_AI_TWEETS_TITLE" = "Ocultar Tweets con IA";
+"HIDE_AI_TWEETS_DETAIL" = "Oculta los Tweets con la etiqueta de \"Hecho con IA\" de tu cronología.";
+"HIDE_PAID_TWEETS_TITLE" = "Ocultar Tweets de colaboración pagada";
+"HIDE_PAID_TWEETS_DETAIL" = "Oculta los Tweets con la etiqueta de \"Colaboración pagada\" de tu cronología.";
 "HIDE_QUOTE_TWEETS_TITLE" = "Ocultar Tweets citados";
-"HIDE_QUOTE_TWEETS_DETAIL" = "Oculta los Tweets citados en tu cronología.";
+"HIDE_QUOTE_TWEETS_DETAIL" = "Oculta los Tweets citados de tu cronología.";
 "HIDE_VERIFIED_TWEETS_TITLE" = "Ocultar Tweets verificados";
 "HIDE_VERIFIED_TWEETS_DETAIL" = "Oculta los Tweets de cuentas verificadas en tu cronología y respuestas, a menos que el autor haya respondido en el mismo hilo o sigas la cuenta.";
-"RESTORE_REFRESH_SOUNDS_TITLE" = "Sonidos al deslizar para actualizar";
+"HIDE_VIDEO_HISTORY_TITLE" = "Ocultar pestaña de Videos del Historial";
+"HIDE_VIDEO_HISTORY_DETAIL" = "Elimina la pestaña de Videos del Historial después de reiniciar la app.";
+"HIDE_ARTICLE_HISTORY_TITLE" = "Ocultar pestaña de Artículos del Historial";
+"HIDE_ARTICLE_HISTORY_DETAIL" = "Elimina la pestaña de Artículos del Historial después de reiniciar la app.";
+"RESTORE_REFRESH_SOUNDS_TITLE" = "Sonido al deslizar para actualizar";
 
 /* grok */
 
@@ -78,33 +86,35 @@
 "HIDE_GROK_ANALYZE_TITLE" = "Ocultar botones de análisis de Grok";
 "HIDE_GROK_SIDEBAR_TITLE" = "Ocultar Grok en la barra lateral";
 "HIDE_GROK_CREATE_TITLE" = "Ocultar botones de creación de Grok";
-"HIDE_GROK_CREATE_DETAIL" = "Elimina las opciones para crear o editar imágenes y vídeos con Grok.";
+"HIDE_GROK_CREATE_DETAIL" = "Elimina las opciones para crear o editar imágenes y videos con Grok.";
 "DISABLE_AUTO_TRANSLATE_TITLE" = "Desactivar traducción automática";
 "DISABLE_AUTO_TRANSLATE_DETAIL" = "No traduce nunca publicaciones ni biografías automáticamente.";
 
 /* media_downloads */
 
-"MODERN_SETTINGS_MEDIA_TITLE" = "Fotos y vídeos";
-"MODERN_SETTINGS_MEDIA_SUBTITLE" = "Descarga vídeos, activa las marcas de tiempo en vídeos y más.";
+"MODERN_SETTINGS_MEDIA_TITLE" = "Fotos y videos";
+"MODERN_SETTINGS_MEDIA_SUBTITLE" = "Descarga videos, activa las marcas de tiempo en videos y más.";
 "DOWNLOAD_VIDEOS_TITLE" = "Descargar multimedia";
-"DOWNLOAD_VIDEOS_DETAIL" = "Guarda vídeos o GIFs directamente desde el menú de opciones del Tweet.";
+"DOWNLOAD_VIDEOS_DETAIL" = "Guarda videos o GIFs directamente desde el menú de opciones del Tweet.";
 "DOWNLOAD_HIGHEST_QUALITY_TITLE" = "Siempre descargar en la más alta calidad";
 "DOWNLOAD_HIGHEST_QUALITY_DETAIL" = "Omite el selector de calidad y guarda el mejor MP4 de inmediato.";
-"DOWNLOAD_ALL_VIDEOS_TITLE" = "Descargar todos los vídeos";
-"DOWNLOAD_ALL_VIDEOS_DETAIL" = "Agrega una opción para descargar todos los vídeos en un Tweet.";
+"DOWNLOAD_ALL_VIDEOS_TITLE" = "Descargar todos los videos";
+"DOWNLOAD_ALL_VIDEOS_DETAIL" = "Agrega una opción para descargar todos los videos en un Tweet.";
 "DIRECT_SAVE_TITLE" = "Guardar en Fotos";
-"DIRECT_SAVE_DETAIL" = "Los vídeos que guardes irán directamente a tu app de Fotos.";
-"DISABLE_VIDEO_CAPTIONS_TITLE" = "Sin subtítulos en vídeos";
+"DIRECT_SAVE_DETAIL" = "Los videos que guardes irán directamente a tu app de Fotos.";
+"DISABLE_VIDEO_CAPTIONS_TITLE" = "Sin subtítulos en videos";
 "AUTO_HIGHEST_LOAD_TITLE" = "Multimedia de alta calidad";
-"AUTO_HIGHEST_LOAD_DETAIL" = "Carga siempre fotos y vídeos en la mayor resolución posible.";
+"AUTO_HIGHEST_LOAD_DETAIL" = "Carga siempre fotos y videos en la mayor resolución posible.";
 "FORCE_TWEET_FULL_FRAME_TITLE" = "Imágenes grandes";
-"RESTORE_VIDEO_TIMESTAMP_TITLE" = "Marca de tiempo en vídeos";
+"RESTORE_VIDEO_TIMESTAMP_TITLE" = "Marca de tiempo en videos";
 "RESTORE_VIDEO_TIMESTAMP_DETAIL" = "Muestra la marca de tiempo en el reproductor inmersivo.";
-"DISABLE_IMMERSIVE_SCROLL_TITLE" = "Sin scroll del feed de vídeos";
-"DISABLE_VIDEO_DOCKING_TITLE" = "Sin acoplamiento de vídeos";
-"DISABLE_VIDEO_DOCKING_DETAIL" = "Evita que aparezca el botón de PiP al arrastrar vídeos hacia fuera.";
-"TAP_TO_PAUSE_TITLE" = "Tocar para pausar vídeos";
-"TAP_TO_PAUSE_DETAIL" = "Toca con 2 dedos un vídeo para pausarlo, en lugar de tener que usar el botón de pausa.";
+"DISABLE_DOUBLE_TAP_LIKE_TITLE" = "Desactivar doble toque para dar me gusta";
+"DISABLE_DOUBLE_TAP_LIKE_DETAIL" = "Evita que se dé me gusta a un video al tocarlo dos veces.";
+"DISABLE_IMMERSIVE_SCROLL_TITLE" = "Desactivar scroll infinito de videos";
+"DISABLE_VIDEO_DOCKING_TITLE" = "Sin PiP al arrastrar videos";
+"DISABLE_VIDEO_DOCKING_DETAIL" = "Evita que aparezca el botón de PiP al arrastrar videos hacia fuera.";
+"TAP_TO_PAUSE_TITLE" = "Tocar para pausar videos";
+"TAP_TO_PAUSE_DETAIL" = "Toca con 2 dedos un video para pausarlo, en lugar de tener que usar el botón de pausa.";
 
 /* profiles */
 
@@ -157,8 +167,8 @@
 "TWEET_TO_IMAGE_DETAIL" = "Mantén pulsado compartir para exportar Tweets como imágenes.";
 "HIDE_VIEW_COUNT_TITLE" = "Ocultar visualizaciones";
 "HIDE_VIEW_COUNT_DETAIL" = "No muestra las visualizaciones debajo de los Tweets.";
-"HIDE_BOOKMARK_BUTTON_TITLE" = "Ocultar guardados";
-"HIDE_BOOKMARK_BUTTON_DETAIL" = "Elimina el botón de guardar de los Tweets.";
+"HIDE_BOOKMARK_BUTTON_TITLE" = "Ocultar Elementos guardados";
+"HIDE_BOOKMARK_BUTTON_DETAIL" = "Elimina el botón de guardar elemento de los Tweets.";
 "HIDE_DOWNVOTE_BUTTON_TITLE" = "Ocultar votos negativos";
 "HIDE_DOWNVOTE_BUTTON_DETAIL" = "Elimina el botón de voto negativo de los Tweets.";
 "HIDE_MADE_ON_X_TITLE" = "Ocultar \"Creado en X\"";
@@ -167,18 +177,20 @@
 "USE_TENOR_GIFS_DETAIL" = "Usa los GIFs de Tenor en lugar de los GIFs de Twitter (GIPHY). Tenor ofrece más opciones.";
 "DISABLE_MEDIA_CAROUSEL_TITLE" = "Desactivar carrusel multimedia";
 "DISABLE_MEDIA_CAROUSEL_DETAIL" = "Revierte el nuevo aspecto para adjuntos con múltiples archivos multimedia.";
+"HIDE_MEDIA_PREVIEWS_TITLE" = "Ocultar vistas previas multimedia";
+"HIDE_MEDIA_PREVIEWS_DETAIL" = "Oculta las fotos, videos y GIFs en la cronología. (Modo ahorro de datos)";
 "DISABLE_SENSITIVE_TWEET_WARNINGS_TITLE" = "Sin avisos de contenido sensible";
 "SHOW_POLL_RESULTS_TITLE" = "Mostrar resultados de encuestas antes de votar";
 "SHOW_POLL_RESULTS_DETAIL" = "Añade los resultados de la encuesta a los nombres de las opciones antes de votar, para que puedas ver cómo han votado los demás.";
 "SHOW_ACCOUNT_LOCATION_TITLE" = "Mostrar ubicación de la cuenta";
 "SHOW_ACCOUNT_LOCATION_DETAIL" = "Muestra la ubicación de la cuenta que publicó un Tweet en el pie de éste.";
-"UPLOAD_FULL_HD_VIDEOS_TITLE" = "Subir vídeos en Full HD";
-"UPLOAD_FULL_HD_VIDEOS_DETAIL" = "Desbloquea la posibilidad de subir vídeos en 1080p.";
+"UPLOAD_FULL_HD_VIDEOS_TITLE" = "Subir videos en Full HD";
+"UPLOAD_FULL_HD_VIDEOS_DETAIL" = "Desbloquea la posibilidad de subir videos en 1080p.";
 "CUSTOM_SEND_SOUND_TITLE" = "Importar sonido de envío";
 "CUSTOM_SEND_SOUND_DEFAULT" = "Ningún sonido personalizado seleccionado";
 "BYPASS_AGE_VERIFICATION_TITLE" = "Omitir verificación de edad";
 "BYPASS_AGE_VERIFICATION_DETAIL" = "Salta el proceso de verificación de edad para contenido sensible.";
-"REPLY_SORTING_TITLE" = "Sin orden de respuestas";
+"REPLY_SORTING_TITLE" = "Ocultar orden de respuestas";
 "REPLY_SORTING_DETAIL" = "Desactiva la función de ordenación de respuestas en las conversaciones de los Tweets.";
 "DEFAULT_REPLY_SORTING_TITLE" = "Orden de respuestas";
 "DEFAULT_REPLY_SORTING_DETAIL" = "Elige el orden por defecto de respuestas para todos los Tweets.";
@@ -193,8 +205,8 @@
 "NO_HISTORY_DETAIL" = "Twitter dejará de registrar tus búsquedas.";
 "HIDE_TRENDS_TITLE" = "Ocultar contenido de tendencias";
 "HIDE_TRENDS_DETAIL" = "Muestra solo la barra de búsqueda en la pestaña Explorar, ocultando todas las tendencias, noticias y pestañas de la página.";
-"HIDE_TREND_VIDEOS_TITLE" = "Sin vídeos de tendencias";
-"HIDE_TREND_VIDEOS_DETAIL" = "Elimina los vídeos de tendencias del menú de búsqueda.";
+"HIDE_TREND_VIDEOS_TITLE" = "Sin videos de tendencias";
+"HIDE_TREND_VIDEOS_DETAIL" = "Elimina los videos de tendencias del menú de búsqueda.";
 
 /* branding */
 
@@ -222,9 +234,11 @@
 "MODERN_SETTINGS_EXPERIMENTAL_TITLE" = "Laboratorio";
 "MODERN_SETTINGS_EXPERIMENTAL_SUBTITLE" = "Prueba funciones que estamos probando actualmente.";
 "REPLY_IN_WEBVIEW_TITLE" = "Responder en vista web";
-"REPLY_IN_WEBVIEW_DETAIL" = "Abre el cuadro de respuesta en una vista web para evitar la comprobación de integridad.";
+"REPLY_IN_WEBVIEW_DETAIL" = "Alternativa si las respuestas no se envían. Responde en x.com en lugar de en la app.";
 "LIQUID_GLASS_TITLE" = "Activar Liquid Glass";
 "LIQUID_GLASS_DETAIL" = "Habilita la nueva interfaz de X con Liquid Glass. Este es un rediseño experimental y podría causar problemas.";
+"VERTICAL_TAB_RAIL_TITLE" = "Barra de pestañas vertical";
+"VERTICAL_TAB_RAIL_DETAIL" = "Mueve la barra de pestañas y el botón de publicar a la barra vertical del lateral de la pantalla. Requiere X 12.46 o posterior.";
 
 /* web */
 
@@ -260,23 +274,28 @@
 "SAVE" = "Guardar";
 "SAVE_ACTION_LABEL" = "Guardar";
 "OK_ACTION_LABEL" = "OK";
-"COOL_KIDS_SECTION_HEADER_TITLE" = "Los peques guais";
+"COOL_KIDS_SECTION_HEADER_TITLE" = "Los chicos cool";
 "SPECIAL_THANKS_SECTION_HEADER_TITLE" = "Agradecimientos especiales";
+"TRANSLATOR_PAGE_SECTION_HEADER_TITLE" = "Traductores";
 "FOLLOW_OFFICIAL_PAGE_SECTION_HEADER_TITLE" = "Sigue a NeoFreeBird";
 "POST_INTERACTIONS_COUNTS_TITLE" = "Citas: %@  Retweets: %@";
 "POST_INTERACTIONS_UNROUNDED_COUNTS_TITLE" = "Citas: %lld  Retweets: %lld";
 "RESTORE_TWEET_LABELS_TITLE" = "Mostrar etiquetas de origen del Tweet";
 "RESTORE_TWEET_LABELS_DETAIL" = "Muestra desde qué cliente se publicaron los Tweets.";
+"LIQUID_GLASS_RESTART_ALERT_TITLE" = "Reinicio requerido";
 "LIQUID_GLASS_RESTART_ALERT_MESSAGE" = "El rediseño de Liquid Glass requiere reiniciar para surtir efecto.";
+"VERTICAL_TAB_RAIL_RESTART_ALERT_MESSAGE" = "La barra de pestañas vertical requiere reiniciar para surtir efecto.";
+"LIQUID_GLASS_RESTART_ALERT_RESTART_BUTTON" = "Reiniciar";
 "DEVELOPER_SECTION_HEADER_TITLE" = "Desarrolladores";
 "CUSTOM_FONTS_NAVIGATION_BUTTON_TITLE" = "Fuentes personalizadas";
+"CUSTOM_TAB_BAR_UNAVAILABLE_MESSAGE" = "La personalización de la barra de pestañas no está disponible en esta versión de la app.";
 "CUSTOM_FONTS_MENU_TITLE" = "\nElige una fuente";
 "CUSTOM_FONTS_TUT_ALERT_MESSAGE" = "Aún no hay fuentes personalizadas. Instala algunas con la app iFont desde la App Store.";
-"DOWNLOAD_MENU_TITLE" = "\nElige la calidad del vídeo";
+"DOWNLOAD_MENU_TITLE" = "\nElige la calidad del video";
 "FETCHING_PROGRESS_TITLE" = "Un momento...";
 "DOWNLOAD_AS_GIF_OPTION_TITLE" = "Descargar como GIF";
 "DOWNLOAD_AS_MP4_OPTION_TITLE" = "Descargar como MP4";
-"DOWNLOAD_ALL_VIDEOS_OPTION_TITLE" = "Descargar todos los vídeos";
+"DOWNLOAD_ALL_VIDEOS_OPTION_TITLE" = "Descargar todos los videos";
 "APP_ICON_SETTINGS_MAC_ALERT_TITLE" = "Error al cambiar el icono";
 "APP_ICON_SETTINGS_MAC_ALERT_MESSAGE" = "Los iconos no se pueden cambiar en macOS. Esto es una limitación de Apple.";
 "COPY_PROFILE_INFO_MENU_OPTION_1" = "Copiar biografía";
@@ -305,9 +324,9 @@
 "CONTRIBUTOR_PAGE_SECTION_HEADER_TITLE" = "Colaboradores";
 "PADLOCK_LOCKED_LABEL" = "Bloqueado";
 "UNKNOWN_SOURCE" = "Origen desconocido";
-"DOWNLOAD_VIDEO_NUMBER_TITLE" = "Vídeo %lu";
+"DOWNLOAD_VIDEO_NUMBER_TITLE" = "video %lu";
 "UNKNOWN_ERROR" = "Se ha producido un error desconocido.";
-"INSTALL_IFONT_BUTTON_TITLE" = "Aplicación iFont";
+"INSTALL_IFONT_BUTTON_TITLE" = "App iFont";
 "LEGACY_LOGIN_INFO_LABEL" = "Inicia sesión con tu nombre de usuario y contraseña.\n\nNo se admite el inicio de sesión con Google o Apple. Si tu cuenta usa uno de esos métodos, añádele primero una contraseña.";
 "LEGACY_LOGIN_MISSING_INPUT_TITLE" = "Falta información";
 "LEGACY_LOGIN_MISSING_INPUT_MESSAGE" = "Introduce el nombre de usuario y la contraseña.";
@@ -371,3 +390,6 @@
 "SUBSCRIPTION_UNDO_SEND_DURATION_LABEL" = "%ld segundos";
 "GITHUB_DOWNLOAD_WARNING_TITLE" = "¡Bienvenido!";
 "GITHUB_DOWNLOAD_WARNING_MESSAGE" = "Asegúrate de haber instalado NeoFreeBird desde nuestro GitHub oficial. No podemos ayudar con problemas derivados de otros iPAs, y es posible que no sepas si tu versión está libre de código dañino. Si tienes alguna duda, por favor crea un issue en GitHub.";
+"COMPOSITION_COMPLETE_SENDING_TWEET_TOAST_NOTIFICATION_MESSAGE" = "Tu respuesta ha sido enviada!";
+"DM_MESSAGE_ACTION_OPEN_GENERIC_TITLE" = "Abrir Tweet";
+"DISMISS_LABEL" = "Descartar";
