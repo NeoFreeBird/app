@@ -237,6 +237,8 @@
 "REPLY_IN_WEBVIEW_DETAIL" = "在网页视图中打开回复框以避开 attestation。";
 "LIQUID_GLASS_TITLE" = "启用 Liquid Glass";
 "LIQUID_GLASS_DETAIL" = "启用 X 的新 Liquid Glass 界面。这是一项实验性设计，可能会导致问题。";
+"VERTICAL_TAB_RAIL_TITLE" = "垂直标签栏";
+"VERTICAL_TAB_RAIL_DETAIL" = "将标签栏和发帖按钮移至屏幕侧边的垂直栏中。需要 X 12.46 或更高版本。";
 
 /* web */
 
