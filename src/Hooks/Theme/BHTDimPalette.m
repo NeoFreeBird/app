@@ -321,6 +321,15 @@ static UIColor* BHTDimShade(UIColor* real, UIColor* dim) {
     UIColor* real = [self.realPalette dmInboxCellSelectionBackgroundColor];
     return BHTDimShade(real, BHTDimHighlightBackgroundColor());
 }
+- (UIColor*)pollBarsColor {
+    UIColor* real = [(id<TAEColorPalette>)self.realPalette pollBarsColor];
+    return BHTDimColorPreservingIdentifier(BHTColorWithRGB(0x38444D), real);
+}
+
+- (UIColor*)pollWinnerColor {
+    UIColor* real = [(id<TAEColorPalette>)self.realPalette pollWinnerColor];
+    return BHTDimColorPreservingIdentifier(BHTColorWithRGB(0x38444D), real);
+}
 
 @end
 
@@ -692,23 +701,21 @@ UIColor* BHTThemeViewBackground(UIView* view, UIColor* color) {
     return normalized;
 }
 
-static char BHTDimHidSolidColorViewKey;
+static char BHTDimOriginalSolidColorKey;
 
-// Dim only recolors Dark, so these views are hidden in Dark alone. The flag
-// records which ones Dim hid, so views the app hid itself stay hidden in Light.
+UIColor* BHTThemeSolidColor(UIView* view, UIColor* color) {
+    if (!BHTDimThemeEnabled() && !BHTDimPaletteHasRendered()) return color;
+    objc_setAssociatedObject(view, &BHTDimOriginalSolidColorKey, color ?: (id)NSNull.null,
+                             OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+    return BHTDimNormalizedBackground(view, color, BHTDimAuthorityTraits() ?: view.traitCollection);
+}
+
 void BHTApplyDimSolidColorView(UIView* view) {
-    if (BHTDimThemeEnabled() &&
-        view.traitCollection.userInterfaceStyle == UIUserInterfaceStyleDark) {
-        if (!view.hidden) {
-            objc_setAssociatedObject(view, &BHTDimHidSolidColorViewKey, @YES,
-                                     OBJC_ASSOCIATION_RETAIN_NONATOMIC);
-            view.hidden = YES;
-        }
-    } else if (objc_getAssociatedObject(view, &BHTDimHidSolidColorViewKey)) {
-        objc_setAssociatedObject(view, &BHTDimHidSolidColorViewKey, nil,
-                                 OBJC_ASSOCIATION_RETAIN_NONATOMIC);
-        view.hidden = NO;
-    }
+    if (!BHTDimThemeEnabled() && !BHTDimPaletteHasRendered()) return;
+    TFNSolidColorView* solid = (TFNSolidColorView*)view;
+    id saved = objc_getAssociatedObject(view, &BHTDimOriginalSolidColorKey);
+    UIColor* source = saved ? ([saved isKindOfClass:UIColor.class] ? saved : nil) : solid.color;
+    solid.color = BHTPaletteReloadedColor(source) ?: source;
 }
 
 UIImage* BHTDimSearchPillImage(void) {

@@ -179,11 +179,20 @@
 
 %hook TFNSolidColorView
 
+- (void)setColor:(UIColor*)color {
+    %orig(BHTThemeSolidColor((UIView*)self, color));
+}
+
 - (void)didMoveToWindow {
     %orig;
     if (((UIView*)self).window) {
         BHTApplyDimSolidColorView((UIView*)self);
     }
+}
+
+- (void)traitCollectionDidChange:(UITraitCollection*)previousTraitCollection {
+    %orig;
+    BHTApplyDimSolidColorView((UIView*)self);
 }
 
 %end
