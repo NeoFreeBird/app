@@ -1,10 +1,7 @@
 #import "WebReply.h"
-#import "../HookHelpers.h"
 
-// MARK: - Hooks
+static const void* ReplyWebViewDismissingKey = &ReplyWebViewDismissingKey;
 
-// The inline reply button has no dedicated ObjC subclass in 12.3; every inline
-// reply tap funnels through this handler with the status being replied to.
 %hook T1StatusViewInlineActionTapEventHandler
 - (void)performReplyActionWithAccount:(__unsafe_unretained id)account
                                 event:(__unsafe_unretained id)event
