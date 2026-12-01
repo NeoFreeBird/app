@@ -1,10 +1,6 @@
 #import "../HookHelpers.h"
 
-static AuthViewController* padlockController = nil;
-static BOOL padlockAuthenticated = NO;
-static BOOL testAlertScheduled = NO;
-static NSString* const testAlertVersionKey = @"nfb_test_alert_last_seen_version";
-
+// Shared by the lifecycle hooks and the overlay's authentication callback.
 extern BOOL padlockAuthenticated;
 extern AuthViewController* padlockController;
 UIWindow* activeKeyWindow(void);
