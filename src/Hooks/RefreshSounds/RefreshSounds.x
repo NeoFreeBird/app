@@ -1,10 +1,30 @@
 #import "RefreshSounds.h"
+#import "../Confirmations/Confirmations.h"
 
 // MARK: - Restore Pull-To-Refresh Sounds
 
 %hook TFNPullToRefreshControl
 
 static char kManualRefreshKey;
+static char kRefreshConfirmationPendingKey;
+
+- (void)_beginRefreshingFromScrollView:(UIScrollView*)scrollView {
+    if ([objc_getAssociatedObject(self, &kRefreshConfirmationPendingKey) boolValue]) {
+        return;
+    }
+
+    if (![BHTSettings boolForKey:@"confirm_timeline_refresh"] || [self loading]) {
+        return %orig;
+    }
+
+    objc_setAssociatedObject(self, &kRefreshConfirmationPendingKey, @YES, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+    ShowConfirmationWithCancel(^{
+        %orig;
+        objc_setAssociatedObject(self, &kRefreshConfirmationPendingKey, nil, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+    }, ^{
+        objc_setAssociatedObject(self, &kRefreshConfirmationPendingKey, nil, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+    });
+}
 
 - (void)_setStatus:(unsigned long long)status fromScrolling:(BOOL)fromScrolling {
     BOOL wasActive = [self loading];

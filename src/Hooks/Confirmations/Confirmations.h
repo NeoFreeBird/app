@@ -7,3 +7,4 @@ BOOL UndoTweetEnabled(void);
 BOOL FastBlockEnabled(void);
 void PlayCustomSendSound(void);
 void ShowConfirmation(void (^confirmed)(void));
+void ShowConfirmationWithCancel(void (^confirmed)(void), void (^cancelled)(void));
