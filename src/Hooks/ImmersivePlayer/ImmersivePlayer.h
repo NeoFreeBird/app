@@ -22,5 +22,6 @@ BOOL isUpwardPan(UIGestureRecognizer* gesture);
 TAVPlayer* immersivePagePlayer(UIView* pageView);
 void togglePlayback(TAVPlayer* player);
 
+void BHTRestoreVideoTimestamp(UIView* controls);
 void BHTUpdateDimVideoControls(UIView* controls);
 BOOL BHTRestoringVideoControlsBackground(void);
