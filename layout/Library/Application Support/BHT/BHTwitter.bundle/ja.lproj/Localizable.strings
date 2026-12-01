@@ -237,6 +237,8 @@
 "REPLY_IN_WEBVIEW_DETAIL" = "返信が送信できない場合の代替手段。アプリ内ではなくx.comで返信します。";
 "LIQUID_GLASS_TITLE" = "リキッドグラスを有効にする";
 "LIQUID_GLASS_DETAIL" = "Xの新しいリキッドグラスインターフェイスを有効にします。これは実験的な再デザインであり、問題を引き起こす可能性があります。";
+"VERTICAL_TAB_RAIL_TITLE" = "縦型タブバー";
+"VERTICAL_TAB_RAIL_DETAIL" = "タブバーと投稿ボタンを画面横の縦型バーに移動します。X 12.46以降が必要です。";
 
 /* web */
 
@@ -282,6 +284,7 @@
 "RESTORE_TWEET_LABELS_DETAIL" = "ツイートがどのクライアントから送信されたかを表示します。";
 "LIQUID_GLASS_RESTART_ALERT_TITLE" = "再起動が必要です";
 "LIQUID_GLASS_RESTART_ALERT_MESSAGE" = "リキッドグラスのデザイン変更を適用するには、再起動が必要です。";
+"VERTICAL_TAB_RAIL_RESTART_ALERT_MESSAGE" = "垂直タブバーを有効にするには、再起動が必要です。";
 "LIQUID_GLASS_RESTART_ALERT_RESTART_BUTTON" = "再起動";
 "DEVELOPER_SECTION_HEADER_TITLE" = "開発者";
 "CUSTOM_FONTS_NAVIGATION_BUTTON_TITLE" = "カスタムフォント";

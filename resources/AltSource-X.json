@@ -10,7 +10,7 @@
       "name": "X",
       "bundleIdentifier": "com.atebits.Tweetie2",
       "developerName": "actuallyaridan, orionblur, nyaathea",
-      "subtitle": "NeoFreeBird version 7.3.1",
+      "subtitle": "NeoFreeBird version 7.4.0",
       "localizedDescription": "NeoFreeBird, looking like the modern X app.",
       "iconURL": "https://raw.githubusercontent.com/orionblur/NeoFreeBird/v7/resources/x_icon_rounded.png",
       "tintColor": "#000000",
@@ -23,6 +23,15 @@
         "https://raw.githubusercontent.com/NeoFreeBird/app/v7/resources/timeline/timeline5.png"
       ],
       "versions": [
+        {
+          "version": "12.46.1",
+          "buildVersion": "1",
+          "date": "2026-11-30T18:12:43Z",
+          "downloadURL": "https://github.com/NeoFreeBird/app/releases/download/v7.4.0/NeoFreeBird-sideloaded-X_7.4.0_12.46.1.ipa",
+          "size": 296052296,
+          "minOSVersion": "15.0",
+          "localizedDescription": "New Features\n- Added option to disable double-tap to like\n- Removed the “Calls” button\n- Added an option to stop rendering all media (helps with limited data)\n- Updated “Block Link Tracking” to skip t.co altogether\n- Added options to hide Tweets labeled as AI or Promoted\n- Added options to hide the “Videos” and “Articles” tabs in the History section\n- Added the option to enable a vertical tab bar for the iPhone\n- Enabled the experimental “Undo refresh” option for all users\n\nFixes\n- Fixed the message bar not showing up on iPad\n- Fixed X icons showing up in Twitter-branded apps and Twitter icons disappearing\n- Fixed some issues with forced LTR mode\n- Updated how blocking the typing indicator works\n- Fixed XChat attachments not loading\n- Fixed a few stale keys with the web reply option\n- Fixed some small bugs in timeline filtering\n- Fixed the tweak not bypassing all sensitive media warnings\n- Fixed the app hiding the old Twitter logo\n- Fixed the Dim theme not rendering some elements as white\n- Fixed longer tweets (only for X Premium users) not being able to be sent\n- Fixed the “Live” banner on users still appearing round when the “Square avatars” option was enabled\n- Fixed the Glass tab bar shrinking when exiting the app forcefully\n- Fixed major network stalls (should speed up the app considerably now)\n- Fixed the dim theme so that it no longer needs a restart to take effect\n- Fixed the app being extremely slow when run in LiveContainer\n- Fixed the web login option not working for users with the new web client and past 12.46"
+        },
         {
           "version": "12.39",
           "buildVersion": "20",
@@ -78,6 +87,8 @@
           "com.apple.developer.associated-domains"
         ],
         "privacy": {
+          "NSAlarmKitUsageDescription": "Grok Bot can set alarms and timers when you ask it to.",
+          "NSCalendarsFullAccessUsageDescription": "Grok Bot can read your calendar when you ask about your schedule, and add, change, or delete events when you ask it to.",
           "NSCalendarsUsageDescription": "Add events to your calendar from X.",
           "NSCameraUsageDescription": "Capture and post photos and videos from X.",
           "NSContactsUsageDescription": "We will securely upload your contacts to our servers to help you connect with friends and suggest users to follow on X.",
@@ -87,6 +98,7 @@
           "NSMicrophoneUsageDescription": "Capture and post videos with sound from X.",
           "NSPhotoLibraryAddUsageDescription": ">This lets you download photos and videos to your Photos.",
           "NSPhotoLibraryUsageDescription": "Allow access to share photos from your camera roll.",
+          "NSRemindersFullAccessUsageDescription": "Grok Bot can read your reminders when you ask about them, and add, change, or delete reminders when you ask it to.",
           "NSSpeechRecognitionUsageDescription": "Going forward, whenever you choose to share captions on this device, Apple will provide the service. Doing so helps make sure people of all hearing abilities can access your content.",
           "NSUserTrackingUsageDescription": "This helps X show you more relevant ads."
         }

@@ -1,5 +1,7 @@
 #import "WebReply.h"
 
+static const void* ReplyWebViewDismissingKey = &ReplyWebViewDismissingKey;
+
 %hook T1StatusViewInlineActionTapEventHandler
 - (void)performReplyActionWithAccount:(__unsafe_unretained id)account
                                 event:(__unsafe_unretained id)event
