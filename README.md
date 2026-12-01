@@ -73,6 +73,16 @@ I welcome all help on NeoFreeBird! Translations, bug fixes, and new features are
 
 > Note for Linux users: the current toolchain that ships with Theos is too outdated to build successfully ("Undefined symbols for architecture arm64"). Download the latest toolchain for your distro from [here](https://github.com/L1ghtmann/swift-toolchain-linux/releases/latest) and replace `$THEOS/toolchain/linux` with its contents.
 
+> Theos does not include the iOS 26.5 SDK that this project builds with. Download it into `$THEOS/sdks`:
+>
+> ```bash
+> git clone -n --depth=1 --filter=tree:0 https://github.com/xybp888/iOS-SDKs
+> git -C iOS-SDKs sparse-checkout set --no-cone iPhoneOS26.5.sdk
+> git -C iOS-SDKs checkout
+> mv iOS-SDKs/iPhoneOS26.5.sdk "$THEOS/sdks/"
+> rm -rf iOS-SDKs
+> ```
+
 2. Install [cyan](https://github.com/asdfzxcvbn/pyzule-rw) if you want sideload or TrollStore builds.
 3. Clone the NeoFreeBird repository:
 
