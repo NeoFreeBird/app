@@ -20,10 +20,7 @@ static char kRefreshConfirmationPendingKey;
     objc_setAssociatedObject(self, &kRefreshConfirmationPendingKey, @YES, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
     ShowConfirmationWithCancel(^{
         %orig;
-        objc_setAssociatedObject(self, &kRefreshConfirmationPendingKey, nil, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
-    }, ^{
-        objc_setAssociatedObject(self, &kRefreshConfirmationPendingKey, nil, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
-    });
+        objc_setAssociatedObject(self, &kRefreshConfirmationPendingKey, nil, OBJC_ASSOCIATION_RETAIN_NONATOMIC); }, ^{ objc_setAssociatedObject(self, &kRefreshConfirmationPendingKey, nil, OBJC_ASSOCIATION_RETAIN_NONATOMIC); });
 }
 
 - (void)_setStatus:(unsigned long long)status fromScrolling:(BOOL)fromScrolling {
