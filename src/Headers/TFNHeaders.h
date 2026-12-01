@@ -161,6 +161,7 @@
 
 @interface TFNSolidColorView : UIView
 @property (nonatomic, strong) UIColor* backgroundColor;
+@property (nonatomic, strong) UIColor* color;
 @end
 
 @interface UIImage (TFNAdditions)
