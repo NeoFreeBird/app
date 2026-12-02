@@ -48,8 +48,8 @@
 "MODERN_SETTINGS_TIMELINES_SUBTITLE" = "Remova anúncios, sugestões de contas e outros elementos desnecessários da cronologia.";
 "HIDE_WHO_TO_FOLLOW_TITLE" = "Ocultar 'Quem seguir'";
 "HIDE_WHO_TO_FOLLOW_DETAIL" = "Remove as sugestões de contas para seguir.";
-"HIDE_TIMELINE_PROMPTS_TITLE" = "Sem sugestões na cronologia";
-"HIDE_TIMELINE_PROMPTS_DETAIL" = "Remove faixas como 'Adicionar contactos'.";
+"HIDE_TIMELINE_PROMPTS_TITLE" = "Sem avisos na cronologia";
+"HIDE_TIMELINE_PROMPTS_DETAIL" = "Remove avisos como 'Adicionar contactos'.";
 "CONFIRM_TIMELINE_REFRESH_TITLE" = "Confirmar atualização da cronologia";
 "CONFIRM_TIMELINE_REFRESH_DETAIL" = "Pede confirmação antes de atualizar a cronologia.";
 "HIDE_VIDEOS_FOR_YOU_TITLE" = "Ocultar 'Vídeos para si'";
@@ -108,10 +108,10 @@
 "AUTO_HIGHEST_LOAD_TITLE" = "Multimédia de alta qualidade";
 "AUTO_HIGHEST_LOAD_DETAIL" = "Carrega sempre as fotografias e os vídeos na maior resolução possível.";
 "FORCE_TWEET_FULL_FRAME_TITLE" = "Imagens grandes";
-"RESTORE_VIDEO_TIMESTAMP_TITLE" = "Mostrar tempo do vídeo";
+"RESTORE_VIDEO_TIMESTAMP_TITLE" = "Mostrar tempo de reprodução do vídeo";
 "RESTORE_VIDEO_TIMESTAMP_DETAIL" = "Mostra a indicação do tempo no leitor de vídeo imersivo.";
-"DISABLE_DOUBLE_TAP_LIKE_TITLE" = "Desativar gosto com dois toques";
-"DISABLE_DOUBLE_TAP_LIKE_DETAIL" = "Impede que coloque gosto num vídeo ao tocar nele duas vezes.";
+"DISABLE_DOUBLE_TAP_LIKE_TITLE" = "Desativar o duplo toque para gostar";
+"DISABLE_DOUBLE_TAP_LIKE_DETAIL" = "Impede que goste de um vídeo ao tocar nele duas vezes.";
 "DISABLE_IMMERSIVE_SCROLL_TITLE" = "Desativar deslocamento no feed de vídeos";
 "DISABLE_VIDEO_DOCKING_TITLE" = "Sem vídeo flutuante";
 "DISABLE_VIDEO_DOCKING_DETAIL" = "Impede que o botão PiP apareça ao arrastar os vídeos para fora.";
@@ -163,8 +163,8 @@
 "UNDO_TWEET_TITLE" = "Anular Tweet";
 "TWEET_CONFIRM_TITLE" = "Confirmar Tweets";
 "TWEET_CONFIRM_DETAIL" = "Pede confirmação antes de publicar um Tweet.";
-"LIKE_CONFIRM_TITLE" = "Confirmar antes de colocar gosto";
-"LIKE_CONFIRM_DETAIL" = "Pede confirmação antes de colocar gosto num Tweet.";
+"LIKE_CONFIRM_TITLE" = "Confirmar antes de gostar";
+"LIKE_CONFIRM_DETAIL" = "Pede confirmação antes de indicar que gosta de um Tweet.";
 "TWEET_TO_IMAGE_TITLE" = "Guardar Tweet como imagem";
 "TWEET_TO_IMAGE_DETAIL" = "Mantenha premido o botão Partilhar para exportar Tweets como imagens.";
 "HIDE_VIEW_COUNT_TITLE" = "Ocultar visualizações";
@@ -180,7 +180,7 @@
 "DISABLE_MEDIA_CAROUSEL_TITLE" = "Desativar carrossel multimédia";
 "DISABLE_MEDIA_CAROUSEL_DETAIL" = "Repõe a apresentação antiga dos Tweets com vários conteúdos multimédia.";
 "HIDE_MEDIA_PREVIEWS_TITLE" = "Ocultar pré-visualizações multimédia";
-"HIDE_MEDIA_PREVIEWS_DETAIL" = "Oculta fotografias, vídeos e GIFs nas cronologias. (Modo de poupança de dados)";
+"HIDE_MEDIA_PREVIEWS_DETAIL" = "Oculta fotografias, vídeos e GIFs na cronologia para poupar dados.";
 "DISABLE_SENSITIVE_TWEET_WARNINGS_TITLE" = "Sem avisos de conteúdo sensível";
 "SHOW_POLL_RESULTS_TITLE" = "Ver resultados das sondagens antes de votar";
 "SHOW_POLL_RESULTS_DETAIL" = "Mostra os resultados junto às opções antes de votar.";
@@ -236,7 +236,7 @@
 "MODERN_SETTINGS_EXPERIMENTAL_TITLE" = "Labs";
 "MODERN_SETTINGS_EXPERIMENTAL_SUBTITLE" = "Experimente funcionalidades que ainda estão em testes.";
 "REPLY_IN_WEBVIEW_TITLE" = "Responder através da Web";
-"REPLY_IN_WEBVIEW_DETAIL" = "Alternativa caso não consiga enviar respostas. Envia-as através do x.com em vez da aplicação.";
+"REPLY_IN_WEBVIEW_DETAIL" = "Permite responder através do x.com, em vez da aplicação, caso o envio de respostas falhe.";
 "LIQUID_GLASS_TITLE" = "Ativar Liquid Glass";
 "LIQUID_GLASS_DETAIL" = "Ativa a nova interface Liquid Glass do X. É uma reformulação experimental e pode causar problemas.";
 "VERTICAL_TAB_RAIL_TITLE" = "Barra de separadores vertical";
