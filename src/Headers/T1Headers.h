@@ -396,6 +396,9 @@
 @interface _TtC14T1TwitterSwift28FleetLineAccessoryController : NSObject
 @end
 
+@interface T1FleetLineView : UIView
+@end
+
 @interface T1AppSplitViewController : UIViewController
 @property (nonatomic, readonly) UIViewController* extendedContentViewController;
 @property (nonatomic, weak) id delegate;

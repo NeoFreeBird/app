@@ -325,8 +325,8 @@
 
 // MARK: - Hide the Spaces bar
 
-// The bar is still the repurposed Fleets line; both home timeline implementations
-// share this visibility gate, re-evaluated on every content or settings update.
+// The bar is still the repurposed Fleets line. The legacy controller uses this
+// visibility gate; Liquid Glass uses the accessory controller below.
 %hook T1FleetLineHeaderController
 
 - (BOOL)_t1_shouldShowFleetLine {
@@ -347,6 +347,26 @@
 
 - (UIView*)accessoryView {
     return [BHTSettings boolForKey:@"hide_spaces"] ? nil : %orig;
+}
+
+%end
+
+%hook T1FleetLineView
+
+- (CGSize)intrinsicContentSize {
+    CGSize size = %orig;
+    if ([BHTSettings boolForKey:@"hide_spaces"]) {
+        size.height = 0;
+    }
+    return size;
+}
+
+- (CGSize)sizeThatFits:(CGSize)size {
+    CGSize fittedSize = %orig;
+    if ([BHTSettings boolForKey:@"hide_spaces"]) {
+        fittedSize.height = 0;
+    }
+    return fittedSize;
 }
 
 %end
