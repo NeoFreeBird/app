@@ -8,7 +8,7 @@
 "MODERN_SETTINGS_LAYOUT_TITLE" = "Geral";
 "MODERN_SETTINGS_LAYOUT_SUBTITLE" = "Bloqueie a aplicação, mantenha a barra de navegação visível e muito mais.";
 "PADLOCK_TITLE" = "Bloquear o Twitter";
-"PADLOCK_DETAIL" = "Exige Face ID ou um código para abrir o Twitter.";
+"PADLOCK_DETAIL" = "Exige Face ID ou um código de acesso para abrir o Twitter.";
 "HIDE_PROMOTED_TITLE" = "Sem anúncios";
 "HIDE_PROMOTED_DETAIL" = "Remove todos os anúncios.";
 "HIDE_PREMIUM_OFFER_TITLE" = "Sem sugestões do Twitter Blue";
@@ -74,7 +74,7 @@
 "HIDE_QUOTE_TWEETS_TITLE" = "Ocultar Tweets citados";
 "HIDE_QUOTE_TWEETS_DETAIL" = "Oculta os Tweets citados da cronologia.";
 "HIDE_VERIFIED_TWEETS_TITLE" = "Ocultar Tweets de contas verificadas";
-"HIDE_VERIFIED_TWEETS_DETAIL" = "Oculta os Tweets de contas verificadas na cronologia e nas respostas, exceto quando o autor lhes respondeu na mesma conversa ou segue a conta.";
+"HIDE_VERIFIED_TWEETS_DETAIL" = "Oculta os Tweets de contas verificadas na cronologia e nas respostas, exceto se o autor tiver respondido a esses Tweets na mesma conversa ou se seguir a conta.";
 "HIDE_VIDEO_HISTORY_TITLE" = "Ocultar separador Vídeos do histórico";
 "HIDE_VIDEO_HISTORY_DETAIL" = "Remove o separador Vídeos do histórico depois de reiniciar a aplicação.";
 "HIDE_ARTICLE_HISTORY_TITLE" = "Ocultar separador Artigos do histórico";
@@ -163,14 +163,14 @@
 "UNDO_TWEET_TITLE" = "Anular Tweet";
 "TWEET_CONFIRM_TITLE" = "Confirmar Tweets";
 "TWEET_CONFIRM_DETAIL" = "Pede confirmação antes de publicar um Tweet.";
-"LIKE_CONFIRM_TITLE" = "Confirmar gostos";
+"LIKE_CONFIRM_TITLE" = "Confirmar antes de colocar gosto";
 "LIKE_CONFIRM_DETAIL" = "Pede confirmação antes de colocar gosto num Tweet.";
 "TWEET_TO_IMAGE_TITLE" = "Guardar Tweet como imagem";
 "TWEET_TO_IMAGE_DETAIL" = "Mantenha premido o botão Partilhar para exportar Tweets como imagens.";
 "HIDE_VIEW_COUNT_TITLE" = "Ocultar visualizações";
 "HIDE_VIEW_COUNT_DETAIL" = "Oculta o número de visualizações dos Tweets.";
 "HIDE_BOOKMARK_BUTTON_TITLE" = "Ocultar marcadores";
-"HIDE_BOOKMARK_BUTTON_DETAIL" = "Remove o botão de guardar nos marcadores dos Tweets.";
+"HIDE_BOOKMARK_BUTTON_DETAIL" = "Remove dos Tweets o botão para guardar nos marcadores.";
 "HIDE_DOWNVOTE_BUTTON_TITLE" = "Ocultar votos negativos";
 "HIDE_DOWNVOTE_BUTTON_DETAIL" = "Remove o botão de voto negativo dos Tweets.";
 "HIDE_MADE_ON_X_TITLE" = "Ocultar 'Feito no X'";
@@ -236,7 +236,7 @@
 "MODERN_SETTINGS_EXPERIMENTAL_TITLE" = "Labs";
 "MODERN_SETTINGS_EXPERIMENTAL_SUBTITLE" = "Experimente funcionalidades que ainda estão em testes.";
 "REPLY_IN_WEBVIEW_TITLE" = "Responder através da Web";
-"REPLY_IN_WEBVIEW_DETAIL" = "Alternativa caso não consiga enviar respostas. Responde através de x.com em vez da aplicação.";
+"REPLY_IN_WEBVIEW_DETAIL" = "Alternativa caso não consiga enviar respostas. Envia-as através do x.com em vez da aplicação.";
 "LIQUID_GLASS_TITLE" = "Ativar Liquid Glass";
 "LIQUID_GLASS_DETAIL" = "Ativa a nova interface Liquid Glass do X. É uma reformulação experimental e pode causar problemas.";
 "VERTICAL_TAB_RAIL_TITLE" = "Barra de separadores vertical";
@@ -308,7 +308,7 @@
 "COPY_PROFILE_INFO_MENU_OPTION_7" = "Copiar ID do utilizador";
 "COPY_PROFILE_INFO_MENU_OPTION_8" = "Copiar data de adesão";
 "THEME_SETTINGS_NAVIGATION_TITLE" = "Tema";
-"THEME_SETTINGS_NAVIGATION_DETAIL" = "Escolha uma cor para o tema do Twitter. Só poderá ver esta alteração na sua conta.";
+"THEME_SETTINGS_NAVIGATION_DETAIL" = "Escolha uma cor para o tema do Twitter. Esta alteração só será visível para si.";
 "CUSTOM_TAB_BAR_SETTINGS_NAVIGATION_TITLE" = "Navegação personalizada";
 "CUSTOM_TAB_BAR_UNAVAILABLE_MESSAGE" = "A personalização da barra de separadores não está disponível nesta versão da aplicação.";
 "CUSTOM_TAB_BAR_GRID_DETAIL" = "Toque num destino para o adicionar ou remover. Arraste a barra abaixo para alterar a ordem.";
@@ -359,7 +359,7 @@
 "SUBSCRIPTION_UNDO_SEND_DURATION_TITLE" = "Duração para anular o envio";
 "SUBSCRIPTION_UNDO_SEND_DURATION_DETAIL" = "Escolha durante quanto tempo o botão para anular o envio fica disponível depois de publicar um Tweet.";
 "SETTINGS_RESET_CONFIRM_TITLE" = "Repor todas as definições?";
-"SETTINGS_RESET_CONFIRM_MESSAGE" = "Esta ação irá repor as predefinições de todas as definições do NeoFreeBird.";
+"SETTINGS_RESET_CONFIRM_MESSAGE" = "Todas as definições do NeoFreeBird serão repostas para os valores predefinidos.";
 "SETTINGS_RESET_CONFIRM_BUTTON" = "Repor";
 "SETTINGS_RESET_SUCCESS_TITLE" = "Definições repostas";
 "SETTINGS_RESET_SUCCESS_MESSAGE" = "Todas as definições foram repostas. Reinicie a aplicação para aplicar todas as alterações.";
