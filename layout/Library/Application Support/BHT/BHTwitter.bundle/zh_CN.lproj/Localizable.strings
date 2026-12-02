@@ -233,6 +233,9 @@
 
 "MODERN_SETTINGS_EXPERIMENTAL_TITLE" = "实验室";
 "MODERN_SETTINGS_EXPERIMENTAL_SUBTITLE" = "试用正在测试的新功能。";
+"WIDE_TIMELINE_MARGINS_TITLE" = "宽屏时间线边距";
+"WIDE_TIMELINE_MARGINS_DETAIL" = "在展开的 iPhone Duo 上为帖子两侧留白。关闭后使用全屏宽度。需要重启应用。";
+"WIDE_TIMELINE_MARGINS_RESTART_ALERT_MESSAGE" = "请重启应用以应用时间线边距设置。";
 "REPLY_IN_WEBVIEW_TITLE" = "在网页视图中回复";
 "REPLY_IN_WEBVIEW_DETAIL" = "在网页视图中打开回复框以避开 attestation。";
 "LIQUID_GLASS_TITLE" = "启用 Liquid Glass";
