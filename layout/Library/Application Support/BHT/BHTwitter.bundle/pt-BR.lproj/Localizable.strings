@@ -50,6 +50,8 @@
 "HIDE_WHO_TO_FOLLOW_DETAIL" = "Remove sugestões de perfis para seguir.";
 "HIDE_TIMELINE_PROMPTS_TITLE" = "Sem avisos na timeline";
 "HIDE_TIMELINE_PROMPTS_DETAIL" = "Remove banners como 'Adicionar contatos'.";
+"CONFIRM_TIMELINE_REFRESH_TITLE" = "Confirmar atualização da timeline";
+"CONFIRM_TIMELINE_REFRESH_DETAIL" = "Solicita confirmação antes de atualizar sua timeline.";
 "HIDE_VIDEOS_FOR_YOU_TITLE" = "Ocultar 'Vídeos para você'";
 "HIDE_VIDEOS_FOR_YOU_DETAIL" = "Oculta o módulo 'Vídeos para você' da timeline.";
 "HIDE_SPACES_TITLE" = "Ocultar barra do Spaces";
