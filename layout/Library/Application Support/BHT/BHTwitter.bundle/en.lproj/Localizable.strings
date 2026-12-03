@@ -235,6 +235,9 @@
 
 "MODERN_SETTINGS_EXPERIMENTAL_TITLE" = "Labs";
 "MODERN_SETTINGS_EXPERIMENTAL_SUBTITLE" = "Try features we're currently testing.";
+"WIDE_TIMELINE_MARGINS_TITLE" = "Wide timeline margins";
+"WIDE_TIMELINE_MARGINS_DETAIL" = "Adds space on both sides of posts on the unfolded iPhone Duo. Turn off to use the full width. Requires a restart.";
+"WIDE_TIMELINE_MARGINS_RESTART_ALERT_MESSAGE" = "Restart the app to apply the timeline margin setting.";
 "REPLY_IN_WEBVIEW_TITLE" = "Reply in web view";
 "REPLY_IN_WEBVIEW_DETAIL" = "Fallback if replies fail to send. Replies on x.com instead of in the app.";
 "LIQUID_GLASS_TITLE" = "Enable Liquid Glass";
