@@ -94,6 +94,17 @@ static id performShared(id target, SEL selector) {
 
 static NSString* stringOrEmpty(NSString* value) { return value ?: @""; }
 
+static NSString* webLoginLocalizedString(NSString* key) {
+    BHTBundle* bundle = [BHTBundle sharedBundle];
+    NSString* localized = [bundle localizedStringForKey:key];
+    if (![localized isEqualToString:key]) {
+        return localized;
+    }
+    // New login messages remain readable until the selected language is translated.
+    NSString* path = [bundle.mainBundle pathForResource:@"en" ofType:@"lproj"];
+    return [[NSBundle bundleWithPath:path] localizedStringForKey:key value:key table:nil] ?: key;
+}
+
 static BOOL getAccountUserID(id account, long long* userID) {
     if (!account || !userID || ![account respondsToSelector:@selector(userID)]) {
         return NO;
@@ -163,7 +174,8 @@ static id accountWithUsernameAndUserID(Class accountClass, NSString* username,
 @property (nonatomic, assign) BOOL asRootScreen;
 @property (nonatomic, assign) BOOL finished;
 @property (nonatomic, assign) BOOL sessionCheckInFlight;
-@property (nonatomic, assign) BOOL reportedHandoffFailure;
+@property (nonatomic, assign) BOOL manualSessionCheckRequested;
+@property (nonatomic, assign) BOOL manualSessionCheckInFlight;
 @end
 
 @implementation WebLoginViewController
@@ -213,6 +225,12 @@ static id accountWithUsernameAndUserID(Class accountClass, NSString* username,
 
     self.view.backgroundColor = [UIColor systemBackgroundColor];
     self.title = [[BHTBundle sharedBundle] localizedStringForKey:@"LOG_IN_TITLE"];
+
+    self.navigationItem.rightBarButtonItem = [[UIBarButtonItem alloc]
+        initWithTitle:webLoginLocalizedString(@"WEB_LOGIN_FINISH_ACTION")
+                style:UIBarButtonItemStyleDone
+               target:self
+               action:@selector(finishLoginTapped)];
 
     if (!self.asRootScreen) {
         self.navigationItem.leftBarButtonItem =
@@ -267,6 +285,18 @@ static id accountWithUsernameAndUserID(Class accountClass, NSString* username,
     self.pollTimer = nil;
     [self.observedCookieStore removeObserver:self];
     self.observedCookieStore = nil;
+    self.manualSessionCheckRequested = NO;
+    self.navigationItem.rightBarButtonItem.enabled = YES;
+}
+
+- (void)finishLoginTapped {
+    if (self.finished || !self.observedCookieStore || !self.view.window || self.presentedViewController) {
+        return;
+    }
+    // An automatic check already in flight will run a fresh check if it doesn't finish login.
+    self.manualSessionCheckRequested = YES;
+    self.navigationItem.rightBarButtonItem.enabled = NO;
+    [self checkForSession];
 }
 
 - (void)cancelTapped {
@@ -284,6 +314,31 @@ static id accountWithUsernameAndUserID(Class accountClass, NSString* username,
 
 #pragma mark - Session capture
 
+- (void)completeSessionCheckWithMessageKey:(NSString*)messageKey {
+    self.sessionCheckInFlight = NO;
+    if (self.manualSessionCheckRequested && !self.manualSessionCheckInFlight && !self.finished &&
+        self.observedCookieStore && self.view.window && !self.presentedViewController) {
+        [self checkForSession];
+        return;
+    }
+    BOOL showMessage = self.manualSessionCheckRequested;
+    self.manualSessionCheckInFlight = NO;
+    self.manualSessionCheckRequested = NO;
+    self.navigationItem.rightBarButtonItem.enabled = YES;
+    if (!showMessage || !messageKey || self.finished || !self.view.window || self.presentedViewController) {
+        return;
+    }
+
+    UIAlertController* alert = [UIAlertController
+        alertControllerWithTitle:webLoginLocalizedString(@"WEB_LOGIN_NOT_READY_TITLE")
+                         message:webLoginLocalizedString(messageKey)
+                  preferredStyle:UIAlertControllerStyleAlert];
+    [alert addAction:[UIAlertAction actionWithTitle:webLoginLocalizedString(@"OK_ACTION_LABEL")
+                                              style:UIAlertActionStyleDefault
+                                            handler:nil]];
+    [self presentViewController:alert animated:YES completion:nil];
+}
+
 - (void)cookiesDidChangeInCookieStore:(WKHTTPCookieStore*)cookieStore {
     if (cookieStore == self.observedCookieStore) {
         [self checkForSession];
@@ -291,21 +346,23 @@ static id accountWithUsernameAndUserID(Class accountClass, NSString* username,
 }
 
 - (void)checkForSession {
-    if (self.finished || self.sessionCheckInFlight || !self.observedCookieStore || !self.view.window) {
+    if (self.finished || self.sessionCheckInFlight || !self.observedCookieStore ||
+        !self.view.window || self.presentedViewController) {
         return;
     }
     self.sessionCheckInFlight = YES;
+    self.manualSessionCheckInFlight = self.manualSessionCheckRequested;
 
     [self.observedCookieStore getAllCookies:^(NSArray<NSHTTPCookie*>* cookies) {
         if (self.finished || !self.observedCookieStore || !self.view.window) {
-            self.sessionCheckInFlight = NO;
+            [self completeSessionCheckWithMessageKey:nil];
             return;
         }
 
         WKWebView* webView = self.webView;
         NSString* pageSite = loginSiteForHost(webView.URL.host);
         if (!pageSite) {
-            self.sessionCheckInFlight = NO;
+            [self completeSessionCheckWithMessageKey:@"WEB_LOGIN_SESSION_NOT_READY_MESSAGE"];
             return;
         }
         NSString* otherSite = [pageSite isEqualToString:@"x.com"] ? @"twitter.com" : @"x.com";
@@ -328,15 +385,16 @@ static id accountWithUsernameAndUserID(Class accountClass, NSString* username,
                 inFrame:nil
                 inContentWorld:WKContentWorld.pageWorld
                 completionHandler:^(id result, __unused NSError* error) {
-                    self.sessionCheckInFlight = NO;
                     if (self.finished || !self.observedCookieStore || !self.view.window ||
                         ![loginSiteForHost(webView.URL.host) isEqualToString:pageSite]) {
+                        [self completeSessionCheckWithMessageKey:@"WEB_LOGIN_SESSION_NOT_READY_MESSAGE"];
                         return;
                     }
                     NSString* username = [result isKindOfClass:[NSString class]] ? result : nil;
                     id existing = [self existingAccountForUserID:userID.longLongValue];
                     if (!username.length && (!existing || ![site isEqualToString:pageSite])) {
                         // A new native account needs the real handle. Recheck after hydration.
+                        [self completeSessionCheckWithMessageKey:@"WEB_LOGIN_ACCOUNT_NOT_READY_MESSAGE"];
                         return;
                     }
 
@@ -351,7 +409,7 @@ static id accountWithUsernameAndUserID(Class accountClass, NSString* username,
                 }];
             return;
         }
-        self.sessionCheckInFlight = NO;
+        [self completeSessionCheckWithMessageKey:@"WEB_LOGIN_SESSION_NOT_READY_MESSAGE"];
     }];
 }
 
@@ -390,13 +448,12 @@ static id accountWithUsernameAndUserID(Class accountClass, NSString* username,
                                                                 username:username
                                                                authToken:authToken];
     if (!account) {
-        if (!self.reportedHandoffFailure) {
-            self.reportedHandoffFailure = YES;
-        }
+        [self completeSessionCheckWithMessageKey:@"WEB_LOGIN_HANDOFF_FAILED_MESSAGE"];
         return;
     }
 
     self.finished = YES;
+    [self completeSessionCheckWithMessageKey:nil];
     [self stopSessionMonitoring];
     if (self.presentingViewController) {
         [self dismissViewControllerAnimated:YES
