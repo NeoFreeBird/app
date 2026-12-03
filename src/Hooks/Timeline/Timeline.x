@@ -1,6 +1,6 @@
 #import "Timeline.h"
-#import "TimelineLayout.h"
 #import "../Ads/Ads.h"
+#import "TimelineLayout.h"
 
 // MARK: - Hide "Discover more", who-to-follow and prompts
 
@@ -186,7 +186,7 @@
         return metrics;
     }
     CGFloat gutter = BHTTimelineGutter(window.bounds.size, metrics.canvasWidth, window.screen.scale,
-        UIDevice.currentDevice.userInterfaceIdiom == UIUserInterfaceIdiomPhone);
+                                       UIDevice.currentDevice.userInterfaceIdiom == UIUserInterfaceIdiomPhone);
     if (gutter == 0.0) {
         return metrics;
     }
@@ -194,9 +194,8 @@
     // Only inset timeline post rows, not settings, profile headers, prompts or
     // the conversation's focal post. X has used both ObjC and Swift names.
     id viewModel = unwrapDataViewItem(item);
-    Class statusClass = NSClassFromString(@"TwitterURT.URTTimelineStatusItemViewModel") ?:
-                        NSClassFromString(@"URTTimelineStatusItemViewModel") ?:
-                        NSClassFromString(@"T1URTTimelineStatusItemViewModel");
+    Class statusClass = NSClassFromString(@"TwitterURT.URTTimelineStatusItemViewModel") ?: NSClassFromString(@"URTTimelineStatusItemViewModel") ?
+                                                                                                                                                : NSClassFromString(@"T1URTTimelineStatusItemViewModel");
     if (!statusClass || ![viewModel isKindOfClass:statusClass]) {
         return metrics;
     }
