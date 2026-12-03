@@ -235,6 +235,9 @@
 
 "MODERN_SETTINGS_EXPERIMENTAL_TITLE" = "實驗功能";
 "MODERN_SETTINGS_EXPERIMENTAL_SUBTITLE" = "搶先試用我們正在測試的新功能。";
+"WIDE_TIMELINE_MARGINS_TITLE" = "寬螢幕時間軸邊距";
+"WIDE_TIMELINE_MARGINS_DETAIL" = "在展開的 iPhone Duo 上為貼文兩側留白。關閉後使用全螢幕寬度。需要重新啟動應用程式。";
+"WIDE_TIMELINE_MARGINS_RESTART_ALERT_MESSAGE" = "請重新啟動應用程式以套用時間軸邊距設定。";
 "REPLY_IN_WEBVIEW_TITLE" = "在內建瀏覽器中回覆";
 "REPLY_IN_WEBVIEW_DETAIL" = "當回覆無法傳送時的備用方案。改透過 x.com 網頁版而非應用程式內回覆。";
 "LIQUID_GLASS_TITLE" = "啟用 Liquid Glass";
