@@ -136,7 +136,7 @@ static __thread NSUInteger NFBLiquidGlassInstallationDepth;
     BOOL saved = ReportGenuineSubscription;
     ReportGenuineSubscription = YES;
     BOOL genuinePremium =
-        ((BOOL(*)(id, SEL))objc_msgSend)(provider, @selector(isPremiumTierUser));
+        ((BOOL (*)(id, SEL))objc_msgSend)(provider, @selector(isPremiumTierUser));
     ReportGenuineSubscription = saved;
 
     if (!genuinePremium) {
