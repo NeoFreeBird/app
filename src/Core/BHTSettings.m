@@ -469,7 +469,7 @@ static NSDictionary<NSString*, NSDictionary*>* BHTSettingsPages(void) {
                 @"subtitleKey": @"MODERN_SETTINGS_EXPERIMENTAL_SUBTITLE",
                 @"settings": @[
                     @{@"key": @"wide_timeline_margins",
-                      @"default": @YES,
+                      @"default": @NO,
                       @"type": @"toggle",
                       @"requiresRestart": @YES},
                     @{@"key": @"reply_in_webview",
