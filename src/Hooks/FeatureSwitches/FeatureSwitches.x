@@ -349,6 +349,14 @@ static __thread NSUInteger NFBLiquidGlassInstallationDepth;
 
 // MARK: - Sensitive media warnings
 
+%hook TFSTwitterSettings
+
+- (BOOL)showSensitiveMedia {
+    return [BHTSettings boolForKey:@"disable_sensitive_tweet_warnings"] ? YES : %orig;
+}
+
+%end
+
 %hook TFNTwitterStatus
 
 - (BOOL)hasImageInterstitial {
@@ -398,6 +406,7 @@ static __thread NSUInteger NFBLiquidGlassInstallationDepth;
 - (void)layoutSubviews {
     %orig;
     BHTUpdateSensitiveMediaRevealButton(self);
+    BHTScheduleSensitiveMediaReveal(self);
 }
 
 - (void)setBlurViewIsHidden:(BOOL)hidden {
