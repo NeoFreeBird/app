@@ -50,8 +50,6 @@
 "HIDE_WHO_TO_FOLLOW_DETAIL" = "Remove follow suggestions.";
 "HIDE_TIMELINE_PROMPTS_TITLE" = "No timeline prompts";
 "HIDE_TIMELINE_PROMPTS_DETAIL" = "Remove banners like 'Add contacts'.";
-"CONFIRM_TIMELINE_REFRESH_TITLE" = "Confirm timeline refresh";
-"CONFIRM_TIMELINE_REFRESH_DETAIL" = "Ask before refreshing your timeline.";
 "HIDE_VIDEOS_FOR_YOU_TITLE" = "Hide 'Videos for you'";
 "HIDE_VIDEOS_FOR_YOU_DETAIL" = "Hides the 'Videos for you' module in your timeline.";
 "HIDE_SPACES_TITLE" = "Hide the Spaces bar";

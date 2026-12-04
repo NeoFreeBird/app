@@ -91,8 +91,6 @@ static NSDictionary<NSString*, NSDictionary*>* BHTSettingsPages(void) {
                       @"default": @YES},
                     @{@"key": @"hide_timeline_prompts",
                       @"default": @YES},
-                    @{@"key": @"confirm_timeline_refresh",
-                      @"default": @NO},
                     @{@"key": @"hide_videos_for_you",
                       @"default": @NO},
                     @{@"key": @"hide_spaces",
