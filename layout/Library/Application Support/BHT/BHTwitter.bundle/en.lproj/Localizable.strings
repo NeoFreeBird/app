@@ -188,6 +188,8 @@
 "UPLOAD_FULL_HD_VIDEOS_DETAIL" = "Unlock the ability to upload videos in 1080p.";
 "CUSTOM_SEND_SOUND_TITLE" = "Import send sound";
 "CUSTOM_SEND_SOUND_DEFAULT" = "No custom sound selected";
+"CUSTOM_REFRESH_PULL_SOUND_TITLE" = "Import refresh pull sound";
+"CUSTOM_REFRESH_POP_SOUND_TITLE" = "Import refresh pop sound";
 "BYPASS_AGE_VERIFICATION_TITLE" = "Bypass age verification";
 "BYPASS_AGE_VERIFICATION_DETAIL" = "Skips the age verification flow for sensitive content.";
 "REPLY_SORTING_TITLE" = "No reply sorting";
@@ -371,6 +373,8 @@
 "SETTINGS_RESET_SUCCESS_MESSAGE" = "All settings have been restored. Restart the app for all changes to take effect.";
 "CUSTOM_SEND_SOUND_FAILED_TITLE" = "Send sound import failed";
 "CUSTOM_SEND_SOUND_TOO_LONG" = "The sound you selected is too long. It must be 7 seconds or shorter.";
+"CUSTOM_REFRESH_SOUND_FAILED_TITLE" = "Refresh sound import failed";
+"CUSTOM_REFRESH_SOUND_TOO_LONG" = "The sound you selected is too long. It must be 1.5 seconds or shorter.";
 "SETTINGS_EXPORT_FAILED_TITLE" = "Export failed";
 "SETTINGS_EXPORT_WRITE_FAILED" = "The settings file couldn't be created.";
 "SETTINGS_IMPORT_CONFIRM_TITLE" = "Import settings?";
