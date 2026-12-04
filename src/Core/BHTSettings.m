@@ -121,7 +121,23 @@ static NSDictionary<NSString*, NSDictionary*>* BHTSettingsPages(void) {
                     @{@"key": @"hide_article_history",
                       @"default": @NO},
                     @{@"key": @"restore_refresh_sounds",
-                      @"default": @YES}
+                      @"default": @YES},
+                    @{
+                        @"type": @"compactButton",
+                        @"titleKey": @"CUSTOM_REFRESH_PULL_SOUND_TITLE",
+                        @"parentKey": @"restore_refresh_sounds",
+                        @"action": @"importRefreshPullSound:",
+                        @"prefKeyForSubtitle": @"custom_refresh_pull_sound_name",
+                        @"subtitleDefaultKey": @"CUSTOM_SEND_SOUND_DEFAULT"
+                    },
+                    @{
+                        @"type": @"compactButton",
+                        @"titleKey": @"CUSTOM_REFRESH_POP_SOUND_TITLE",
+                        @"parentKey": @"restore_refresh_sounds",
+                        @"action": @"importRefreshPopSound:",
+                        @"prefKeyForSubtitle": @"custom_refresh_pop_sound_name",
+                        @"subtitleDefaultKey": @"CUSTOM_SEND_SOUND_DEFAULT"
+                    },
                 ]
             },
             @"grok": @{

@@ -32,7 +32,9 @@ static NSString* const kAccentColorKey = @"bh_color_theme_selectedColor";
 static NSString* const kAppIconKey = @"bh_last_selected_app_icon";
 static NSString* const kPrimaryIconSentinel = @"PrimaryIcon";
 
-static NSArray* skippedKeys = @[@"custom_send_sound_name"];
+static NSArray* skippedKeys = @[@"custom_send_sound_name",
+                              @"custom_refresh_pull_sound_name",
+                              @"custom_refresh_pop_sound_name"];
 
 // The tab registry (every tab seen on this device) is deliberately absent: it
 // is captured metadata, not a choice, and is rebuilt on launch.
