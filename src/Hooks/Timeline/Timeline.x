@@ -79,6 +79,7 @@
     context.inSearch = IsInHierarchyOfClass(dataViewController, @"TTSSearchContainerViewControllerV2") || IsInHierarchyOfClass(dataViewController, @"TTSSearchContainerViewController");
     context.inEditHistory = IsInEditHistory(dataViewController);
     context.inNotifications = IsInHierarchyOfClass(dataViewController, @"T1NotificationsViewController");
+    context.inList = IsInListTimeline(dataViewController);
 
     context.hideWhoToFollow = [BHTSettings boolForKey:@"hide_who_to_follow"];
     context.hidePrompts = [BHTSettings boolForKey:@"hide_timeline_prompts"];
@@ -131,6 +132,7 @@
            self.conversationRootUserID == other.conversationRootUserID &&
            self.inEditHistory == other.inEditHistory &&
            self.inNotifications == other.inNotifications &&
+           self.inList == other.inList &&
            self.hideAITweets == other.hideAITweets &&
            self.hidePaidTweets == other.hidePaidTweets &&
            (self.authorRepliedToUserIDs == other.authorRepliedToUserIDs ||
