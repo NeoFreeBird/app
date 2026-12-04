@@ -235,6 +235,9 @@
 
 "MODERN_SETTINGS_EXPERIMENTAL_TITLE" = "実験的機能";
 "MODERN_SETTINGS_EXPERIMENTAL_SUBTITLE" = "現在テスト中の実験的な機能を利用できます。";
+"WIDE_TIMELINE_MARGINS_TITLE" = "タイムラインの余白を広げる";
+"WIDE_TIMELINE_MARGINS_DETAIL" = "展開した iPhone Duo の投稿の両側にスペースを追加します。オフにすると全幅を使用します。再起動が必要です。";
+"WIDE_TIMELINE_MARGINS_RESTART_ALERT_MESSAGE" = "タイムラインの余白設定を適用するには、アプリを再起動してください。";
 "REPLY_IN_WEBVIEW_TITLE" = "ウェブビューで返信";
 "REPLY_IN_WEBVIEW_DETAIL" = "返信が送信できない場合の代替手段。アプリ内ではなくx.comで返信します。";
 "LIQUID_GLASS_TITLE" = "リキッドグラスを有効にする";
@@ -336,6 +339,11 @@
 "PASSWORD_LABEL" = "パスワード";
 "LOG_IN_ACTION_LABEL" = "ログイン";
 "LOG_IN_TITLE" = "ログイン";
+"WEB_LOGIN_FINISH_ACTION" = "ログインを完了";
+"WEB_LOGIN_NOT_READY_TITLE" = "ログインを完了できませんでした";
+"WEB_LOGIN_SESSION_NOT_READY_MESSAGE" = "ログインセッションがまだ準備できていません。このページでサインインを完了してから、もう一度「ログインを完了」をタップしてください。";
+"WEB_LOGIN_ACCOUNT_NOT_READY_MESSAGE" = "サインインしていますが、アカウントの詳細情報の準備がまだできていません。このウィンドウでホームタイムラインを開き、読み込みが完了するのを待ってから、もう一度「ログインを完了」をタップしてください。";
+"WEB_LOGIN_HANDOFF_FAILED_MESSAGE" = "ログインセッションが見つかりましたが、アプリにアカウントを追加できませんでした。「ログインを完了」をタップしてもう一度お試しください。";
 "LEGACY_LOGIN_CLASSES_MISSING_MESSAGE" = "ログインに必要なクラスが見つかりません。";
 "LEGACY_LOGIN_BUILD_COMMAND_FAILED_MESSAGE" = "コマンドを構築できませんでした。";
 "LEGACY_LOGIN_CRASH_AVOIDED_TITLE" = "クラッシュを回避しました";
