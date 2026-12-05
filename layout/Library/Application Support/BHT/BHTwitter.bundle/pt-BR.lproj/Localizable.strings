@@ -50,8 +50,6 @@
 "HIDE_WHO_TO_FOLLOW_DETAIL" = "Remove sugestões de perfis para seguir.";
 "HIDE_TIMELINE_PROMPTS_TITLE" = "Sem avisos na timeline";
 "HIDE_TIMELINE_PROMPTS_DETAIL" = "Remove banners como 'Adicionar contatos'.";
-"CONFIRM_TIMELINE_REFRESH_TITLE" = "Confirmar atualização da timeline";
-"CONFIRM_TIMELINE_REFRESH_DETAIL" = "Solicita confirmação antes de atualizar sua timeline.";
 "HIDE_VIDEOS_FOR_YOU_TITLE" = "Ocultar 'Vídeos para você'";
 "HIDE_VIDEOS_FOR_YOU_DETAIL" = "Oculta o módulo 'Vídeos para você' da timeline.";
 "HIDE_SPACES_TITLE" = "Ocultar barra do Spaces";
@@ -235,6 +233,9 @@
 
 "MODERN_SETTINGS_EXPERIMENTAL_TITLE" = "Labs";
 "MODERN_SETTINGS_EXPERIMENTAL_SUBTITLE" = "Experimente recursos que ainda estão em testes.";
+"WIDE_TIMELINE_MARGINS_TITLE" = "Margens amplas na timeline";
+"WIDE_TIMELINE_MARGINS_DETAIL" = "Adiciona espaço nas laterais das publicações no iPhone Duo aberto. Desative para utilizar toda a largura da tela. É necessário reiniciar o aplicativo.";
+"WIDE_TIMELINE_MARGINS_RESTART_ALERT_MESSAGE" = "Reinicie o aplicativo para aplicar o ajuste das margens da timeline.";
 "REPLY_IN_WEBVIEW_TITLE" = "Responder pela web";
 "REPLY_IN_WEBVIEW_DETAIL" = "Alternativa caso uma resposta falhe. Responde pelo x.com em vez do app.";
 "LIQUID_GLASS_TITLE" = "Ativar Liquid Glass";
@@ -336,6 +337,11 @@
 "PASSWORD_LABEL" = "Senha";
 "LOG_IN_ACTION_LABEL" = "Entrar";
 "LOG_IN_TITLE" = "Entrar";
+"WEB_LOGIN_FINISH_ACTION" = "Concluir login";
+"WEB_LOGIN_NOT_READY_TITLE" = "Não foi possível concluir o login";
+"WEB_LOGIN_SESSION_NOT_READY_MESSAGE" = "Sua sessão de login ainda não está pronta. Conclua o login nesta página e toque novamente em \"Concluir login\".";
+"WEB_LOGIN_ACCOUNT_NOT_READY_MESSAGE" = "Você já entrou, mas os dados da sua conta ainda não estão disponíveis. Abra sua timeline inicial nesta janela, aguarde o carregamento e toque novamente em \"Concluir login\".";
+"WEB_LOGIN_HANDOFF_FAILED_MESSAGE" = "Sua sessão de login foi encontrada, mas o aplicativo não conseguiu adicionar sua conta. Toque em \"Concluir login\" para tentar novamente.";
 "LEGACY_LOGIN_CLASSES_MISSING_MESSAGE" = "Classes de login ausentes.";
 "LEGACY_LOGIN_BUILD_COMMAND_FAILED_MESSAGE" = "Não foi possível criar o comando.";
 "LEGACY_LOGIN_CRASH_AVOIDED_TITLE" = "Falha evitada";
