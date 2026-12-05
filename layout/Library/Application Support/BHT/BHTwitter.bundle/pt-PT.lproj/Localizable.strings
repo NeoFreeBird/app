@@ -50,8 +50,6 @@
 "HIDE_WHO_TO_FOLLOW_DETAIL" = "Remove as sugestões de contas para seguir.";
 "HIDE_TIMELINE_PROMPTS_TITLE" = "Sem avisos na cronologia";
 "HIDE_TIMELINE_PROMPTS_DETAIL" = "Remove avisos como 'Adicionar contactos'.";
-"CONFIRM_TIMELINE_REFRESH_TITLE" = "Confirmar atualização da cronologia";
-"CONFIRM_TIMELINE_REFRESH_DETAIL" = "Pede confirmação antes de atualizar a cronologia.";
 "HIDE_VIDEOS_FOR_YOU_TITLE" = "Ocultar 'Vídeos para si'";
 "HIDE_VIDEOS_FOR_YOU_DETAIL" = "Oculta o módulo 'Vídeos para si' da cronologia.";
 "HIDE_SPACES_TITLE" = "Ocultar barra do Spaces";
@@ -235,6 +233,9 @@
 
 "MODERN_SETTINGS_EXPERIMENTAL_TITLE" = "Labs";
 "MODERN_SETTINGS_EXPERIMENTAL_SUBTITLE" = "Experimente funcionalidades que ainda estão em testes.";
+"WIDE_TIMELINE_MARGINS_TITLE" = "Margens amplas na cronologia";
+"WIDE_TIMELINE_MARGINS_DETAIL" = "Adiciona espaço dos dois lados das publicações no iPhone Duo desdobrado. Desative para utilizar toda a largura do ecrã. É necessário reiniciar a aplicação.";
+"WIDE_TIMELINE_MARGINS_RESTART_ALERT_MESSAGE" = "Reinicie a aplicação para aplicar a definição das margens da cronologia.";
 "REPLY_IN_WEBVIEW_TITLE" = "Responder através da Web";
 "REPLY_IN_WEBVIEW_DETAIL" = "Permite responder através do x.com, em vez da aplicação, caso o envio de respostas falhe.";
 "LIQUID_GLASS_TITLE" = "Ativar Liquid Glass";
@@ -336,6 +337,11 @@
 "PASSWORD_LABEL" = "Palavra-passe";
 "LOG_IN_ACTION_LABEL" = "Iniciar sessão";
 "LOG_IN_TITLE" = "Iniciar sessão";
+"WEB_LOGIN_FINISH_ACTION" = "Concluir início de sessão";
+"WEB_LOGIN_NOT_READY_TITLE" = "Não foi possível concluir o início de sessão";
+"WEB_LOGIN_SESSION_NOT_READY_MESSAGE" = "A sua sessão ainda não está pronta. Conclua o início de sessão nesta página e volte a tocar em «Concluir início de sessão».";
+"WEB_LOGIN_ACCOUNT_NOT_READY_MESSAGE" = "Já iniciou sessão, mas os dados da sua conta ainda não estão disponíveis. Abra a cronologia inicial nesta janela, aguarde que carregue e volte a tocar em «Concluir início de sessão».";
+"WEB_LOGIN_HANDOFF_FAILED_MESSAGE" = "A sua sessão foi encontrada, mas a aplicação não conseguiu adicionar a sua conta. Toque em «Concluir início de sessão» para voltar a tentar.";
 "LEGACY_LOGIN_CLASSES_MISSING_MESSAGE" = "Classes de início de sessão em falta.";
 "LEGACY_LOGIN_BUILD_COMMAND_FAILED_MESSAGE" = "Não foi possível criar o comando.";
 "LEGACY_LOGIN_CRASH_AVOIDED_TITLE" = "Falha evitada";
