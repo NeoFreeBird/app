@@ -233,10 +233,15 @@
 
 "MODERN_SETTINGS_EXPERIMENTAL_TITLE" = "المختبر";
 "MODERN_SETTINGS_EXPERIMENTAL_SUBTITLE" = "جرّب ميزات نختبرها حاليًا.";
+"WIDE_TIMELINE_MARGINS_TITLE" = "مسافات جانبية أوسع";
+"WIDE_TIMELINE_MARGINS_DETAIL" = "يضيف مسافات على جانبي المنشورات عند فتح جهاز iPhone Duo. عطّل الخيار لعرض المنشورات بعرض الشاشة بالكامل. يتطلب إعادة تشغيل التطبيق.";
+"WIDE_TIMELINE_MARGINS_RESTART_ALERT_MESSAGE" = "أعد تشغيل التطبيق لتطبيق إعدادات المسافات الجانبية.";
 "REPLY_IN_WEBVIEW_TITLE" = "الرد عبر عرض الويب";
 "REPLY_IN_WEBVIEW_DETAIL" = "خيار بديل عند تعذّر إرسال الردود. أرسل الردود عبر x.com بدلًا من التطبيق.";
 "LIQUID_GLASS_TITLE" = "تفعيل Liquid Glass";
 "LIQUID_GLASS_DETAIL" = "تفعيل واجهة Liquid Glass الجديدة في X. هذا تصميم تجريبي قد يسبب مشكلات.";
+"VERTICAL_TAB_RAIL_TITLE" = "شريط التبويبات الجانبي";
+"VERTICAL_TAB_RAIL_DETAIL" = "ينقل شريط التبويبات وزر النشر إلى شريط جانبي عمودي. يتطلب الإصدار X 12.46 أو أحدث.";
 
 /* web */
 
@@ -282,6 +287,7 @@
 "RESTORE_TWEET_LABELS_DETAIL" = "عرض التطبيق الذي نُشرت منه التغريدة.";
 "LIQUID_GLASS_RESTART_ALERT_TITLE" = "إعادة التشغيل مطلوبة";
 "LIQUID_GLASS_RESTART_ALERT_MESSAGE" = "تتطلب واجهة Liquid Glass الجديدة إعادة تشغيل التطبيق لتفعيلها.";
+"VERTICAL_TAB_RAIL_RESTART_ALERT_MESSAGE" = "أعد تشغيل التطبيق لتفعيل شريط التبويبات الجانبي.";
 "LIQUID_GLASS_RESTART_ALERT_RESTART_BUTTON" = "إعادة التشغيل";
 "DEVELOPER_SECTION_HEADER_TITLE" = "المطورون";
 "CUSTOM_FONTS_NAVIGATION_BUTTON_TITLE" = "خطوط مخصصة";
@@ -331,6 +337,11 @@
 "PASSWORD_LABEL" = "كلمة المرور";
 "LOG_IN_ACTION_LABEL" = "تسجيل الدخول";
 "LOG_IN_TITLE" = "تسجيل الدخول";
+"WEB_LOGIN_FINISH_ACTION" = "إتمام تسجيل الدخول";
+"WEB_LOGIN_NOT_READY_TITLE" = "لم يكتمل تسجيل الدخول";
+"WEB_LOGIN_SESSION_NOT_READY_MESSAGE" = "جلسة تسجيل الدخول غير جاهزة بعد. أكمل تسجيل الدخول من هذه الصفحة، ثم اضغط على «إتمام تسجيل الدخول» مجددًا.";
+"WEB_LOGIN_ACCOUNT_NOT_READY_MESSAGE" = "تم تسجيل الدخول بنجاح، لكن بيانات الحساب لم تجهز بعد. افتح الصفحة الرئيسية في هذه النافذة وانتظر حتى يتم تحميلها، ثم اضغط على «إتمام تسجيل الدخول» مجددًا.";
+"WEB_LOGIN_HANDOFF_FAILED_MESSAGE" = "تم العثور على جلسة تسجيل الدخول، لكن تعذّرت إضافة حسابك إلى التطبيق. اضغط على «إتمام تسجيل الدخول» للمحاولة مجددًا.";
 "LEGACY_LOGIN_CLASSES_MISSING_MESSAGE" = "مكوّنات تسجيل الدخول غير متوفرة.";
 "LEGACY_LOGIN_BUILD_COMMAND_FAILED_MESSAGE" = "تعذّر إنشاء أمر تسجيل الدخول.";
 "LEGACY_LOGIN_CRASH_AVOIDED_TITLE" = "تفادي تعطل التطبيق";
