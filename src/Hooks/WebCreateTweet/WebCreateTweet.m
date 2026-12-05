@@ -2,6 +2,8 @@
 
 static const void* WebPostingUIDKey = &WebPostingUIDKey;
 static const void* CreateTweetWatcherKey = &CreateTweetWatcherKey;
+static const void* CreateTweetRequestKey = &CreateTweetRequestKey;
+static const void* WebPreparationPendingKey = &WebPreparationPendingKey;
 
 // MARK: - Request transform
 
@@ -218,6 +220,9 @@ NSMutableURLRequest* BHTWebRequestFromNativeSend(NSURLRequest* request) {
 
     NSString *authToken = nil, *ct0 = nil;
     if (!BHTResolveWebCredentials(postingUserID, &authToken, &ct0)) {
+        if (isCreateTweet && ![NSThread isMainThread]) {
+            NSLog(@"[NeoFreeBird] CreateTweet web preparation failed: session cookies unavailable; sign in again if retrying does not help.");
+        }
         return nil;
     }
 
@@ -236,6 +241,10 @@ NSMutableURLRequest* BHTWebRequestFromNativeSend(NSURLRequest* request) {
     if (token.length) {
         [outgoing setValue:token forHTTPHeaderField:@"x-client-transaction-id"];
     } else if (isCreateTweet) {
+        if (![NSThread isMainThread]) {
+            NSLog(@"[NeoFreeBird] CreateTweet web preparation failed: transaction ID helper is not ready.");
+            BHTResetWebSessionHelper();
+        }
         return nil;
     }
 
@@ -248,8 +257,51 @@ NSMutableURLRequest* BHTWebRequestFromNativeSend(NSURLRequest* request) {
 
 // MARK: - Task watcher
 
+// Native clients can use delegate delivery instead of completion blocks. Observe
+// just this task's response while forwarding every callback to its original owner.
+@interface CreateTweetResponseDelegate : NSObject <NSURLSessionDataDelegate>
+@property (nonatomic, strong) id originalDelegate;
+@property (nonatomic, weak) id sessionDelegate;
+@property (nonatomic, strong) NSMutableData* responseData;
+@property (nonatomic, assign) BOOL responseTooLarge;
+@end
+
+@implementation CreateTweetResponseDelegate
+- (BOOL)respondsToSelector:(SEL)selector {
+    return [super respondsToSelector:selector] || [self.originalDelegate respondsToSelector:selector];
+}
+
+- (id)forwardingTargetForSelector:(SEL)selector {
+    return [self.originalDelegate respondsToSelector:selector] ? self.originalDelegate : [super forwardingTargetForSelector:selector];
+}
+
+- (void)URLSession:(NSURLSession*)session dataTask:(NSURLSessionDataTask*)task didReceiveData:(NSData*)data {
+    if (!self.responseTooLarge) {
+        if (!self.responseData) self.responseData = [NSMutableData data];
+        if (self.responseData.length + data.length <= 1024 * 1024) {
+            [self.responseData appendData:data];
+        } else {
+            self.responseTooLarge = YES;
+            self.responseData = nil;
+        }
+    }
+    SEL selector = @selector(URLSession:dataTask:didReceiveData:);
+    id<NSURLSessionDataDelegate> target = [self.originalDelegate respondsToSelector:selector] ? self.originalDelegate : self.sessionDelegate;
+    if ([target respondsToSelector:selector]) [target URLSession:session dataTask:task didReceiveData:data];
+}
+
+- (void)URLSession:(NSURLSession*)session task:(NSURLSessionTask*)task didCompleteWithError:(NSError*)error {
+    BHTProcessWebTaskResult(task, self.responseData, task.response);
+    self.responseData = nil;
+    SEL selector = @selector(URLSession:task:didCompleteWithError:);
+    id<NSURLSessionTaskDelegate> target = [self.originalDelegate respondsToSelector:selector] ? self.originalDelegate : self.sessionDelegate;
+    if ([target respondsToSelector:selector]) [target URLSession:session task:task didCompleteWithError:error];
+}
+@end
+
 @interface CreateTweetWatcher : NSObject
 @property (nonatomic, copy) NSString* userID;
+@property (nonatomic, copy) NSURLRequest* request;
 @end
 
 @implementation CreateTweetWatcher
@@ -269,24 +321,27 @@ NSMutableURLRequest* BHTWebRequestFromNativeSend(NSURLRequest* request) {
     }
     objc_setAssociatedObject(task, CreateTweetWatcherKey, nil, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
 
-    NSInteger code = [task.response isKindOfClass:[NSHTTPURLResponse class]]
-                         ? [(NSHTTPURLResponse*)task.response statusCode]
-                         : 0;
-    // Only authentication failures invalidate CSRF. Rate limits and rejected tweet
-    // contents should not force another session refresh. Ignore stale failures.
-    if ((code == 401 || code == 403) && keepAlive.userID.length) {
-        BHTInvalidateWebCredentials(keepAlive.userID, task.originalRequest);
-    }
+    BHTProcessWebResponse(keepAlive.userID, keepAlive.request, task.response, nil);
 }
 @end
 
-void BHTWatchCreateTweetTask(id task, NSURLRequest* request) {
+void BHTWatchCreateTweetTask(id task, NSURLRequest* request, id sessionDelegate) {
+    if (![task isKindOfClass:[NSURLSessionTask class]]) return;
+    NSURLSessionTask* sessionTask = task;
+    if (isCreateTweetURL(sessionTask.originalRequest.URL) && ![sessionTask.delegate isKindOfClass:[CreateTweetResponseDelegate class]]) {
+        CreateTweetResponseDelegate* observer = [CreateTweetResponseDelegate new];
+        observer.originalDelegate = sessionTask.delegate;
+        observer.sessionDelegate = sessionDelegate;
+        sessionTask.delegate = observer;
+    }
     NSString* userID = objc_getAssociatedObject(request, WebPostingUIDKey);
-    if (![task isKindOfClass:[NSURLSessionTask class]] || userID.length == 0) {
+    if (userID.length == 0) {
         return;
     }
     CreateTweetWatcher* watcher = [CreateTweetWatcher new];
     watcher.userID = userID;
+    watcher.request = request;
+    objc_setAssociatedObject(task, CreateTweetRequestKey, request, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
     objc_setAssociatedObject(task, CreateTweetWatcherKey, watcher, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
     @try {
         [task addObserver:watcher
@@ -295,6 +350,12 @@ void BHTWatchCreateTweetTask(id task, NSURLRequest* request) {
                   context:NULL];
     } @catch (__unused NSException* exception) {
     }
+}
+
+void BHTProcessWebTaskResult(NSURLSessionTask* task, NSData* data, NSURLResponse* response) {
+    NSURLRequest* request = objc_getAssociatedObject(task, CreateTweetRequestKey);
+    NSString* userID = objc_getAssociatedObject(request, WebPostingUIDKey);
+    if (userID.length) BHTProcessWebResponse(userID, request, response, data);
 }
 
 static BOOL replaceTaskRequest(NSURLSessionTask* task, NSURLRequest* request) {
@@ -307,8 +368,32 @@ static BOOL replaceTaskRequest(NSURLSessionTask* task, NSURLRequest* request) {
     return task.currentRequest == request;
 }
 
-void BHTPrepareWebTaskForResume(NSURLSessionTask* task) {
+BOOL BHTPrepareWebTaskForResume(NSURLSessionTask* task) {
     NSURLRequest* request = task.currentRequest ?: task.originalRequest;
+    NSString* userID = postingUserIDFromRequest(request);
+    BOOL needsWebPost = isCreateTweetURL(request.URL) && requestUsesNativeOAuth(request) &&
+                        (BHTNativeCreateTweetInterceptEnabled() || isCookieLoginUserID(userID));
+    if (task.state == NSURLSessionTaskStateSuspended && needsWebPost) {
+        @synchronized(task) {
+            if (objc_getAssociatedObject(task, WebPreparationPendingKey)) return NO;
+            objc_setAssociatedObject(task, WebPreparationPendingKey, @YES, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+        }
+        // Main-thread task creation cannot wait for WebKit or a fresh ct0. Finish
+        // preparation off-thread before allowing this task to reach the network.
+        dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0), ^{
+            NSMutableURLRequest* outgoing = BHTWebRequestFromNativeSend(request);
+            if (task.state != NSURLSessionTaskStateSuspended) return;
+            if (outgoing && replaceTaskRequest(task, outgoing)) {
+                BHTWatchCreateTweetTask(task, outgoing, nil);
+            } else {
+                NSLog(@"[NeoFreeBird] Cancelled unprepared CreateTweet instead of sending native OAuth. Retry after the web session is ready.");
+                [task cancel];
+            }
+            objc_setAssociatedObject(task, WebPreparationPendingKey, nil, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+            [task resume];
+        });
+        return NO;
+    }
     BOOL tonMediaDownload = isTonMediaDownload(request);
     BOOL grokOAuthRequest = isGrokURL(request.URL) && requestUsesNativeOAuth(request);
     if (task.state == NSURLSessionTaskStateSuspended && (tonMediaDownload || grokOAuthRequest)) {
@@ -317,4 +402,5 @@ void BHTPrepareWebTaskForResume(NSURLSessionTask* task) {
             replaceTaskRequest(task, outgoing);
         }
     }
+    return YES;
 }

@@ -58,8 +58,7 @@
 
 %hook NSURLSessionTask
 - (void)resume {
-    BHTPrepareWebTaskForResume(self);
-    %orig;
+    if (BHTPrepareWebTaskForResume(self)) %orig;
 }
 %end
 
@@ -68,15 +67,28 @@
 - (NSURLSessionDataTask*)dataTaskWithRequest:(NSURLRequest*)request {
     NSMutableURLRequest* outgoing = BHTWebRequestFromNativeSend(request);
     NSURLSessionDataTask* task = %orig(outgoing ?: request);
-    BHTWatchCreateTweetTask(task, outgoing);
+    BHTWatchCreateTweetTask(task, outgoing, self.delegate);
     return task;
 }
 
 - (NSURLSessionDataTask*)dataTaskWithRequest:(NSURLRequest*)request
                            completionHandler:(id)completionHandler {
     NSMutableURLRequest* outgoing = BHTWebRequestFromNativeSend(request);
-    NSURLSessionDataTask* task = %orig(outgoing ?: request, completionHandler);
-    BHTWatchCreateTweetTask(task, outgoing);
+    BOOL isPost = [request.URL.path hasSuffix:@"/CreateTweet"] || [request.URL.path hasSuffix:@"/CreateNoteTweet"];
+    if (!completionHandler || !isPost) {
+        NSURLSessionDataTask* task = %orig(outgoing ?: request, completionHandler);
+        BHTWatchCreateTweetTask(task, outgoing, self.delegate);
+        return task;
+    }
+    __block __weak NSURLSessionDataTask* weakTask = nil;
+    void (^original)(NSData*, NSURLResponse*, NSError*) = completionHandler;
+    void (^completion)(NSData*, NSURLResponse*, NSError*) = ^(NSData* data, NSURLResponse* response, NSError* error) {
+        BHTProcessWebTaskResult(weakTask, data, response);
+        original(data, response, error);
+    };
+    NSURLSessionDataTask* task = %orig(outgoing ?: request, completion);
+    weakTask = task;
+    BHTWatchCreateTweetTask(task, outgoing, self.delegate);
     return task;
 }
 
@@ -84,7 +96,7 @@
                                     delegate:(id)delegate {
     NSMutableURLRequest* outgoing = BHTWebRequestFromNativeSend(request);
     NSURLSessionDataTask* task = %orig(outgoing ?: request, delegate);
-    BHTWatchCreateTweetTask(task, outgoing);
+    BHTWatchCreateTweetTask(task, outgoing, self.delegate);
     return task;
 }
 
@@ -93,28 +105,28 @@
                                delegateQueue:(NSOperationQueue*)delegateQueue {
     NSMutableURLRequest* outgoing = BHTWebRequestFromNativeSend(request);
     NSURLSessionDataTask* task = %orig(outgoing ?: request, delegate, delegateQueue);
-    BHTWatchCreateTweetTask(task, outgoing);
+    BHTWatchCreateTweetTask(task, outgoing, self.delegate);
     return task;
 }
 
 - (NSURLSessionUploadTask*)uploadTaskWithRequest:(NSURLRequest*)request fromData:(NSData*)bodyData {
     NSMutableURLRequest* outgoing = BHTWebRequestFromNativeSend(request);
     NSURLSessionUploadTask* task = %orig(outgoing ?: request, bodyData);
-    BHTWatchCreateTweetTask(task, outgoing);
+    BHTWatchCreateTweetTask(task, outgoing, self.delegate);
     return task;
 }
 
 - (NSURLSessionUploadTask*)uploadTaskWithRequest:(NSURLRequest*)request fromFile:(NSURL*)fileURL {
     NSMutableURLRequest* outgoing = BHTWebRequestFromNativeSend(request);
     NSURLSessionUploadTask* task = %orig(outgoing ?: request, fileURL);
-    BHTWatchCreateTweetTask(task, outgoing);
+    BHTWatchCreateTweetTask(task, outgoing, self.delegate);
     return task;
 }
 
 - (NSURLSessionUploadTask*)uploadTaskWithStreamedRequest:(NSURLRequest*)request {
     NSMutableURLRequest* outgoing = BHTWebRequestFromNativeSend(request);
     NSURLSessionUploadTask* task = %orig(outgoing ?: request);
-    BHTWatchCreateTweetTask(task, outgoing);
+    BHTWatchCreateTweetTask(task, outgoing, self.delegate);
     return task;
 }
 

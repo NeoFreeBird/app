@@ -35,3 +35,9 @@ xcrun --sdk macosx clang -fobjc-arc -fblocks -Isrc \
 xcrun --sdk macosx clang -Isrc -framework CoreGraphics \
     tests/TimelineLayoutTests.c -o "$TEST_DIR/TimelineLayoutTests"
 "$TEST_DIR/TimelineLayoutTests"
+
+xcrun --sdk macosx clang -fobjc-arc -fblocks -Isrc \
+    -framework Foundation \
+    tests/WebSessionStateTests.m src/Hooks/WebCreateTweet/WebSessionState.m \
+    -o "$TEST_DIR/WebSessionStateTests"
+"$TEST_DIR/WebSessionStateTests"

@@ -19,5 +19,6 @@ NSURLRequest* BHTPrepareCookieLoginLoad(WKWebView* webView, NSURLRequest* reques
 
 // Network hooks. A nil rewritten request means the native request is left alone.
 NSMutableURLRequest* BHTWebRequestFromNativeSend(NSURLRequest* request);
-void BHTPrepareWebTaskForResume(NSURLSessionTask* task);
-void BHTWatchCreateTweetTask(id task, NSURLRequest* request);
+BOOL BHTPrepareWebTaskForResume(NSURLSessionTask* task);
+void BHTWatchCreateTweetTask(id task, NSURLRequest* request, id sessionDelegate);
+void BHTProcessWebTaskResult(NSURLSessionTask* task, NSData* data, NSURLResponse* response);
