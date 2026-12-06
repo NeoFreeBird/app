@@ -12,13 +12,11 @@ NSDictionary* BHTCachedWebSessionForUserID(NSString* userID);
 NSString* BHTCurrentWebUserID(void);
 BOOL BHTResolveWebCredentials(NSString* userID, NSString** authToken, NSString** ct0);
 void BHTInvalidateWebCredentials(NSString* userID, NSURLRequest* request);
-void BHTProcessWebResponse(NSString* userID, NSURLRequest* request, NSURLResponse* response, NSData* data);
 void BHTUpdateCreateTweetQueryID(NSString* queryID);
 NSString* BHTCreateTweetPath(void);
 NSString* BHTCreateNoteTweetPath(void);
 
 void BHTRefreshWebCookiesViaWebView(void);
-void BHTResetWebSessionHelper(void);
 void BHTSeedWebSessionCookies(WKHTTPCookieStore* store,
                               NSDictionary<NSString*, NSString*>* pairs,
                               void (^done)(void));

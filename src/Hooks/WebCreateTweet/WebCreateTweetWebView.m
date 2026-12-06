@@ -24,7 +24,6 @@ static void serveXTIDWaiters(void);
 static NSString* cachedXTIDForKey(NSString* key);
 static NSString* xtidKey(NSString* method, NSString* path);
 static void teardownWebHarvestWindow(void);
-static NSObject* xtidLock(void);
 
 static UIWindowScene* activeWindowScene(void) {
     UIWindowScene* fallback = nil;
@@ -86,23 +85,6 @@ static void onHelperWebViewLoaded(WKWebView* webView);
 @end
 
 static WebHelperDelegate* WebHelperDelegateInstance = nil;
-
-void BHTResetWebSessionHelper(void) {
-    dispatch_async(dispatch_get_main_queue(), ^{
-        [WebHelperWebView stopLoading];
-        [WebHelperWebView removeFromSuperview];
-        WebHelperWebView.navigationDelegate = nil;
-        WebHelperWebView = nil;
-        WebHelperReady = NO;
-        WebHelperInFlight = NO;
-        @synchronized(xtidLock()) {
-            [WebXTIDByPath removeAllObjects];
-            [WebXTIDInFlightKeys removeAllObjects];
-            WebXTIDGiveUpUntil = 0;
-        }
-        BHTRefreshWebCookiesViaWebView();
-    });
-}
 
 // Seed the helper webview's cookie store with the harvested session cookies so it loads authenticated.
 static void seedHelperCookies(WKWebView* webView, void (^done)(void)) {
@@ -173,7 +155,6 @@ void BHTRefreshWebCookiesViaWebView(void) {
         BHTHarvestSharedCookies();
 
         WKWebViewConfiguration* configuration = [[WKWebViewConfiguration alloc] init];
-        configuration.websiteDataStore = [WKWebsiteDataStore nonPersistentDataStore];
         configuration.mediaTypesRequiringUserActionForPlayback = WKAudiovisualMediaTypeAll;
 
         WKWebView* webView = [[WKWebView alloc] initWithFrame:CGRectMake(-3000, -3000, 390, 844)
@@ -197,7 +178,6 @@ void BHTRefreshWebCookiesViaWebView(void) {
         [keyWindow addSubview:webView];
 
         seedHelperCookies(webView, ^{
-            if (webView != WebHelperWebView) return;
             [webView
                 loadRequest:[NSURLRequest
                                 requestWithURL:[NSURL URLWithString:@"https://x.com/settings/account"]]];
@@ -211,7 +191,6 @@ static void onHelperWebViewLoaded(WKWebView* webView) {
 
     [webView.configuration.websiteDataStore.httpCookieStore
         getAllCookies:^(NSArray<NSHTTPCookie*>* cookies) {
-            if (webView != WebHelperWebView) return;
             BHTStoreWebCookies(cookies);
         }];
 
@@ -289,7 +268,6 @@ static void refreshXTIDForMethodPath(NSString* method, NSString* path) {
                                  inFrame:nil
                           inContentWorld:WKContentWorld.pageWorld
                        completionHandler:^(id result, __unused NSError* error) {
-                           if (webView != WebHelperWebView) return;
                            BOOL ok = [result isKindOfClass:[NSString class]] &&
                                      [(NSString*)result length] > 10 &&
                                      ![(NSString*)result hasPrefix:@"ERR:"];
@@ -326,7 +304,7 @@ static void serveXTIDWaiters(void) {
 }
 
 // The wait runs on the app's shared network queue, so it is kept short: a healthy helper answers in
-// about a second. A post whose preparation times out is cancelled before it reaches the network.
+// about a second. Sending without an id is what already happens when the wait times out.
 static const NSTimeInterval XTIDMaxWait = 6.0;
 static const NSTimeInterval XTIDGiveUpCooldown = 30.0;
 
@@ -357,7 +335,7 @@ NSString* BHTTransactionIDForRequest(NSURLRequest* request) {
         return cached;
     }
 
-    // Posts always wait (the user is waiting on them); everything else
+    // Posts always wait (the user is waiting on them, and they have a native fallback); everything else
     // skips the wait while the helper is known to be failing, and just retries in the background.
     BOOL isPost = isPostMutationPath(url.path);
     BOOL coolingDown;

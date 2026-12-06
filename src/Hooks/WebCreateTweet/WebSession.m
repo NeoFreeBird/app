@@ -1,5 +1,4 @@
 #import "WebCreateTweetInternal.h"
-#import "WebSessionState.h"
 
 static NSString* const WebQueryIDDefaultsKey = @"nfb_createtweet_queryid";
 static NSString* WebCreateTweetQueryID = @"vwzfnq1lLOa1Nfx7htM2mw";
@@ -18,8 +17,6 @@ static NSString* WebAuthMulti = nil;
 // per-account snapshots (userID -> @{auth_token, ct0, twid}).
 static NSMutableDictionary<NSString*, NSDictionary*>* WebAccountCookies = nil;
 static NSObject* WebAccountCookiesLock = nil;
-static BHTRejectedWebCookies* WebRejectedCookies = nil;
-static NSString* const WebRejectedCookiesKey = @"nfb_web_rejected_cookies";
 
 static NSMutableSet<NSString*>* WebCookieLoginUserIDs = nil;
 static NSString* const WebCookieLoginUsersKey = @"nfb_cookie_login_userids";
@@ -62,21 +59,18 @@ static NSObject* accountCacheLock(void) {
             [[NSUserDefaults standardUserDefaults] dictionaryForKey:WebAccountCookiesKey];
         WebAccountCookies = [saved isKindOfClass:[NSDictionary class]] ? [saved mutableCopy]
                                                                        : [NSMutableDictionary dictionary];
-        NSDictionary* rejected = [[NSUserDefaults standardUserDefaults] dictionaryForKey:WebRejectedCookiesKey];
-        WebRejectedCookies = [[BHTRejectedWebCookies alloc] initWithDictionary:rejected];
     });
     return WebAccountCookiesLock;
 }
 
-static BOOL cacheAccountPair(NSString* userID, NSDictionary* pair) {
+static void cacheAccountPair(NSString* userID, NSDictionary* pair) {
     if (userID.length == 0) {
-        return NO;
+        return;
     }
     @synchronized(accountCacheLock()) {
-        if ([WebRejectedCookies containsSnapshot:pair forUserID:userID]) return NO;
         NSDictionary* previous = WebAccountCookies[userID];
         if (previous == pair || [previous isEqualToDictionary:pair]) {
-            return YES;
+            return;
         }
         if (pair) {
             WebAccountCookies[userID] = [pair copy];
@@ -85,11 +79,6 @@ static BOOL cacheAccountPair(NSString* userID, NSDictionary* pair) {
         }
         [[NSUserDefaults standardUserDefaults] setObject:[WebAccountCookies copy]
                                                   forKey:WebAccountCookiesKey];
-        if ([userIDFromTwid(WebTwid) isEqualToString:userID]) {
-            WebAuthToken = [pair[@"auth_token"] copy];
-            WebCT0 = [pair[@"ct0"] copy];
-        }
-        return YES;
     }
 }
 
@@ -102,47 +91,18 @@ static NSDictionary* cachedAccountPair(NSString* userID) {
     }
 }
 
-// Keep the native cookie jar in step with a refreshed or rejected per-account pair.
-// Touch only domains whose current token belongs to this session/account.
-static void syncSharedCookiePair(NSString* userID, NSDictionary* previous, NSDictionary* updated) {
-    if ([previous isEqualToDictionary:updated]) return;
-    NSHTTPCookieStorage* storage = [NSHTTPCookieStorage sharedHTTPCookieStorage];
-    for (NSString* site in @[@"x.com", @"twitter.com"]) {
-        NSURL* url = [NSURL URLWithString:[@"https://" stringByAppendingString:site]];
-        NSArray* cookies = [storage cookiesForURL:url];
-        NSDictionary* stored = BHTCookieSnapshotForSite(cookies, site);
-        if (![stored[@"auth_token"] isEqualToString:previous[@"auth_token"]]) continue;
-        NSString* storedUserID = userIDFromTwid(stored[@"twid"]);
-        if (storedUserID.length && ![storedUserID isEqualToString:userID]) continue;
-        for (NSHTTPCookie* cookie in cookies) {
-            if ([cookie.name isEqualToString:@"ct0"] && [cookie.value isEqualToString:previous[@"ct0"]]) {
-                [storage deleteCookie:cookie];
-            }
-        }
-        for (NSString* name in @[@"auth_token", @"ct0"]) {
-            NSString* value = updated[name];
-            if (!value.length) continue;
-            NSHTTPCookie* cookie = [NSHTTPCookie cookieWithProperties:@{
-                NSHTTPCookieName: name,
-                NSHTTPCookieValue: value,
-                NSHTTPCookieDomain: [@"." stringByAppendingString:site],
-                NSHTTPCookiePath: @"/",
-                NSHTTPCookieSecure: @YES,
-            }];
-            if (cookie) [storage setCookie:cookie];
-        }
-    }
-}
-
 static void storeSessionSnapshot(NSString* userID, NSString* authToken, NSString* ct0,
                                  NSString* twid, NSString* authMulti) {
     @synchronized(accountCacheLock()) {
-        NSDictionary* pair = @{@"auth_token": authToken, @"ct0": ct0, @"twid": twid.length ? twid : [NSString stringWithFormat:@"u=%@", userID]};
-        if (!cacheAccountPair(userID, pair)) return;
         WebAuthToken = [authToken copy];
         WebCT0 = [ct0 copy];
         WebTwid = twid.length ? [twid copy] : [NSString stringWithFormat:@"u=%@", userID];
         WebAuthMulti = [authMulti copy];
+        cacheAccountPair(userID, @{
+            @"auth_token": WebAuthToken,
+            @"ct0": WebCT0,
+            @"twid": WebTwid,
+        });
     }
 }
 
@@ -152,14 +112,30 @@ void BHTStoreWebCookies(NSArray<NSHTTPCookie*>* cookies) {
             return;
         }
 
-        // Never combine x.com's token with twitter.com's CSRF/account cookie.
-        for (NSString* site in @[@"x.com", @"twitter.com"]) {
-            NSDictionary* pair = BHTCookieSnapshotForSite(cookies, site);
-            NSString* userID = userIDFromTwid(pair[@"twid"]);
-            if (!userID.length || ![pair[@"auth_token"] length] || ![pair[@"ct0"] length]) continue;
-            if ([WebRejectedCookies containsSnapshot:pair forUserID:userID]) continue;
-            storeSessionSnapshot(userID, pair[@"auth_token"], pair[@"ct0"], pair[@"twid"], pair[@"auth_multi"]);
-            break;
+        NSString *authToken = nil, *ct0 = nil, *twid = nil, *authMulti = nil;
+        for (NSHTTPCookie* cookie in cookies) {
+            NSString* domain = cookie.domain ?: @"";
+            if (![domain containsString:@"x.com"] && ![domain containsString:@"twitter.com"]) {
+                continue;
+            }
+            if (cookie.value.length == 0) {
+                continue;
+            }
+
+            if ([cookie.name isEqualToString:@"ct0"]) {
+                ct0 = [cookie.value copy];
+            } else if ([cookie.name isEqualToString:@"auth_token"]) {
+                authToken = [cookie.value copy];
+            } else if ([cookie.name isEqualToString:@"twid"]) {
+                twid = [cookie.value copy];
+            } else if ([cookie.name isEqualToString:@"auth_multi"]) {
+                authMulti = [cookie.value copy];
+            }
+        }
+
+        NSString* userID = userIDFromTwid(twid);
+        if (userID.length && authToken.length && ct0.length) {
+            storeSessionSnapshot(userID, authToken, ct0, twid, authMulti);
         }
     }
 }
@@ -183,14 +159,15 @@ void BHTHarvestSharedCookies(void) {
     @synchronized(harvestLock) {
         if (!dirty) return;
         dirty = NO;
+        NSMutableArray<NSHTTPCookie*>* all = [NSMutableArray array];
+        for (NSString* domain in
+             @[@"https://api.twitter.com", @"https://twitter.com", @"https://x.com", @"https://api.x.com"]) {
+            NSArray* cookies = [[NSHTTPCookieStorage sharedHTTPCookieStorage]
+                cookiesForURL:[NSURL URLWithString:domain]];
+            if (cookies) [all addObjectsFromArray:cookies];
+        }
+        BHTStoreWebCookies(all);
     }
-    NSMutableArray<NSHTTPCookie*>* all = [NSMutableArray array];
-    for (NSString* domain in @[@"https://x.com", @"https://twitter.com"]) {
-        NSArray* cookies = [[NSHTTPCookieStorage sharedHTTPCookieStorage]
-            cookiesForURL:[NSURL URLWithString:domain]];
-        if (cookies) [all addObjectsFromArray:cookies];
-    }
-    BHTStoreWebCookies(all);
 }
 
 // MARK: - Cookie-login accounts
@@ -245,16 +222,10 @@ void webLoginDidCaptureCookies(NSString* userID, __unused NSString* username,
         return;
     }
 
-    @synchronized(accountCacheLock()) {
-        // A deliberate login is authoritative even if X reuses a previous cookie pair.
-        [WebRejectedCookies resetForUserID:userID];
-        [[NSUserDefaults standardUserDefaults] setObject:[WebRejectedCookies dictionaryRepresentation] forKey:WebRejectedCookiesKey];
-        storeSessionSnapshot(userID, authToken, ct0, twid, cookiePairs[@"auth_multi"]);
-    }
+    storeSessionSnapshot(userID, authToken, ct0, twid, cookiePairs[@"auth_multi"]);
 
     markCookieLoginUserID(userID);
-    // Prewarming may have created a logged-out helper before this login completed.
-    BHTResetWebSessionHelper();
+    BHTRefreshWebCookiesViaWebView();
 }
 
 NSString* BHTCreateTweetPath(void) {
@@ -329,7 +300,6 @@ static NSString* authTokenForUserID(NSString* userID) {
 }
 
 @interface Ct0Fetcher : NSObject <NSURLSessionTaskDelegate>
-@property (nonatomic, copy) NSString* authToken;
 @property (nonatomic, copy) NSString* ct0;
 @property (nonatomic, copy) NSString* twid;
 @property (nonatomic, assign) BOOL loggedOut;
@@ -346,11 +316,7 @@ static NSString* authTokenForUserID(NSString* userID) {
         [NSHTTPCookie cookiesWithResponseHeaderFields:http.allHeaderFields
                                                forURL:http.URL ?: response.URL];
     for (NSHTTPCookie* cookie in cookies) {
-        if (![cookie.domain.lowercaseString isEqualToString:@"x.com"] &&
-            ![cookie.domain.lowercaseString isEqualToString:@".x.com"]) continue;
-        if ([cookie.name isEqualToString:@"auth_token"] && cookie.value.length) {
-            self.authToken = [cookie.value copy];
-        } else if ([cookie.name isEqualToString:@"ct0"] && cookie.value.length) {
+        if ([cookie.name isEqualToString:@"ct0"] && cookie.value.length) {
             self.ct0 = [cookie.value copy];
         } else if ([cookie.name isEqualToString:@"twid"] && cookie.value.length) {
             self.twid = [cookie.value copy];
@@ -369,28 +335,17 @@ static NSString* authTokenForUserID(NSString* userID) {
         [target containsString:@"/i/flow/"] || [target containsString:@"account/access"]) {
         self.loggedOut = YES;
     }
-    if (![request.URL.host.lowercaseString isEqualToString:@"x.com"]) {
-        completionHandler(nil);
-        self.loggedOut = YES;
-        return;
-    }
-    NSMutableURLRequest* redirected = [request mutableCopy];
-    redirected.HTTPShouldHandleCookies = NO;
-    NSString* cookieHeader = [NSString stringWithFormat:@"auth_token=%@", self.authToken];
-    if (self.ct0.length) cookieHeader = [cookieHeader stringByAppendingFormat:@"; ct0=%@", self.ct0];
-    [redirected setValue:cookieHeader forHTTPHeaderField:@"Cookie"];
-    completionHandler(redirected);
+    completionHandler(request);
 }
 @end
 
 // Mint a fresh ct0 for a bare auth_token by hitting x.com once and reading the Set-Cookie.
-static NSDictionary* fetchCt0Sync(NSString* authToken, NSString* expectedUserID) {
+static NSString* fetchCt0Sync(NSString* authToken, NSString* expectedUserID) {
     if (authToken.length == 0 || [NSThread isMainThread]) {
         return nil;
     }
 
     Ct0Fetcher* fetcher = [Ct0Fetcher new];
-    fetcher.authToken = authToken;
     NSURLSessionConfiguration* config = [NSURLSessionConfiguration ephemeralSessionConfiguration];
     config.HTTPCookieStorage = nil;
     config.HTTPShouldSetCookies = NO;
@@ -408,12 +363,8 @@ static NSDictionary* fetchCt0Sync(NSString* authToken, NSString* expectedUserID)
     dispatch_semaphore_t done = dispatch_semaphore_create(0);
     [[session dataTaskWithRequest:request
                 completionHandler:^(__unused NSData* data, NSURLResponse* response,
-                                    NSError* error) {
-                    if (!error && [(NSHTTPURLResponse*)response statusCode] == 200) {
-                        [fetcher captureFromResponse:response];
-                    } else {
-                        fetcher.loggedOut = YES;
-                    }
+                                    __unused NSError* error) {
+                    [fetcher captureFromResponse:response];
                     dispatch_semaphore_signal(done);
                 }] resume];
     if (dispatch_semaphore_wait(done, dispatch_time(DISPATCH_TIME_NOW, (int64_t)(15 * NSEC_PER_SEC)))) {
@@ -431,8 +382,7 @@ static NSDictionary* fetchCt0Sync(NSString* authToken, NSString* expectedUserID)
         ![responseUserID isEqualToString:expectedUserID]) {
         return nil;
     }
-    if (!fetcher.ct0.length) return nil;
-    return @{@"auth_token": fetcher.authToken, @"ct0": fetcher.ct0, @"twid": fetcher.twid ?: [NSString stringWithFormat:@"u=%@", expectedUserID]};
+    return fetcher.ct0;
 }
 
 BOOL BHTResolveWebCredentials(NSString* userID, NSString** outAuthToken, NSString** outCt0) {
@@ -461,14 +411,17 @@ BOOL BHTResolveWebCredentials(NSString* userID, NSString** outAuthToken, NSStrin
     }
 
     if (ownsRefresh) {
-        NSDictionary* refreshed = fetchCt0Sync(authToken, userID);
+        NSString* ct0 = fetchCt0Sync(authToken, userID);
         @synchronized(accountCacheLock()) {
             NSDictionary* latest = cachedAccountPair(userID);
             NSString* latestAuth = latest[@"auth_token"] ?: authTokenForUserID(userID);
             // A login may have replaced this session while the fetch was running.
-            if ([refreshed[@"ct0"] length] && [latestAuth isEqualToString:authToken] && ![latest[@"ct0"] length] &&
-                cacheAccountPair(userID, refreshed)) {
-                syncSharedCookiePair(userID, latest ?: @{@"auth_token": authToken}, refreshed);
+            if (ct0.length && [latestAuth isEqualToString:authToken] && ![latest[@"ct0"] length]) {
+                cacheAccountPair(userID, @{
+                    @"auth_token": authToken,
+                    @"ct0": ct0,
+                    @"twid": latest[@"twid"] ?: [NSString stringWithFormat:@"u=%@", userID],
+                });
             }
             [refreshes removeObjectForKey:userID];
             dispatch_group_leave(refresh);
@@ -479,7 +432,7 @@ BOOL BHTResolveWebCredentials(NSString* userID, NSString** outAuthToken, NSStrin
         }
     }
 
-    cached = cachedAccountPair(userID);
+    if (refresh) cached = cachedAccountPair(userID);
     if (![cached[@"auth_token"] length] || ![cached[@"ct0"] length]) return NO;
     if (outAuthToken) *outAuthToken = cached[@"auth_token"];
     if (outCt0) *outCt0 = cached[@"ct0"];
@@ -558,38 +511,18 @@ void BHTUpdateCreateTweetQueryID(NSString* queryID) {
     }
 }
 
-static void updateWebCredentials(NSString* userID, NSURLRequest* request,
-                                 NSHTTPURLResponse* response, BOOL rejected) {
-    BOOL refreshNeeded = NO;
+void BHTInvalidateWebCredentials(NSString* userID, NSURLRequest* request) {
     @synchronized(accountCacheLock()) {
         NSDictionary* pair = cachedAccountPair(userID);
-        if (!BHTCookieSnapshotMatchesRequest(pair, request)) return;
-        NSDictionary* updated = BHTCookieSnapshotAfterResponse(pair, userID, request, response, rejected);
-        if (rejected || ![pair isEqualToDictionary:updated]) {
-            [WebRejectedCookies rejectSnapshot:pair forUserID:userID];
-            [[NSUserDefaults standardUserDefaults] setObject:[WebRejectedCookies dictionaryRepresentation] forKey:WebRejectedCookiesKey];
+        NSString* sentCT0 = [request valueForHTTPHeaderField:@"x-csrf-token"];
+        NSString* sentCookies = [request valueForHTTPHeaderField:@"Cookie"];
+        NSString* authToken = pair[@"auth_token"];
+        NSString* tokenCookie = [NSString stringWithFormat:@"auth_token=%@", authToken];
+        if (authToken.length && [pair[@"ct0"] isEqualToString:sentCT0] &&
+            [[sentCookies componentsSeparatedByString:@"; "] containsObject:tokenCookie]) {
+            cacheAccountPair(userID, @{@"auth_token": authToken, @"twid": pair[@"twid"] ?: @""});
         }
-        if (!cacheAccountPair(userID, updated)) return;
-        syncSharedCookiePair(userID, pair, updated);
-        refreshNeeded = rejected && ![updated[@"ct0"] length];
     }
-    if (rejected) BHTResetWebSessionHelper();
-    if (refreshNeeded) {
-        dispatch_async(dispatch_get_global_queue(QOS_CLASS_UTILITY, 0), ^{
-            BHTResolveWebCredentials(userID, NULL, NULL);
-            BHTRefreshWebCookiesViaWebView();
-        });
-    }
-}
-
-void BHTInvalidateWebCredentials(NSString* userID, NSURLRequest* request) {
-    updateWebCredentials(userID, request, nil, YES);
-}
-
-void BHTProcessWebResponse(NSString* userID, NSURLRequest* request, NSURLResponse* response, NSData* data) {
-    if (![response isKindOfClass:[NSHTTPURLResponse class]]) return;
-    updateWebCredentials(userID, request, (NSHTTPURLResponse*)response,
-                         BHTWebResponseNeedsCredentialRefresh(response, data));
 }
 
 static BOOL isUsableCookiePair(NSDictionary* pair) {
