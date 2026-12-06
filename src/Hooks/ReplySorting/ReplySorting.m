@@ -48,6 +48,33 @@ static void* __attribute__((swiftcall)) ReplySortingStateInit(
     return originalReplySortingStateInit(mode, context);
 }
 
+#pragma mark - Conversation load order
+
+// ReplySortingState only feeds the sort menu. The order a conversation loads in
+// comes from ConversationTimelineTransformer.rankingMode, which the container
+// builds with relevance in viewDidLoad through a direct Swift call.
+void ApplyPreferredReplyRankingMode(id conversation) {
+    uint8_t preferred;
+    if (!PreferredReplyRankingMode(&preferred)) return;
+
+    Ivar transformerIvar = class_getInstanceVariable(
+        object_getClass(conversation), "$__lazy_storage_$_timelineTransformer");
+    if (!transformerIvar) return;
+
+    void* transformer = *(void**)((uint8_t*)(__bridge void*)conversation +
+                                  ivar_getOffset(transformerIvar));
+    if (!transformer) return;
+
+    Ivar modeIvar = class_getInstanceVariable(
+        object_getClass((__bridge id)transformer), "rankingMode");
+    if (!modeIvar) return;
+
+    uint8_t* mode = (uint8_t*)transformer + ivar_getOffset(modeIvar);
+    // Leave the field alone if it does not hold a known ranking mode.
+    if (*mode > BHTReplyRankingModeRelevance) return;
+    *mode = preferred;
+}
+
 #pragma mark - Bound pointer rebinding
 
 static void ReplaceBoundPointer(void** slot, void* replacement) {

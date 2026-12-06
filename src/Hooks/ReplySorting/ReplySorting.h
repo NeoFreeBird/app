@@ -10,3 +10,4 @@ enum {
 BOOL PreferredReplyRankingMode(uint8_t* mode);
 void PerformReplySortingUserAction(void (^action)(void));
 void InstallReplySortingStateHook(void);
+void ApplyPreferredReplyRankingMode(id conversation);
