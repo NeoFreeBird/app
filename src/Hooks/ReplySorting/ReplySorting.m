@@ -51,8 +51,9 @@ static void* __attribute__((swiftcall)) ReplySortingStateInit(
 #pragma mark - Conversation load order
 
 // ReplySortingState only feeds the sort menu. The order a conversation loads in
-// comes from ConversationTimelineTransformer.rankingMode, which the container
-// builds with relevance in viewDidLoad through a direct Swift call.
+// comes from ConversationTimelineTransformer.rankingMode. The container's lazy
+// timelineTransformer getter stores relevance into it inline during viewDidLoad,
+// so there is no call to rebind.
 void ApplyPreferredReplyRankingMode(id conversation) {
     uint8_t preferred;
     if (!PreferredReplyRankingMode(&preferred)) return;
