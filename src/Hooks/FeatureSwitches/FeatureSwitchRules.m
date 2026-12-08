@@ -44,6 +44,7 @@ NSArray<BHTFeatureSwitchRule*>* BHTFeatureSwitchRules(void) {
 
             BHTFixedSwitches(@[
                 @"ios_home_timeline_undo_enabled",
+                @"ios_home_timeline_undo_redo_enabled",
                 @"ios_home_timeline_for_you_rewrite_enabled",
                 @"ios_home_timeline_visible_first_boot_refresh_enabled",
                 @"ios_native_articles_enabled",
