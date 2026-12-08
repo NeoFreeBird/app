@@ -77,7 +77,7 @@ static NSString* const kCustomRefreshPopSound = @"custom_refresh_pop_sound";
         }
         if (player.duration > 1.5) {
             [self showRefreshSoundImportError:[[BHTBundle sharedBundle]
-                                                 localizedStringForKey:@"CUSTOM_REFRESH_SOUND_TOO_LONG"]];
+                                                  localizedStringForKey:@"CUSTOM_REFRESH_SOUND_TOO_LONG"]];
             return;
         }
 
@@ -85,8 +85,10 @@ static NSString* const kCustomRefreshPopSound = @"custom_refresh_pop_sound";
             NSApplicationSupportDirectory, NSUserDomainMask, YES) firstObject];
         // Separate directories keep pull, pop and send files with the same name independent.
         NSURL* directoryURL = [[[NSURL fileURLWithPath:directoryPath isDirectory:YES]
-            URLByAppendingPathComponent:@"NeoFreeBird" isDirectory:YES]
-            URLByAppendingPathComponent:purpose isDirectory:YES];
+            URLByAppendingPathComponent:@"NeoFreeBird"
+                            isDirectory:YES]
+            URLByAppendingPathComponent:purpose
+                            isDirectory:YES];
         NSFileManager* fileManager = [NSFileManager defaultManager];
         if (![fileManager createDirectoryAtURL:directoryURL
                    withIntermediateDirectories:YES
@@ -130,7 +132,8 @@ static NSString* const kCustomRefreshPopSound = @"custom_refresh_pop_sound";
     didPickDocumentsAtURLs:(NSArray<NSURL*>*)urls {
     NSString* purpose = objc_getAssociatedObject(controller, &kRefreshSoundPickerPurposeKey);
     if (([purpose isEqualToString:kCustomRefreshPullSound] ||
-         [purpose isEqualToString:kCustomRefreshPopSound]) && urls.firstObject != nil) {
+         [purpose isEqualToString:kCustomRefreshPopSound]) &&
+        urls.firstObject != nil) {
         [self applyRefreshSoundFromURL:urls.firstObject purpose:purpose];
     }
 }
