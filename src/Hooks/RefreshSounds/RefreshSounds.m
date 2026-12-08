@@ -10,13 +10,13 @@ void PlayRefreshSound(RefreshSound type) {
     }
 
     NSString* pathKey = (type == RefreshSoundPull) ? @"custom_refresh_pull_sound_path"
-                                                : @"custom_refresh_pop_sound_path";
+                                                   : @"custom_refresh_pop_sound_path";
     NSString* path = [[NSUserDefaults standardUserDefaults] stringForKey:pathKey];
     if (path.length > 0) {
         // Reload on every play so imports take effect without restarting the app.
         static AVAudioPlayer* players[2];
         players[type] = [[AVAudioPlayer alloc] initWithContentsOfURL:[NSURL fileURLWithPath:path]
-                                                            error:nil];
+                                                               error:nil];
         if (players[type] && [players[type] prepareToPlay] && [players[type] play]) {
             return;
         }
