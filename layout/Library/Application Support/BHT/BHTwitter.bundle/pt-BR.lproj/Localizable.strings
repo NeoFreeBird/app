@@ -188,6 +188,8 @@
 "UPLOAD_FULL_HD_VIDEOS_DETAIL" = "Desbloqueia o envio de vídeos em 1080p.";
 "CUSTOM_SEND_SOUND_TITLE" = "Importar som de envio";
 "CUSTOM_SEND_SOUND_DEFAULT" = "Nenhum som personalizado";
+"CUSTOM_REFRESH_PULL_SOUND_TITLE" = "Importar som ao puxar para atualizar";
+"CUSTOM_REFRESH_POP_SOUND_TITLE" = "Importar som ao soltar para atualizar";
 "BYPASS_AGE_VERIFICATION_TITLE" = "Ignorar verificação de idade";
 "BYPASS_AGE_VERIFICATION_DETAIL" = "Ignora a verificação de idade para conteúdo sensível.";
 "REPLY_SORTING_TITLE" = "Sem ordenação de respostas";
@@ -371,6 +373,8 @@
 "SETTINGS_RESET_SUCCESS_MESSAGE" = "Todos os ajustes foram restaurados. Reinicie o app para aplicar todas as alterações.";
 "CUSTOM_SEND_SOUND_FAILED_TITLE" = "Falha ao importar som";
 "CUSTOM_SEND_SOUND_TOO_LONG" = "O som selecionado é muito longo. Ele deve ter no máximo 7 segundos.";
+"CUSTOM_REFRESH_SOUND_FAILED_TITLE" = "Falha ao importar som de atualização";
+"CUSTOM_REFRESH_SOUND_TOO_LONG" = "O som selecionado é muito longo. Ele deve ter no máximo 1,5 segundo.";
 "SETTINGS_EXPORT_FAILED_TITLE" = "Falha na exportação";
 "SETTINGS_EXPORT_WRITE_FAILED" = "Não foi possível criar o arquivo de ajustes.";
 "SETTINGS_IMPORT_CONFIRM_TITLE" = "Importar ajustes?";
