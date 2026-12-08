@@ -36,8 +36,17 @@
 @property (readonly, nonatomic) NSString* adDisplayLocation;
 @end
 
+@interface TFNLayoutMetrics : NSObject
+@property (nonatomic, readonly) CGFloat canvasWidth;
+@property (nonatomic, readonly) UIEdgeInsets displayAreaEdgeInsets;
+@property (nonatomic, readonly) UIEdgeInsets contentEdgeInsets;
+- (instancetype)layoutMetricsWithDisplayAreaEdgeInsets:(UIEdgeInsets)insets;
+- (instancetype)layoutMetricsWithContentEdgeInsets:(UIEdgeInsets)insets;
+@end
+
 @interface TFNItemsDataViewController : TFNDataViewController
 @property (copy, nonatomic) NSArray* sections;
+- (TFNLayoutMetrics*)calculatedLayoutMetricsForItem:(id)item atIndexPath:(NSIndexPath*)indexPath;
 @end
 
 @interface TFNNavigationController : UINavigationController
@@ -161,6 +170,7 @@
 
 @interface TFNSolidColorView : UIView
 @property (nonatomic, strong) UIColor* backgroundColor;
+@property (nonatomic, strong) UIColor* color;
 @end
 
 @interface UIImage (TFNAdditions)

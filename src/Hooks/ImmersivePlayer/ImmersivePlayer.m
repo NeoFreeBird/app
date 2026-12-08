@@ -1,5 +1,28 @@
 #import "ImmersivePlayer.h"
 
+void BHTRestoreVideoTimestamp(UIView* controls) {
+    if (![BHTSettings boolForKey:@"restore_video_timestamp"]) return;
+
+    Ivar modeIvar = class_getInstanceVariable([controls class], "progressLabelMode");
+    if (!modeIvar) return;
+
+    Ivar defaultAppliedIvar = class_getInstanceVariable([controls class], "hasAppliedDefaultProgressLabelMode");
+    uint8_t* storage = (uint8_t*)(__bridge void*)controls;
+    uint8_t* defaultApplied = defaultAppliedIvar ? storage + ivar_getOffset(defaultAppliedIvar) : NULL;
+    static char restoredTimestampKey;
+
+    if (objc_getAssociatedObject(controls, &restoredTimestampKey) &&
+        (!defaultApplied || (*defaultApplied & 1))) {
+        return;
+    }
+
+    storage[ivar_getOffset(modeIvar)] = ProgressLabelModeTotal;
+    // Prevent the next state update from replacing our default.
+    if (defaultApplied) *defaultApplied = 1;
+    objc_setAssociatedObject(controls, &restoredTimestampKey, @YES,
+                             OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+}
+
 static const uint8_t* immersiveCardStateMetadata(void) {
     static const uint8_t* metadata;
     static dispatch_once_t once;
@@ -98,4 +121,66 @@ void togglePlayback(TAVPlayer* player) {
     } else {
         [player playOrReplay]; // replays instead of no-oping at end of video
     }
+}
+
+// The app owns the controls' container and may replace or reparent it.
+@interface BHTVideoControlsBackground : NSObject
+@property (nonatomic, weak) UIView* container;
+@property (nonatomic, strong) UIColor* originalColor;
+@property (nonatomic, strong) UIColor* appliedColor;
+@end
+@implementation BHTVideoControlsBackground
+@end
+
+static char BHTVideoControlsBackgroundKey;
+static __thread BOOL BHTRestoringVideoBackground;
+
+BOOL BHTRestoringVideoControlsBackground(void) {
+    return BHTRestoringVideoBackground;
+}
+
+static void BHTRestoreVideoControlsBackground(BHTVideoControlsBackground* state) {
+    UIView* container = state.container;
+    if (!container || ![container.backgroundColor isEqual:state.appliedColor]) return;
+    BHTRestoringVideoBackground = YES;
+    container.backgroundColor = state.originalColor;
+    BHTRestoringVideoBackground = NO;
+}
+
+void BHTUpdateDimVideoControls(UIView* controls) {
+    BHTVideoControlsBackground* state = objc_getAssociatedObject(controls, &BHTVideoControlsBackgroundKey);
+    UIView* container = controls.superview;
+    Class bottomBarClass = NSClassFromString(@"_TtC14T1TwitterSwift17BottomBarControls");
+    BOOL inBottomBar = NO;
+    if (bottomBarClass) {
+        for (UIView* parent = container; parent; parent = parent.superview) {
+            if ([parent isKindOfClass:bottomBarClass]) {
+                inBottomBar = YES;
+                break;
+            }
+        }
+    }
+    BOOL enabled = controls.window && inBottomBar && BHTDimThemeEnabled() &&
+                   controls.window.traitCollection.userInterfaceStyle == UIUserInterfaceStyleDark &&
+                   controls.traitCollection.userInterfaceStyle == UIUserInterfaceStyleDark;
+    if (state && (!enabled || state.container != container)) {
+        BHTRestoreVideoControlsBackground(state);
+        objc_setAssociatedObject(controls, &BHTVideoControlsBackgroundKey, nil,
+                                 OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+        state = nil;
+    }
+    if (!enabled || !container) return;
+    if (!state) {
+        state = [BHTVideoControlsBackground new];
+        state.container = container;
+        state.originalColor = container.backgroundColor;
+        objc_setAssociatedObject(controls, &BHTVideoControlsBackgroundKey, state,
+                                 OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+    } else if (state.appliedColor && ![container.backgroundColor isEqual:state.appliedColor]) {
+        // Preserve a new app-supplied color if the player reconfigures the bar.
+        state.originalColor = container.backgroundColor;
+    }
+    UIColor* dim = BHTDimElevatedBackgroundColor();
+    if (![container.backgroundColor isEqual:dim]) container.backgroundColor = dim;
+    state.appliedColor = container.backgroundColor;
 }

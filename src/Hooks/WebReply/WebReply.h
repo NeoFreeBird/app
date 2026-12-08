@@ -1,7 +1,6 @@
 #import "../HookHelpers.h"
 
-static const void* KeepReplyInWebViewKey = &KeepReplyInWebViewKey;
-static const void* ReplyWebViewDismissingKey = &ReplyWebViewDismissingKey;
+extern const void* const KeepReplyInWebViewKey;
 
 // Injected into the reply webview: hooks fetch/XHR to capture the new post's ID from
 // the web CreateTweet response, since there's no native completion callback to read.

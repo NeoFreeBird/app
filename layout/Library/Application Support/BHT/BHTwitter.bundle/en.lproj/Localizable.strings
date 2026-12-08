@@ -73,6 +73,10 @@
 "HIDE_QUOTE_TWEETS_DETAIL" = "Hides quote Tweets in your timeline.";
 "HIDE_VERIFIED_TWEETS_TITLE" = "Hide verified Tweets";
 "HIDE_VERIFIED_TWEETS_DETAIL" = "Hides Tweets from verified accounts in your timeline and replies, unless the author has replied to them in the same thread or you follow the account.";
+"HIDE_VIDEO_HISTORY_TITLE" = "Hide the History Videos tab";
+"HIDE_VIDEO_HISTORY_DETAIL" = "Removes the Videos tab from History after restarting the app.";
+"HIDE_ARTICLE_HISTORY_TITLE" = "Hide the History Articles tab";
+"HIDE_ARTICLE_HISTORY_DETAIL" = "Removes the Articles tab from History after restarting the app.";
 "RESTORE_REFRESH_SOUNDS_TITLE" = "Pull-to-refresh sounds";
 
 /* grok */
@@ -184,6 +188,8 @@
 "UPLOAD_FULL_HD_VIDEOS_DETAIL" = "Unlock the ability to upload videos in 1080p.";
 "CUSTOM_SEND_SOUND_TITLE" = "Import send sound";
 "CUSTOM_SEND_SOUND_DEFAULT" = "No custom sound selected";
+"CUSTOM_REFRESH_PULL_SOUND_TITLE" = "Import refresh pull sound";
+"CUSTOM_REFRESH_POP_SOUND_TITLE" = "Import refresh pop sound";
 "BYPASS_AGE_VERIFICATION_TITLE" = "Bypass age verification";
 "BYPASS_AGE_VERIFICATION_DETAIL" = "Skips the age verification flow for sensitive content.";
 "REPLY_SORTING_TITLE" = "No reply sorting";
@@ -229,10 +235,15 @@
 
 "MODERN_SETTINGS_EXPERIMENTAL_TITLE" = "Labs";
 "MODERN_SETTINGS_EXPERIMENTAL_SUBTITLE" = "Try features we're currently testing.";
+"WIDE_TIMELINE_MARGINS_TITLE" = "Wide timeline margins";
+"WIDE_TIMELINE_MARGINS_DETAIL" = "Adds space on both sides of posts on the unfolded iPhone Duo. Turn off to use the full width. Requires a restart.";
+"WIDE_TIMELINE_MARGINS_RESTART_ALERT_MESSAGE" = "Restart the app to apply the timeline margin setting.";
 "REPLY_IN_WEBVIEW_TITLE" = "Reply in web view";
 "REPLY_IN_WEBVIEW_DETAIL" = "Fallback if replies fail to send. Replies on x.com instead of in the app.";
 "LIQUID_GLASS_TITLE" = "Enable Liquid Glass";
 "LIQUID_GLASS_DETAIL" = "Enables X's new Liquid Glass interface. This is an experimental redesign and may cause issues.";
+"VERTICAL_TAB_RAIL_TITLE" = "Vertical tab bar";
+"VERTICAL_TAB_RAIL_DETAIL" = "Moves the tab bar and post button into the vertical bar on the side of the screen. Requires X 12.46 or later.";
 
 /* web */
 
@@ -278,6 +289,7 @@
 "RESTORE_TWEET_LABELS_DETAIL" = "Shows what client Tweets were made from.";
 "LIQUID_GLASS_RESTART_ALERT_TITLE" = "Restart required";
 "LIQUID_GLASS_RESTART_ALERT_MESSAGE" = "The Liquid Glass redesign requires a restart to take effect.";
+"VERTICAL_TAB_RAIL_RESTART_ALERT_MESSAGE" = "The vertical tab bar requires a restart to take effect.";
 "LIQUID_GLASS_RESTART_ALERT_RESTART_BUTTON" = "Restart";
 "DEVELOPER_SECTION_HEADER_TITLE" = "Developers";
 "CUSTOM_FONTS_NAVIGATION_BUTTON_TITLE" = "Custom fonts";
@@ -327,6 +339,11 @@
 "PASSWORD_LABEL" = "Password";
 "LOG_IN_ACTION_LABEL" = "Log in";
 "LOG_IN_TITLE" = "Log in";
+"WEB_LOGIN_FINISH_ACTION" = "Finish login";
+"WEB_LOGIN_NOT_READY_TITLE" = "Couldn't finish login";
+"WEB_LOGIN_SESSION_NOT_READY_MESSAGE" = "Your login session isn't ready yet. Finish signing in on this page, then tap Finish login again.";
+"WEB_LOGIN_ACCOUNT_NOT_READY_MESSAGE" = "You're signed in, but your account details aren't ready yet. Open your home timeline in this window, wait for it to load, then tap Finish login again.";
+"WEB_LOGIN_HANDOFF_FAILED_MESSAGE" = "Your login session was found, but the app couldn't add your account. Tap Finish login to try again.";
 "LEGACY_LOGIN_CLASSES_MISSING_MESSAGE" = "Login classes missing.";
 "LEGACY_LOGIN_BUILD_COMMAND_FAILED_MESSAGE" = "Could not build command.";
 "LEGACY_LOGIN_CRASH_AVOIDED_TITLE" = "Crash avoided";
@@ -356,6 +373,8 @@
 "SETTINGS_RESET_SUCCESS_MESSAGE" = "All settings have been restored. Restart the app for all changes to take effect.";
 "CUSTOM_SEND_SOUND_FAILED_TITLE" = "Send sound import failed";
 "CUSTOM_SEND_SOUND_TOO_LONG" = "The sound you selected is too long. It must be 7 seconds or shorter.";
+"CUSTOM_REFRESH_SOUND_FAILED_TITLE" = "Refresh sound import failed";
+"CUSTOM_REFRESH_SOUND_TOO_LONG" = "The sound you selected is too long. It must be 1.5 seconds or shorter.";
 "SETTINGS_EXPORT_FAILED_TITLE" = "Export failed";
 "SETTINGS_EXPORT_WRITE_FAILED" = "The settings file couldn't be created.";
 "SETTINGS_IMPORT_CONFIRM_TITLE" = "Import settings?";

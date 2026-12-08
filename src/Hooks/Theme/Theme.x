@@ -1,7 +1,5 @@
 #import "Theme.h"
-#import "../HookHelpers.h"
-
-static BOOL updatingTabIconColor = NO;
+#import "LiquidGlass.h"
 
 %hook TAEColorSettings
 
@@ -41,25 +39,6 @@ static BOOL updatingTabIconColor = NO;
 
 - (UIColor*)dynamicColorForObject:(id)object color:(UIColor*)color {
     return BHTThemeDynamicColor(color, %orig);
-}
-
-%end
-
-%hook XDSGlass
-
-- (void)layoutSubviews {
-    %orig;
-    BHTUpdateDimGlass((UIView*)self);
-}
-
-- (void)didMoveToWindow {
-    %orig;
-    BHTUpdateDimGlass((UIView*)self);
-}
-
-- (void)traitCollectionDidChange:(UITraitCollection*)previousTraits {
-    %orig;
-    BHTUpdateDimGlass((UIView*)self);
 }
 
 %end
@@ -125,27 +104,27 @@ static BOOL updatingTabIconColor = NO;
 %hook UIColor
 
 + (UIColor*)systemBackgroundColor {
-    return BHTThemeSystemBackground(%orig, BHTDimBackgroundColor());
+    return BHTDimSystemBackground(%orig, BHTDimBackgroundColor());
 }
 
 + (UIColor*)secondarySystemBackgroundColor {
-    return BHTThemeSystemBackground(%orig, BHTDimElevatedBackgroundColor());
+    return BHTDimSystemBackground(%orig, BHTDimElevatedBackgroundColor());
 }
 
 + (UIColor*)tertiarySystemBackgroundColor {
-    return BHTThemeSystemBackground(%orig, BHTDimHighlightBackgroundColor());
+    return BHTDimSystemBackground(%orig, BHTDimHighlightBackgroundColor());
 }
 
 + (UIColor*)systemGroupedBackgroundColor {
-    return BHTThemeSystemBackground(%orig, BHTDimBackgroundColor());
+    return BHTDimSystemBackground(%orig, BHTDimBackgroundColor());
 }
 
 + (UIColor*)secondarySystemGroupedBackgroundColor {
-    return BHTThemeSystemBackground(%orig, BHTDimElevatedBackgroundColor());
+    return BHTDimSystemBackground(%orig, BHTDimElevatedBackgroundColor());
 }
 
 + (UIColor*)tertiarySystemGroupedBackgroundColor {
-    return BHTThemeSystemBackground(%orig, BHTDimHighlightBackgroundColor());
+    return BHTDimSystemBackground(%orig, BHTDimHighlightBackgroundColor());
 }
 
 %end
@@ -153,14 +132,14 @@ static BOOL updatingTabIconColor = NO;
 %hook UIDynamicSystemColor
 
 - (UIColor*)resolvedColorWithTraitCollection:(UITraitCollection*)traitCollection {
-    return BHTThemeResolvedBackground(%orig, traitCollection);
+    return BHTDimResolvedBackground(%orig, traitCollection);
 }
 
 %end
 
 %hook UIDeviceRGBColor
 - (UIColor*)resolvedColorWithTraitCollection:(UITraitCollection*)traitCollection {
-    return BHTThemeResolvedBackground(%orig, traitCollection);
+    return BHTDimResolvedBackground(%orig, traitCollection);
 }
 
 %end
@@ -168,7 +147,7 @@ static BOOL updatingTabIconColor = NO;
 %hook UIDynamicCatalogColor
 
 - (UIColor*)resolvedColorWithTraitCollection:(UITraitCollection*)traitCollection {
-    return BHTThemeResolvedBackground(%orig, traitCollection);
+    return BHTDimResolvedBackground(%orig, traitCollection);
 }
 
 %end
@@ -176,7 +155,7 @@ static BOOL updatingTabIconColor = NO;
 %hook UIExtendedSRGBColorSpace
 
 - (UIColor*)resolvedColorWithTraitCollection:(UITraitCollection*)traitCollection {
-    return BHTThemeResolvedBackground(%orig, traitCollection);
+    return BHTDimResolvedBackground(%orig, traitCollection);
 }
 
 %end
@@ -193,28 +172,27 @@ static BOOL updatingTabIconColor = NO;
         BHTRefreshDimBackground(self);
     }
 
-    if (self.window && NFBLiquidGlassEnabled() && BHTDimThemeEnabled() &&
-        ([self isKindOfClass:UILabel.class] || [self isKindOfClass:UIImageView.class] ||
-         [self isKindOfClass:NSClassFromString(@"TFNButton")])) {
-        Class glassClass = NSClassFromString(@"XDSGlass");
-        for (UIView* parent = self.superview; parent; parent = parent.superview) {
-            if ([parent isKindOfClass:glassClass]) {
-                BHTUpdateDimGlass(parent);
-                break;
-            }
-        }
-    }
+    BHTRefreshLiquidGlassForView(self);
 }
 
 %end
 
 %hook TFNSolidColorView
 
+- (void)setColor:(UIColor*)color {
+    %orig(BHTThemeSolidColor((UIView*)self, color));
+}
+
 - (void)didMoveToWindow {
     %orig;
     if (((UIView*)self).window) {
         BHTApplyDimSolidColorView((UIView*)self);
     }
+}
+
+- (void)traitCollectionDidChange:(UITraitCollection*)previousTraitCollection {
+    %orig;
+    BHTApplyDimSolidColorView((UIView*)self);
 }
 
 %end
@@ -336,78 +314,6 @@ static BOOL updatingTabIconColor = NO;
 
 %end
 
-%hook T1TabBarViewController
-
-// The scroll-driven hide only reaches the tab bar as a collapse ratio, so
-// clamping it spares the deliberate hides (fullscreen media, immersive player).
-- (void)setTabBarCollapseRatio:(double)ratio {
-    if ([BHTSettings boolForKey:@"no_tab_bar_hiding"] || NFBLiquidGlassEnabled()) {
-        %orig(0.0);
-    } else {
-        %orig(ratio);
-    }
-}
-
-%end
-
-%hook _TtC11XNavigation16TabBarController
-
-- (void)viewDidLoad {
-    %orig;
-    [NSNotificationCenter.defaultCenter addObserver:self
-                                           selector:@selector(nfb_glassTabBarDidBecomeActive:)
-                                               name:UIApplicationDidBecomeActiveNotification
-                                             object:nil];
-}
-
-%new
-- (void)nfb_glassTabBarDidBecomeActive:(NSNotification*)notification {
-    if (!NFBLiquidGlassEnabled()) return;
-    __weak UIViewController* weakController = (UIViewController*)self;
-    dispatch_async(dispatch_get_main_queue(), ^{
-        UIView* view = weakController.viewIfLoaded;
-        UIWindow* window = view.window;
-        if (!NFBLiquidGlassEnabled() || !window ||
-            window.windowScene.activationState != UISceneActivationStateForegroundActive) return;
-
-        for (UIView* ancestor = view; ancestor; ancestor = ancestor.superview) {
-            [ancestor setNeedsLayout];
-        }
-        [window layoutIfNeeded];
-    });
-}
-
-%end
-
-%hook _TtC11XNavigation10TabBarView
-
-- (void)layoutSubviews {
-    %orig;
-    BHTApplyGlassTabLabels((UIView*)self);
-}
-
-%new
-- (void)nfb_refreshGlassTabLabels {
-    BHTApplyGlassTabLabels((UIView*)self);
-}
-
-%end
-
-%hook _TtC11XNavigation14TabBarItemView
-
-- (void)layoutSubviews {
-    %orig;
-    BHTApplyGlassTabAccent((UIView*)self);
-    BHTLayoutGlassTabItem((UIView*)self);
-}
-
-%new
-- (void)nfb_applyGlassTabAccent {
-    BHTApplyGlassTabAccent((UIView*)self);
-}
-
-%end
-
 %hook T1TabView
 
 - (void)setSelected:(BOOL)selected {
@@ -471,3 +377,7 @@ static BOOL updatingTabIconColor = NO;
 }
 
 %end
+
+%ctor {
+    %init;
+}

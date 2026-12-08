@@ -50,6 +50,8 @@
 "HIDE_WHO_TO_FOLLOW_DETAIL" = "フォロー候補として表示されるアカウントを非表示にします。";
 "HIDE_TIMELINE_PROMPTS_TITLE" = "タイムラインの案内を非表示";
 "HIDE_TIMELINE_PROMPTS_DETAIL" = "「連絡先を追加」などの案内バナーを非表示にします。";
+"CONFIRM_TIMELINE_REFRESH_TITLE" = "タイムラインの更新の確認";
+"CONFIRM_TIMELINE_REFRESH_DETAIL" = "タイムラインを更新する前に確認する。";
 "HIDE_VIDEOS_FOR_YOU_TITLE" = "「おすすめ動画」を非表示";
 "HIDE_VIDEOS_FOR_YOU_DETAIL" = "タイムライン上の「おすすめ動画」セクションを非表示にします。";
 "HIDE_SPACES_TITLE" = "スペースを非表示";
@@ -74,6 +76,10 @@
 "HIDE_VERIFIED_TWEETS_TITLE" = "認証アカウントのポスト非表示";
 "HIDE_VERIFIED_TWEETS_DETAIL" = "タイムラインと返信から認証済みアカウントのポストを非表示にします。ただし、そのアカウントをフォローしている場合や、投稿者が同じスレッド内で返信している場合は除きます。";
 "RESTORE_REFRESH_SOUNDS_TITLE" = "引っ張って更新のサウンド";
+"HIDE_VIDEO_HISTORY_TITLE" = "「動画」履歴タブを非表示にする";
+"HIDE_VIDEO_HISTORY_DETAIL" = "アプリを再起動すると、履歴から「動画」タブが削除されます。";
+"HIDE_ARTICLE_HISTORY_TITLE" = "「記事」履歴タブを非表示にする";
+"HIDE_ARTICLE_HISTORY_DETAIL" = "アプリを再起動すると、履歴から「記事」タブが削除されます。";
 
 /* grok */
 
@@ -229,10 +235,15 @@
 
 "MODERN_SETTINGS_EXPERIMENTAL_TITLE" = "実験的機能";
 "MODERN_SETTINGS_EXPERIMENTAL_SUBTITLE" = "現在テスト中の実験的な機能を利用できます。";
+"WIDE_TIMELINE_MARGINS_TITLE" = "タイムラインの余白を広げる";
+"WIDE_TIMELINE_MARGINS_DETAIL" = "展開した iPhone Duo の投稿の両側にスペースを追加します。オフにすると全幅を使用します。再起動が必要です。";
+"WIDE_TIMELINE_MARGINS_RESTART_ALERT_MESSAGE" = "タイムラインの余白設定を適用するには、アプリを再起動してください。";
 "REPLY_IN_WEBVIEW_TITLE" = "ウェブビューで返信";
 "REPLY_IN_WEBVIEW_DETAIL" = "返信が送信できない場合の代替手段。アプリ内ではなくx.comで返信します。";
 "LIQUID_GLASS_TITLE" = "リキッドグラスを有効にする";
 "LIQUID_GLASS_DETAIL" = "Xの新しいリキッドグラスインターフェイスを有効にします。これは実験的な再デザインであり、問題を引き起こす可能性があります。";
+"VERTICAL_TAB_RAIL_TITLE" = "縦型タブバー";
+"VERTICAL_TAB_RAIL_DETAIL" = "タブバーと投稿ボタンを画面横の縦型バーに移動します。X 12.46以降が必要です。";
 
 /* web */
 
@@ -276,7 +287,10 @@
 "POST_INTERACTIONS_UNROUNDED_COUNTS_TITLE" = "引用: %lld リポスト: %lld";
 "RESTORE_TWEET_LABELS_TITLE" = "ツイートのソースラベルを表示";
 "RESTORE_TWEET_LABELS_DETAIL" = "ツイートがどのクライアントから送信されたかを表示します。";
+"LIQUID_GLASS_RESTART_ALERT_TITLE" = "再起動が必要です";
 "LIQUID_GLASS_RESTART_ALERT_MESSAGE" = "リキッドグラスのデザイン変更を適用するには、再起動が必要です。";
+"VERTICAL_TAB_RAIL_RESTART_ALERT_MESSAGE" = "垂直タブバーを有効にするには、再起動が必要です。";
+"LIQUID_GLASS_RESTART_ALERT_RESTART_BUTTON" = "再起動";
 "DEVELOPER_SECTION_HEADER_TITLE" = "開発者";
 "CUSTOM_FONTS_NAVIGATION_BUTTON_TITLE" = "カスタムフォント";
 "CUSTOM_FONTS_MENU_TITLE" = "\nフォントを選択";
@@ -299,12 +313,10 @@
 "THEME_SETTINGS_NAVIGATION_TITLE" = "テーマ";
 "THEME_SETTINGS_NAVIGATION_DETAIL" = "Xのテーマカラーを変更できます。この設定はあなたの画面にのみ反映されます。";
 "CUSTOM_TAB_BAR_SETTINGS_NAVIGATION_TITLE" = "カスタムナビゲーション";
+"CUSTOM_TAB_BAR_UNAVAILABLE_MESSAGE" = "このバージョンのアプリでは、カスタムタブバーのカスタマイズは利用できません。";
 "CUSTOM_TAB_BAR_GRID_DETAIL" = "タップして、追加・削除する項目を選択します。下のバーをドラッグして順番を変更できます。";
 "CUSTOM_TAB_BAR_RESET_MESSAGE" = "ナビゲーションバーをデフォルトの状態に戻しますか？";
 "REFRESH_PILL_TEXT" = "ポストしました";
-"DIM_THEME_RESTART_ALERT_TITLE" = "再起動が必要です";
-"DIM_THEME_RESTART_ALERT_MESSAGE" = "ダークブルーテーマを適用するには、アプリを再起動する必要があります。";
-"DIM_THEME_RESTART_ALERT_RESTART_BUTTON" = "再起動";
 "HIDE_QUICK_COMPOSE_TITLE" = "「クイック作成」を非表示";
 "HIDE_QUICK_COMPOSE_DETAIL" = "ナビゲーションバーから「クイック作成」ボタンを削除します（Liquid Glassでのみ有効）。";
 "MODERN_SETTINGS_PLACEHOLDER_TEXT" = "ここには何もありません — 今はまだ。";
@@ -327,6 +339,11 @@
 "PASSWORD_LABEL" = "パスワード";
 "LOG_IN_ACTION_LABEL" = "ログイン";
 "LOG_IN_TITLE" = "ログイン";
+"WEB_LOGIN_FINISH_ACTION" = "ログインを完了";
+"WEB_LOGIN_NOT_READY_TITLE" = "ログインを完了できませんでした";
+"WEB_LOGIN_SESSION_NOT_READY_MESSAGE" = "ログインセッションがまだ準備できていません。このページでサインインを完了してから、もう一度「ログインを完了」をタップしてください。";
+"WEB_LOGIN_ACCOUNT_NOT_READY_MESSAGE" = "サインインしていますが、アカウントの詳細情報の準備がまだできていません。このウィンドウでホームタイムラインを開き、読み込みが完了するのを待ってから、もう一度「ログインを完了」をタップしてください。";
+"WEB_LOGIN_HANDOFF_FAILED_MESSAGE" = "ログインセッションが見つかりましたが、アプリにアカウントを追加できませんでした。「ログインを完了」をタップしてもう一度お試しください。";
 "LEGACY_LOGIN_CLASSES_MISSING_MESSAGE" = "ログインに必要なクラスが見つかりません。";
 "LEGACY_LOGIN_BUILD_COMMAND_FAILED_MESSAGE" = "コマンドを構築できませんでした。";
 "LEGACY_LOGIN_CRASH_AVOIDED_TITLE" = "クラッシュを回避しました";

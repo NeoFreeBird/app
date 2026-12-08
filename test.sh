@@ -31,3 +31,7 @@ xcrun --sdk macosx clang -fobjc-arc -fblocks -Isrc \
     -o "$TEST_DIR/TerminologyTests"
 
 "$TEST_DIR/TerminologyTests"
+
+xcrun --sdk macosx clang -Isrc -framework CoreGraphics \
+    tests/TimelineLayoutTests.c -o "$TEST_DIR/TimelineLayoutTests"
+"$TEST_DIR/TimelineLayoutTests"

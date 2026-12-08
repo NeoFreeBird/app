@@ -363,10 +363,10 @@
             @"userID": @"250262770"
         },
         @{
-            @"title": @"Ediz",
-            @"username": @"undefinediz",
-            @"avatarURL": @"https://unavatar.io/x/undefinediz",
-            @"userID": @"1494917828155162627"
+            @"title": @"Ediz Baha",
+            @"username": @"edizbaha",
+            @"avatarURL": @"https://unavatar.io/x/edizbaha",
+            @"userID": @"1548578046327902209"
         },
         @{
             @"title": @"Mudkip",
@@ -497,7 +497,7 @@
 }
 - (void)footerLabelLongPressed:(UILongPressGestureRecognizer*)sender {
     if (sender.state == UIGestureRecognizerStateBegan) {
-        NSURL* url = [NSURL URLWithString:@"https://youtube.com/watch?v=_SUlc1ndFbQ"];
+        NSURL* url = [NSURL URLWithString:@"https://youtube.com/watch?v=1LIQfj7nMz0"];
         if ([[UIApplication sharedApplication] canOpenURL:url]) {
             [[UIApplication sharedApplication] openURL:url options:@{} completionHandler:nil];
         }

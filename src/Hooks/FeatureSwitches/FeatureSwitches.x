@@ -22,8 +22,15 @@ static __thread NSUInteger NFBLiquidGlassInstallationDepth;
 }
 
 - (id)rawValueForKey:(NSString*)key {
-    NSNumber* override = FeatureSwitchOverrideValueForKey(key);
-    return override ?: %orig;
+    return FeatureSwitchAnyOverrideForKey(key) ?: %orig;
+}
+
+- (NSString*)stringForKey:(NSString*)key {
+    return FeatureSwitchStringOverrideForKey(key) ?: %orig;
+}
+
+- (NSString*)unsafePeekStringForKey:(NSString*)key {
+    return FeatureSwitchStringOverrideForKey(key) ?: %orig;
 }
 
 - (BOOL)unsafePeekBoolForKey:(NSString*)key {
@@ -49,7 +56,7 @@ static __thread NSUInteger NFBLiquidGlassInstallationDepth;
 // Some reads, like the default captions setup, only consult the value when the
 // switch reports a non-default one.
 - (BOOL)hasNonDefaultValueForKey:(NSString*)key {
-    return FeatureSwitchOverrideValueForKey(key) ? YES : %orig;
+    return FeatureSwitchAnyOverrideForKey(key) ? YES : %orig;
 }
 
 %end
@@ -72,8 +79,15 @@ static __thread NSUInteger NFBLiquidGlassInstallationDepth;
 }
 
 - (id)rawValueForKey:(NSString*)key {
-    NSNumber* override = FeatureSwitchOverrideValueForKey(key);
-    return override ?: %orig;
+    return FeatureSwitchAnyOverrideForKey(key) ?: %orig;
+}
+
+- (NSString*)stringForKey:(NSString*)key {
+    return FeatureSwitchStringOverrideForKey(key) ?: %orig;
+}
+
+- (NSString*)unsafePeekStringForKey:(NSString*)key {
+    return FeatureSwitchStringOverrideForKey(key) ?: %orig;
 }
 
 - (BOOL)unsafePeekBoolForKey:(NSString*)key {
@@ -87,7 +101,7 @@ static __thread NSUInteger NFBLiquidGlassInstallationDepth;
 }
 
 - (BOOL)hasNonDefaultValueForKey:(NSString*)key {
-    return FeatureSwitchOverrideValueForKey(key) ? YES : %orig;
+    return FeatureSwitchAnyOverrideForKey(key) ? YES : %orig;
 }
 
 - (double)doubleForKey:(NSString*)key {
@@ -154,6 +168,10 @@ static __thread NSUInteger NFBLiquidGlassInstallationDepth;
 // MARK: - Override the login screens
 
 %hook T1AccountsViewController
+
+- (void)private_startLoginFlow {
+    [WebLoginViewController presentLoginFrom:(UIViewController*)self];
+}
 
 - (void)private_startLoginFlowWithSender:(id)sender {
     [WebLoginViewController presentLoginFrom:(UIViewController*)self];
@@ -343,7 +361,71 @@ static __thread NSUInteger NFBLiquidGlassInstallationDepth;
 
 // MARK: - Sensitive media warnings
 
+%hook TFSTwitterSettings
+
+- (BOOL)showSensitiveMedia {
+    return [BHTSettings boolForKey:@"disable_sensitive_tweet_warnings"] ? YES : %orig;
+}
+
+%end
+
 %hook TFNTwitterStatus
+
+- (BOOL)hasImageInterstitial {
+    return [BHTSettings boolForKey:@"disable_sensitive_tweet_warnings"]
+               ? NO
+               : %orig;
+}
+
+- (id)imageInterstitial {
+    return [BHTSettings boolForKey:@"disable_sensitive_tweet_warnings"]
+               ? nil
+               : %orig;
+}
+
+- (id)innerImageInterstitial {
+    return [BHTSettings boolForKey:@"disable_sensitive_tweet_warnings"]
+               ? nil
+               : %orig;
+}
+
+- (BOOL)isPossiblySensitiveViewModelForAccount:(id)account {
+    return [BHTSettings boolForKey:@"disable_sensitive_tweet_warnings"]
+               ? NO
+               : %orig;
+}
+
+%end
+
+%hook URTTimelineStatusItemViewModel
+
+- (BOOL)hasImageInterstitial {
+    return [BHTSettings boolForKey:@"disable_sensitive_tweet_warnings"]
+               ? NO
+               : %orig;
+}
+
+- (id)imageInterstitial {
+    return [BHTSettings boolForKey:@"disable_sensitive_tweet_warnings"]
+               ? nil
+               : %orig;
+}
+
+- (id)innerImageInterstitial {
+    return [BHTSettings boolForKey:@"disable_sensitive_tweet_warnings"]
+               ? nil
+               : %orig;
+}
+
+- (BOOL)isPossiblySensitiveViewModelForAccount:(id)account {
+    return [BHTSettings boolForKey:@"disable_sensitive_tweet_warnings"]
+               ? NO
+               : %orig;
+}
+
+%end
+
+%hook T1TwitterCoreStatusViewModelAdapter
 
 - (BOOL)hasImageInterstitial {
     return [BHTSettings boolForKey:@"disable_sensitive_tweet_warnings"]
@@ -392,6 +474,7 @@ static __thread NSUInteger NFBLiquidGlassInstallationDepth;
 - (void)layoutSubviews {
     %orig;
     BHTUpdateSensitiveMediaRevealButton(self);
+    BHTScheduleSensitiveMediaReveal(self);
 }
 
 - (void)setBlurViewIsHidden:(BOOL)hidden {

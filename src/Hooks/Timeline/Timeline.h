@@ -7,10 +7,12 @@ static const void* ConversationOpenedFromProfileKey = &ConversationOpenedFromPro
 // known-followed account.
 static const NSInteger kFollowedByCurrentAccountStateFollowing = 1;
 static const NSInteger kBlockingCurrentAccountStateBlocking = 1;
+static const NSInteger kBlockedByCurrentAccountStateBlocked = 1;
 
 BOOL IsGraphQLResponse(NSURL* url);
 id RemoveVideoCarouselEntries(id node, BOOL* removed);
 BOOL IsInHierarchyOfClass(UIViewController* viewController, NSString* className);
+BOOL IsInListTimeline(UIViewController* viewController);
 BOOL IsInEditHistory(UIViewController* viewController);
 BOOL NavigationMetadataIsFromProfile(id metadata);
 BOOL IsInProfileOriginConversation(UIViewController* viewController);

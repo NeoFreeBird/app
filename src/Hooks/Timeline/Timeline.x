@@ -1,5 +1,6 @@
 #import "Timeline.h"
 #import "../Ads/Ads.h"
+#import "TimelineLayout.h"
 
 // MARK: - Hide "Discover more", who-to-follow and prompts
 
@@ -78,6 +79,7 @@
     context.inSearch = IsInHierarchyOfClass(dataViewController, @"TTSSearchContainerViewControllerV2") || IsInHierarchyOfClass(dataViewController, @"TTSSearchContainerViewController");
     context.inEditHistory = IsInEditHistory(dataViewController);
     context.inNotifications = IsInHierarchyOfClass(dataViewController, @"T1NotificationsViewController");
+    context.inList = IsInListTimeline(dataViewController);
 
     context.hideWhoToFollow = [BHTSettings boolForKey:@"hide_who_to_follow"];
     context.hidePrompts = [BHTSettings boolForKey:@"hide_timeline_prompts"];
@@ -130,6 +132,7 @@
            self.conversationRootUserID == other.conversationRootUserID &&
            self.inEditHistory == other.inEditHistory &&
            self.inNotifications == other.inNotifications &&
+           self.inList == other.inList &&
            self.hideAITweets == other.hideAITweets &&
            self.hidePaidTweets == other.hidePaidTweets &&
            (self.authorRepliedToUserIDs == other.authorRepliedToUserIDs ||
@@ -167,6 +170,56 @@
 %end
 
 %hook TFNItemsDataViewController
+
+- (TFNLayoutMetrics*)calculatedLayoutMetricsForItem:(id)item atIndexPath:(NSIndexPath*)indexPath {
+    TFNLayoutMetrics* metrics = %orig;
+    if (![BHTSettings boolForKey:@"wide_timeline_margins"]) {
+        return metrics;
+    }
+    // An unfolded phone has a tablet-sized window in either orientation. Use
+    // the current window rather than the screen, so folding, rotation and
+    // narrow split-view columns go back through X's normal sizing path.
+    UIWindow* window = self.viewIfLoaded.window;
+    if (![metrics respondsToSelector:@selector(canvasWidth)] ||
+        ![metrics respondsToSelector:@selector(displayAreaEdgeInsets)] ||
+        ![metrics respondsToSelector:@selector(contentEdgeInsets)] ||
+        ![metrics respondsToSelector:@selector(layoutMetricsWithDisplayAreaEdgeInsets:)] ||
+        ![metrics respondsToSelector:@selector(layoutMetricsWithContentEdgeInsets:)]) {
+        return metrics;
+    }
+    CGFloat gutter = BHTTimelineGutter(window.bounds.size, metrics.canvasWidth, window.screen.scale,
+                                       UIDevice.currentDevice.userInterfaceIdiom == UIUserInterfaceIdiomPhone);
+    if (gutter == 0.0) {
+        return metrics;
+    }
+
+    // Only inset timeline post rows, not settings, profile headers, prompts or
+    // the conversation's focal post. X has used both ObjC and Swift names.
+    id viewModel = unwrapDataViewItem(item);
+    Class statusClass = NSClassFromString(@"TwitterURT.URTTimelineStatusItemViewModel") ?: NSClassFromString(@"URTTimelineStatusItemViewModel") ?
+                                                                                                                                                : NSClassFromString(@"T1URTTimelineStatusItemViewModel");
+    if (!statusClass || ![viewModel isKindOfClass:statusClass]) {
+        return metrics;
+    }
+
+    // Match the iPad's roughly 7% side gutters. Customize X's immutable layout
+    // metrics before it measures the row: text wrapping, media, actions and
+    // row height then all use the same width, including after rotation.
+    UIEdgeInsets original = metrics.displayAreaEdgeInsets;
+    UIEdgeInsets insets = original;
+    insets.left = MAX(insets.left, gutter);
+    insets.right = MAX(insets.right, gutter);
+    if (UIEdgeInsetsEqualToEdgeInsets(original, insets)) {
+        return metrics;
+    }
+    // Display-area and content insets are separate canvas-relative values.
+    // Move both by the same delta, preserving X's avatar/text inner padding.
+    UIEdgeInsets content = metrics.contentEdgeInsets;
+    content.left += insets.left - original.left;
+    content.right += insets.right - original.right;
+    return [[metrics layoutMetricsWithDisplayAreaEdgeInsets:insets]
+        layoutMetricsWithContentEdgeInsets:content];
+}
 
 - (void)setSections:(NSArray*)sections restoreScrollPosition:(BOOL)restoreScrollPosition {
     sections = FilteredTimelineSections(self, sections);

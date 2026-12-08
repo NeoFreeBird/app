@@ -1,5 +1,10 @@
 #import "AppLifecycle.h"
 
+static NSString* const testAlertVersionKey = @"nfb_test_alert_last_seen_version";
+static BOOL testAlertScheduled = NO;
+BOOL padlockAuthenticated = NO;
+AuthViewController* padlockController = nil;
+
 // The launch animation reveals the app through a growing X-shaped mask
 // (revealMaskLayer / holePathInView); this keeps only the logo zoom
 

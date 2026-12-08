@@ -27,6 +27,7 @@
 @property (nonatomic) BOOL inSearch;
 @property (nonatomic) BOOL inEditHistory;
 @property (nonatomic) BOOL inNotifications;
+@property (nonatomic) BOOL inList;
 
 // Conversation lookups, filled in by -resolveConversationLookupsInSections:
 // once per section update and only when hiding verified replies needs them.

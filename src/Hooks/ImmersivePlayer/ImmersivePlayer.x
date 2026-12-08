@@ -5,26 +5,26 @@
 %hook _TtC14T1TwitterSwift17VideoControlsView
 
 - (void)layoutSubviews {
+    BHTRestoreVideoTimestamp((UIView*)self);
     %orig;
+    BHTUpdateDimVideoControls((UIView*)self);
+}
 
-    if (![BHTSettings boolForKey:@"restore_video_timestamp"] ||
-        objc_getAssociatedObject(self, kBHTRestoredTimestampKey)) {
-        return;
-    }
+- (void)didMoveToSuperview {
+    BHTRestoreVideoTimestamp((UIView*)self);
+    %orig;
+    BHTUpdateDimVideoControls((UIView*)self);
+}
 
-    Ivar modeIvar =
-        class_getInstanceVariable([self class], "progressLabelMode");
-    if (!modeIvar) {
-        return;
-    }
+- (void)didMoveToWindow {
+    BHTRestoreVideoTimestamp((UIView*)self);
+    %orig;
+    BHTUpdateDimVideoControls((UIView*)self);
+}
 
-    objc_setAssociatedObject(self, kBHTRestoredTimestampKey, @YES,
-                             OBJC_ASSOCIATION_RETAIN_NONATOMIC);
-
-    // Set once instead of on every layout so tapping the label still toggles
-    // back to the remaining-time countdown.
-    uint8_t* mode = (uint8_t*)(__bridge void*)self + ivar_getOffset(modeIvar);
-    *mode = ProgressLabelModeTotal;
+- (void)traitCollectionDidChange:(UITraitCollection*)previousTraits {
+    %orig;
+    BHTUpdateDimVideoControls((UIView*)self);
 }
 
 %end

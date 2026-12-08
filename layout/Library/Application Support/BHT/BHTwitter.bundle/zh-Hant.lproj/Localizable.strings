@@ -50,6 +50,8 @@
 "HIDE_WHO_TO_FOLLOW_DETAIL" = "移除推薦跟隨的帳號建議。";
 "HIDE_TIMELINE_PROMPTS_TITLE" = "不顯示時間軸提示";
 "HIDE_TIMELINE_PROMPTS_DETAIL" = "移除「新增聯絡人」等橫幅。";
+"CONFIRM_TIMELINE_REFRESH_TITLE" = "確認重新整理時間軸";
+"CONFIRM_TIMELINE_REFRESH_DETAIL" = "重新整理時間軸前先詢問。";
 "HIDE_VIDEOS_FOR_YOU_TITLE" = "隱藏「為你推薦的影片」";
 "HIDE_VIDEOS_FOR_YOU_DETAIL" = "隱藏時間軸中的「為你推薦的影片」區塊。";
 "HIDE_SPACES_TITLE" = "隱藏音訊空間標籤列";
@@ -65,10 +67,18 @@
 "HIDE_TWEET_BUTTON_DETAIL" = "從導覽列中移除發文按鈕。";
 "HIDE_RETWEETS_TITLE" = "隱藏轉推";
 "HIDE_RETWEETS_DETAIL" = "隱藏時間軸中的轉推。";
+"HIDE_AI_TWEETS_TITLE" = "隱藏 AI 推文";
+"HIDE_AI_TWEETS_DETAIL" = "隱藏時間軸中標示為「由人工智慧 (AI) 生成」的推文。";
+"HIDE_PAID_TWEETS_TITLE" = "隱藏付費合作關係推文";
+"HIDE_PAID_TWEETS_DETAIL" = "隱藏時間軸中標示為「付費合作關係」的推文。";
 "HIDE_QUOTE_TWEETS_TITLE" = "隱藏引用推文";
 "HIDE_QUOTE_TWEETS_DETAIL" = "隱藏時間軸中的引用推文。";
 "HIDE_VERIFIED_TWEETS_TITLE" = "隱藏認證帳號的推文";
 "HIDE_VERIFIED_TWEETS_DETAIL" = "在時間軸和回覆中隱藏認證帳號的推文，除非作者在同一討論串中回覆了他們，或你已跟隨該帳號。";
+"HIDE_VIDEO_HISTORY_TITLE" = "隱藏「紀錄」中的「影片」分頁";
+"HIDE_VIDEO_HISTORY_DETAIL" = "重新啟動應用程式後，從「紀錄」中移除「影片」分頁。";
+"HIDE_ARTICLE_HISTORY_TITLE" = "隱藏「紀錄」中的「文章」分頁";
+"HIDE_ARTICLE_HISTORY_DETAIL" = "重新啟動應用程式後，從「紀錄」中移除「文章」分頁。";
 "RESTORE_REFRESH_SOUNDS_TITLE" = "下拉重新整理音效";
 
 /* grok */
@@ -100,6 +110,8 @@
 "FORCE_TWEET_FULL_FRAME_TITLE" = "顯示完整大圖";
 "RESTORE_VIDEO_TIMESTAMP_TITLE" = "顯示影片時間";
 "RESTORE_VIDEO_TIMESTAMP_DETAIL" = "在沉浸式播放器中顯示時間戳記。";
+"DISABLE_DOUBLE_TAP_LIKE_TITLE" = "停用點兩下按讚";
+"DISABLE_DOUBLE_TAP_LIKE_DETAIL" = "點兩下影片時不會按讚。";
 "DISABLE_IMMERSIVE_SCROLL_TITLE" = "停用影片動態捲動";
 "DISABLE_VIDEO_DOCKING_TITLE" = "停用影片懸浮按鈕";
 "DISABLE_VIDEO_DOCKING_DETAIL" = "拖曳關閉影片時不再顯示子母畫面 (PiP) 按鈕。";
@@ -167,6 +179,8 @@
 "USE_TENOR_GIFS_DETAIL" = "使用 Tenor GIFs 取代 Twitter 預設的 GIFs (GIPHY)。Tenor 提供更多選擇。";
 "DISABLE_MEDIA_CAROUSEL_TITLE" = "停用媒體輪播";
 "DISABLE_MEDIA_CAROUSEL_DETAIL" = "還原多個媒體附件原本的排列顯示方式。";
+"HIDE_MEDIA_PREVIEWS_TITLE" = "隱藏媒體預覽";
+"HIDE_MEDIA_PREVIEWS_DETAIL" = "隱藏時間軸中的照片、影片和 GIF。（數據節省模式）";
 "DISABLE_SENSITIVE_TWEET_WARNINGS_TITLE" = "不顯示敏感內容警告";
 "SHOW_POLL_RESULTS_TITLE" = "投票前顯示投票結果";
 "SHOW_POLL_RESULTS_DETAIL" = "在投票前將投票結果附加到選項名稱中，讓你知道其他人的投票情況。";
@@ -221,10 +235,15 @@
 
 "MODERN_SETTINGS_EXPERIMENTAL_TITLE" = "實驗功能";
 "MODERN_SETTINGS_EXPERIMENTAL_SUBTITLE" = "搶先試用我們正在測試的新功能。";
+"WIDE_TIMELINE_MARGINS_TITLE" = "寬螢幕時間軸邊距";
+"WIDE_TIMELINE_MARGINS_DETAIL" = "在展開的 iPhone Duo 上為貼文兩側留白。關閉後使用全螢幕寬度。需要重新啟動應用程式。";
+"WIDE_TIMELINE_MARGINS_RESTART_ALERT_MESSAGE" = "請重新啟動應用程式以套用時間軸邊距設定。";
 "REPLY_IN_WEBVIEW_TITLE" = "在內建瀏覽器中回覆";
 "REPLY_IN_WEBVIEW_DETAIL" = "當回覆無法傳送時的備用方案。改透過 x.com 網頁版而非應用程式內回覆。";
 "LIQUID_GLASS_TITLE" = "啟用 Liquid Glass";
 "LIQUID_GLASS_DETAIL" = "啟用 X 全新的 Liquid Glass 介面。此為實驗性改版，可能會導致問題發生。";
+"VERTICAL_TAB_RAIL_TITLE" = "垂直標籤列";
+"VERTICAL_TAB_RAIL_DETAIL" = "將標籤列與發文按鈕移至螢幕側邊的垂直欄。需要 X 12.46 或以上版本。";
 
 /* web */
 
@@ -268,7 +287,10 @@
 "POST_INTERACTIONS_UNROUNDED_COUNTS_TITLE" = "引用：%lld  轉推：%lld";
 "RESTORE_TWEET_LABELS_TITLE" = "顯示推文來源";
 "RESTORE_TWEET_LABELS_DETAIL" = "顯示推文是從哪個客戶端發送的（作者：@nyaathea）。";
+"LIQUID_GLASS_RESTART_ALERT_TITLE" = "需要重新啟動";
 "LIQUID_GLASS_RESTART_ALERT_MESSAGE" = "Liquid Glass 介面改版需要重新啟動應用程式才會生效。";
+"VERTICAL_TAB_RAIL_RESTART_ALERT_MESSAGE" = "垂直標籤列需要重新啟動應用程式才會生效。";
+"LIQUID_GLASS_RESTART_ALERT_RESTART_BUTTON" = "重新啟動";
 "DEVELOPER_SECTION_HEADER_TITLE" = "開發者";
 "CUSTOM_FONTS_NAVIGATION_BUTTON_TITLE" = "自訂字體";
 "CUSTOM_FONTS_MENU_TITLE" = "\n選擇字體";
@@ -291,12 +313,10 @@
 "THEME_SETTINGS_NAVIGATION_TITLE" = "更換主題";
 "THEME_SETTINGS_NAVIGATION_DETAIL" = "為你的 Twitter 體驗選擇主題顏色（僅自己可見）。";
 "CUSTOM_TAB_BAR_SETTINGS_NAVIGATION_TITLE" = "自訂導覽列";
+"CUSTOM_TAB_BAR_UNAVAILABLE_MESSAGE" = "此版本的應用程式不支援自訂標籤列。";
 "CUSTOM_TAB_BAR_GRID_DETAIL" = "點按項目即可新增或移除，拖曳下方導覽列即可重新排序。";
 "CUSTOM_TAB_BAR_RESET_MESSAGE" = "你確定要將導覽列恢復為預設狀態嗎？";
 "REFRESH_PILL_TEXT" = "已發佈";
-"DIM_THEME_RESTART_ALERT_TITLE" = "需要重新啟動";
-"DIM_THEME_RESTART_ALERT_MESSAGE" = "暗色主題需要重新啟動才能生效。";
-"DIM_THEME_RESTART_ALERT_RESTART_BUTTON" = "重新啟動";
 "HIDE_QUICK_COMPOSE_TITLE" = "隱藏快速發文按鈕";
 "HIDE_QUICK_COMPOSE_DETAIL" = "從導覽列中移除快速發文按鈕（僅限 Liquid Glass 介面）。";
 "MODERN_SETTINGS_PLACEHOLDER_TEXT" = "這裡暫時沒有內容";
@@ -372,3 +392,6 @@
 "SUBSCRIPTION_UNDO_SEND_DURATION_LABEL" = "%ld 秒";
 "GITHUB_DOWNLOAD_WARNING_TITLE" = "歡迎使用！";
 "GITHUB_DOWNLOAD_WARNING_MESSAGE" = "請確認你是從官方 GitHub 安裝 NeoFreeBird。若使用其他來源的 IPA，我們不僅無法協助排解問題，這類版本也可能暗藏惡意程式碼。如有任何疑問，請至 GitHub 提交 Issue。";
+"COMPOSITION_COMPLETE_SENDING_TWEET_TOAST_NOTIFICATION_MESSAGE" = "你的回覆已送出！";
+"DM_MESSAGE_ACTION_OPEN_GENERIC_TITLE" = "開啟推文";
+"DISMISS_LABEL" = "關閉";

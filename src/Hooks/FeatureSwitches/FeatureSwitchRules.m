@@ -42,6 +42,20 @@ NSArray<BHTFeatureSwitchRule*>* BHTFeatureSwitchRules(void) {
             ],
                              @YES),
 
+            BHTFixedSwitches(@[
+                @"ios_home_timeline_undo_enabled",
+                @"ios_home_timeline_for_you_rewrite_enabled",
+                @"ios_home_timeline_visible_first_boot_refresh_enabled",
+                @"ios_native_articles_enabled",
+                @"ios_client_performance_background_task_fixes_enabled",
+            ],
+                             @YES),
+
+            BHTFixedSwitches(@[
+                @"ios_home_timeline_visible_first_boot_refresh_enabled",
+            ],
+                             @NO),
+
             // Grok translations
             BHTFixedSwitches(@[
                 @"grok_translations_bio_inline_translation_is_enabled",
@@ -203,6 +217,17 @@ NSArray<BHTFeatureSwitchRule*>* BHTFeatureSwitchRules(void) {
                              @NO),
 
             BHTPatternSwitches(@"ios_liquid_glass", nil, @"liquid_glass", @YES, nil),
+
+            // Vertical tab rail (X 12.46+): the glass tab bar moves into the iOS 27.1
+            // vertical bar. X parses the FAB placement as "top" or "bottom".
+            BHTVerticalBarSwitches(@[
+                @"ios_tab_bar_vertical_sidebar_enabled",
+            ],
+                                   @YES),
+            BHTVerticalBarSwitches(@[
+                @"ios_tab_bar_vertical_sidebar_fab_placement",
+            ],
+                                   @"top"),
             BHTSettingSwitches(@[
                 @"xchat_liquid_glass_convo_header_enabled",
             ],

@@ -28,6 +28,15 @@ inject_appex() {
 
     unzip -q "$ipa" -d "$tmp"
 
+    # Temporary until SideStore resigns extensions in this folder
+    if [[ "$MODE" == "sideloaded" ]]; then
+        local crash_reporter="$tmp/Payload/Twitter.app/Extensions/CrashReporterExtension Production.appex"
+        if [[ -d "$crash_reporter" ]]; then
+            say "Removing CrashReporterExtension Production.appex for sideloading."
+            rm -rf "$crash_reporter"
+        fi
+    fi
+
     mkdir -p "$tmp/Payload/Twitter.app/PlugIns"
     cp -R "$appex" "$tmp/Payload/Twitter.app/PlugIns/"
 
