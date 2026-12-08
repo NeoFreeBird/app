@@ -50,8 +50,6 @@
 "HIDE_WHO_TO_FOLLOW_DETAIL" = "フォロー候補として表示されるアカウントを非表示にします。";
 "HIDE_TIMELINE_PROMPTS_TITLE" = "タイムラインの案内を非表示";
 "HIDE_TIMELINE_PROMPTS_DETAIL" = "「連絡先を追加」などの案内バナーを非表示にします。";
-"CONFIRM_TIMELINE_REFRESH_TITLE" = "タイムラインの更新の確認";
-"CONFIRM_TIMELINE_REFRESH_DETAIL" = "タイムラインを更新する前に確認する。";
 "HIDE_VIDEOS_FOR_YOU_TITLE" = "「おすすめ動画」を非表示";
 "HIDE_VIDEOS_FOR_YOU_DETAIL" = "タイムライン上の「おすすめ動画」セクションを非表示にします。";
 "HIDE_SPACES_TITLE" = "スペースを非表示";
@@ -190,6 +188,8 @@
 "UPLOAD_FULL_HD_VIDEOS_DETAIL" = "1080pで動画をアップロードできるようにします。";
 "CUSTOM_SEND_SOUND_TITLE" = "送信音をインポート";
 "CUSTOM_SEND_SOUND_DEFAULT" = "カスタムサウンドが選択されていません";
+"CUSTOM_REFRESH_PULL_SOUND_TITLE" = "更新時のプル音をインポート";
+"CUSTOM_REFRESH_POP_SOUND_TITLE" = "更新時のポップ音をインポート";
 "BYPASS_AGE_VERIFICATION_TITLE" = "年齢確認をスキップ";
 "BYPASS_AGE_VERIFICATION_DETAIL" = "センシティブなコンテンツを表示する際の年齢確認をスキップします。";
 "REPLY_SORTING_TITLE" = "返信の並べ替えを無効にする";
@@ -373,6 +373,8 @@
 "SETTINGS_RESET_SUCCESS_MESSAGE" = "すべての設定が復元されました。すべての変更を適用するには、アプリを再起動してください。";
 "CUSTOM_SEND_SOUND_FAILED_TITLE" = "送信音のインポートに失敗しました";
 "CUSTOM_SEND_SOUND_TOO_LONG" = "選択したサウンドが長すぎます。7秒以内のサウンドを選択してください。";
+"CUSTOM_REFRESH_SOUND_FAILED_TITLE" = "更新音のインポートに失敗しました";
+"CUSTOM_REFRESH_SOUND_TOO_LONG" = "選択したサウンドが長すぎます。1.5秒以内のサウンドを選択してください。";
 "SETTINGS_EXPORT_FAILED_TITLE" = "エクスポートに失敗しました";
 "SETTINGS_EXPORT_WRITE_FAILED" = "設定ファイルを作成できませんでした。";
 "SETTINGS_IMPORT_CONFIRM_TITLE" = "設定をインポートしますか？";
