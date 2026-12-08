@@ -385,6 +385,62 @@ static __thread NSUInteger NFBLiquidGlassInstallationDepth;
 
 %end
 
+%hook URTTimelineStatusItemViewModel
+
+- (BOOL)hasImageInterstitial {
+    return [BHTSettings boolForKey:@"disable_sensitive_tweet_warnings"]
+               ? NO
+               : %orig;
+}
+
+- (id)imageInterstitial {
+    return [BHTSettings boolForKey:@"disable_sensitive_tweet_warnings"]
+               ? nil
+               : %orig;
+}
+
+- (id)innerImageInterstitial {
+    return [BHTSettings boolForKey:@"disable_sensitive_tweet_warnings"]
+               ? nil
+               : %orig;
+}
+
+- (BOOL)isPossiblySensitiveViewModelForAccount:(id)account {
+    return [BHTSettings boolForKey:@"disable_sensitive_tweet_warnings"]
+               ? NO
+               : %orig;
+}
+
+%end
+
+%hook T1TwitterCoreStatusViewModelAdapter
+
+- (BOOL)hasImageInterstitial {
+    return [BHTSettings boolForKey:@"disable_sensitive_tweet_warnings"]
+               ? NO
+               : %orig;
+}
+
+- (id)imageInterstitial {
+    return [BHTSettings boolForKey:@"disable_sensitive_tweet_warnings"]
+               ? nil
+               : %orig;
+}
+
+- (id)innerImageInterstitial {
+    return [BHTSettings boolForKey:@"disable_sensitive_tweet_warnings"]
+               ? nil
+               : %orig;
+}
+
+- (BOOL)isPossiblySensitiveViewModelForAccount:(id)account {
+    return [BHTSettings boolForKey:@"disable_sensitive_tweet_warnings"]
+               ? NO
+               : %orig;
+}
+
+%end
+
 %hook HFHealthSafetyFeature
 
 + (BOOL)isTweetMedialInterstitialEnabled:(id)featureSwitches {
