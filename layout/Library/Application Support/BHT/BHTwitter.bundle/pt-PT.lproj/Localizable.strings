@@ -188,6 +188,8 @@
 "UPLOAD_FULL_HD_VIDEOS_DETAIL" = "Desbloqueia o carregamento de vídeos em 1080p.";
 "CUSTOM_SEND_SOUND_TITLE" = "Importar som de envio";
 "CUSTOM_SEND_SOUND_DEFAULT" = "Nenhum som personalizado selecionado";
+"CUSTOM_REFRESH_PULL_SOUND_TITLE" = "Importar som ao puxar para atualizar";
+"CUSTOM_REFRESH_POP_SOUND_TITLE" = "Importar som ao largar para atualizar";
 "BYPASS_AGE_VERIFICATION_TITLE" = "Ignorar verificação de idade";
 "BYPASS_AGE_VERIFICATION_DETAIL" = "Ignora a verificação de idade para conteúdo sensível.";
 "REPLY_SORTING_TITLE" = "Sem ordenação de respostas";
@@ -371,6 +373,8 @@
 "SETTINGS_RESET_SUCCESS_MESSAGE" = "Todas as definições foram repostas. Reinicie a aplicação para aplicar todas as alterações.";
 "CUSTOM_SEND_SOUND_FAILED_TITLE" = "Falha ao importar o som";
 "CUSTOM_SEND_SOUND_TOO_LONG" = "O som selecionado é demasiado longo. A duração máxima é de 7 segundos.";
+"CUSTOM_REFRESH_SOUND_FAILED_TITLE" = "Falha ao importar o som de atualização";
+"CUSTOM_REFRESH_SOUND_TOO_LONG" = "O som selecionado é demasiado longo. A duração máxima é de 1,5 segundos.";
 "SETTINGS_EXPORT_FAILED_TITLE" = "Falha na exportação";
 "SETTINGS_EXPORT_WRITE_FAILED" = "Não foi possível criar o ficheiro de definições.";
 "SETTINGS_IMPORT_CONFIRM_TITLE" = "Importar definições?";
