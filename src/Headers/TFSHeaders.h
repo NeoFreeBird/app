@@ -13,6 +13,7 @@
 @end
 
 @interface TFSTwitterEntityMediaVideoInfo : NSObject
+@property (readonly, nonatomic) NSTimeInterval duration;
 @property (readonly, copy, nonatomic) NSArray* variants;
 @property (readonly, copy, nonatomic) NSString* primaryUrl;
 @end
