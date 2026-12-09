@@ -487,6 +487,22 @@ static __thread NSUInteger NFBLiquidGlassInstallationDepth;
 
 %end
 
+%hook XDSSensitiveMediaOverlay
+
+// Swift callers can bypass the ObjC property accessors, but still use UIView visibility.
+- (void)setHidden:(BOOL)hidden {
+    %orig([BHTSettings boolForKey:@"disable_sensitive_tweet_warnings"] ? YES : hidden);
+}
+
+- (void)didMoveToWindow {
+    %orig;
+    if ([BHTSettings boolForKey:@"disable_sensitive_tweet_warnings"]) {
+        [(UIView*)self setHidden:YES];
+    }
+}
+
+%end
+
 // MARK: - Video upload quality
 %hook T1VideoQualityUploadSettings
 - (BOOL)shouldAllowFullHdVideoUpload:(long long)upload {
