@@ -53,6 +53,7 @@ NSArray<BHTFeatureSwitchRule*>* BHTFeatureSwitchRules(void) {
 
             BHTFixedSwitches(@[
                 @"ios_home_timeline_visible_first_boot_refresh_enabled",
+                @"ios_liquid_glass_tab_bar_no_highlights_enabled",
             ],
                              @NO),
 
@@ -168,6 +169,7 @@ NSArray<BHTFeatureSwitchRule*>* BHTFeatureSwitchRules(void) {
                                @"hide_grok_analyze", @YES, @NO),
             BHTFixedSwitches(@[
                 @"ios_settings_redesign_enabled",
+                @"post_about_tray_enabled",
             ],
                              @YES),
 
