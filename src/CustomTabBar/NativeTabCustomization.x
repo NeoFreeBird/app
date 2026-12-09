@@ -96,14 +96,17 @@ static id BHTPrepareNativeTabSave(id editor) {
     return nil;
 }
 
-static void BHTRestoreNativeTabSelection(id controller) {
+static void BHTRestoreNativeTabSelection(id controller, NSString* expectedAccountID) {
+    if (BHTRestoringNativeTabs || ![controller respondsToSelector:@selector(appNavigation)]) {
+        return;
+    }
     id navigation = ((id (*)(id, SEL))objc_msgSend)(controller, @selector(appNavigation));
     if (![navigation respondsToSelector:@selector(account)]) {
         return;
     }
     id account = ((id (*)(id, SEL))objc_msgSend)(navigation, @selector(account));
     NSString* accountID = BHTTabAccountID(account);
-    if (accountID.length == 0) {
+    if (accountID.length == 0 || (expectedAccountID && ![accountID isEqualToString:expectedAccountID])) {
         return;
     }
     BHTRestoreTabIdentifiersFunction restore = (BHTRestoreTabIdentifiersFunction)dlsym(
@@ -114,27 +117,45 @@ static void BHTRestoreNativeTabSelection(id controller) {
         return;
     }
 
-    id editor = [CustomTabBarUtility editorForAccount:account];
-    Class editorClass = NSClassFromString(@"T1TabCustomizationViewController");
-    if (!editorClass || ![editor isKindOfClass:editorClass]) {
-        return;
-    }
-    id settings = BHTPrepareNativeTabSave(editor);
-    if (settings) {
-        // Supply the explicitly saved blob even if startup already cleared X's
-        // copy. Native code decodes it and publishes the selected identifiers.
-        BOOL saved = BHTRestoringNativeTabs;
-        BHTRestoringNativeTabs = YES;
-        @try {
-            restore((__bridge void*)settings);
-        } @finally {
-            BHTRestoringNativeTabs = saved;
+    BHTRestoringNativeTabs = YES;
+    @try {
+        id editor = [CustomTabBarUtility editorForAccount:account];
+        Class editorClass = NSClassFromString(@"T1TabCustomizationViewController");
+        if (!editorClass || ![editor isKindOfClass:editorClass]) {
+            return;
         }
+        id settings = BHTPrepareNativeTabSave(editor);
+        if (!settings) {
+            return;
+        }
+        // X decodes the saved data and publishes the tab identifiers again.
+        restore((__bridge void*)settings);
         if ([controller isKindOfClass:NSClassFromString(@"T1TabbedAppNavigationViewController")] &&
             [controller respondsToSelector:@selector(recalculateVisiblePanels)]) {
             ((void (*)(id, SEL))objc_msgSend)(controller, @selector(recalculateVisiblePanels));
         }
+    } @finally {
+        BHTRestoringNativeTabs = NO;
     }
+}
+
+static void BHTRestoreAfterNativeTabWrite(NSString* accountID, NSString* key, NSData* saved) {
+    dispatch_async(dispatch_get_main_queue(), ^{
+        NSData* current = [[BHTNativeTabSelectionStore sharedStore]
+            dataForAccountID:accountID settingsKey:key];
+        if (![saved isEqualToData:current]) {
+            return;
+        }
+
+        Class hostClass = NSClassFromString(@"T1HostViewController");
+        id host = [hostClass respondsToSelector:@selector(sharedHostViewController)]
+                      ? ((id (*)(id, SEL))objc_msgSend)(hostClass, @selector(sharedHostViewController))
+                      : nil;
+        if ([host respondsToSelector:@selector(appNavigationController)]) {
+            id controller = ((id (*)(id, SEL))objc_msgSend)(host, @selector(appNavigationController));
+            BHTRestoreNativeTabSelection(controller, accountID);
+        }
+    });
 }
 
 %hook T1TabCustomizationConfig
@@ -155,14 +176,23 @@ static void BHTRestoreNativeTabSelection(id controller) {
 %hook TFSAccountUserDefaults
 
 - (void)setObject:(id)value forKey:(id)key {
-    %orig;
-    if (BHTSavingNativeTabs &&
-        [BHTNativeTabSelectionStore isNativeTabSettingsKey:key]) {
-        [[BHTNativeTabSelectionStore sharedStore]
-                saveData:value
-            forAccountID:BHTTabAccountID(self)
-             settingsKey:key];
+    if ([BHTNativeTabSelectionStore isNativeTabSettingsKey:key] &&
+        [CustomTabBarUtility usesNativeEditor]) {
+        BHTNativeTabSelectionStore* store = [BHTNativeTabSelectionStore sharedStore];
+        NSString* accountID = BHTTabAccountID(self);
+        if (BHTSavingNativeTabs) {
+            [store saveData:value forAccountID:accountID settingsKey:key];
+        } else {
+            NSData* saved = [store dataForAccountID:accountID settingsKey:key];
+            if (saved && ![saved isEqual:value]) {
+                if (!BHTRestoringNativeTabs) {
+                    BHTRestoreAfterNativeTabWrite(accountID, key, saved);
+                }
+                return;
+            }
+        }
     }
+    %orig;
 }
 
 - (id)objectForKey:(id)key {
@@ -202,7 +232,7 @@ static void BHTRestoreNativeTabSelection(id controller) {
 - (void)nfb_restoreNativeTabsAfterActivation:(NSNotification*)notification {
     id controller = self;
     dispatch_async(dispatch_get_main_queue(), ^{
-        BHTRestoreNativeTabSelection(controller);
+        BHTRestoreNativeTabSelection(controller, nil);
     });
 }
 
@@ -210,7 +240,7 @@ static void BHTRestoreNativeTabSelection(id controller) {
     %orig;
     id controller = self;
     dispatch_async(dispatch_get_main_queue(), ^{
-        BHTRestoreNativeTabSelection(controller);
+        BHTRestoreNativeTabSelection(controller, nil);
     });
 }
 
@@ -238,7 +268,7 @@ static void BHTRestoreNativeTabSelection(id controller) {
 - (void)nfb_restoreNativeTabsAfterActivation:(NSNotification*)notification {
     id controller = self;
     dispatch_async(dispatch_get_main_queue(), ^{
-        BHTRestoreNativeTabSelection(controller);
+        BHTRestoreNativeTabSelection(controller, nil);
     });
 }
 
@@ -246,7 +276,7 @@ static void BHTRestoreNativeTabSelection(id controller) {
     %orig;
     id controller = self;
     dispatch_async(dispatch_get_main_queue(), ^{
-        BHTRestoreNativeTabSelection(controller);
+        BHTRestoreNativeTabSelection(controller, nil);
     });
 }
 
