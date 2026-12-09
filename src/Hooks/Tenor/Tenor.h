@@ -24,7 +24,6 @@ typedef NS_ENUM(NSUInteger, BHTGifOperation) {
 };
 
 BHTGifOperation operationForRequest(NSURLRequest* request);
-NSDictionary* variablesFromRequest(NSURLRequest* request);
 NSString* stringValue(id value);
 NSURL* tenorURL(NSString* path, NSDictionary<NSString*, NSString*>* extraParameters);
 NSURL* tenorURLForOperation(BHTGifOperation operation, NSDictionary* variables);
