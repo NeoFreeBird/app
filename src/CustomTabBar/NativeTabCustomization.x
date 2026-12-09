@@ -142,7 +142,8 @@ static void BHTRestoreNativeTabSelection(id controller, NSString* expectedAccoun
 static void BHTRestoreAfterNativeTabWrite(NSString* accountID, NSString* key, NSData* saved) {
     dispatch_async(dispatch_get_main_queue(), ^{
         NSData* current = [[BHTNativeTabSelectionStore sharedStore]
-            dataForAccountID:accountID settingsKey:key];
+            dataForAccountID:accountID
+                 settingsKey:key];
         if (![saved isEqualToData:current]) {
             return;
         }
