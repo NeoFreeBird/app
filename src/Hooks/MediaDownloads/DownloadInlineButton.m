@@ -62,7 +62,7 @@ static NSArray<NSString*>* HLSPlaylistResolutions(NSString* playlist) {
 }
 
 static void LookupHLSResolutions(NSURL* url, BOOL hasMP4,
-                                void (^completion)(NSArray<NSString*>*, double)) {
+                                 void (^completion)(NSArray<NSString*>*, double)) {
     static NSURLSession* session;
     static dispatch_once_t onceToken;
     dispatch_once(&onceToken, ^{
@@ -98,7 +98,7 @@ static void LookupHLSResolutions(NSURL* url, BOOL hasMP4,
                 NSNumber* height = [stream getHeight];
                 if (width != nil && height != nil)
                     [probedResolutions addObject:
-                        [NSString stringWithFormat:@"%@x%@", width, height]];
+                                           [NSString stringWithFormat:@"%@x%@", width, height]];
             }
             completion(probedResolutions, [info getDuration].doubleValue * 1000.0);
         });
