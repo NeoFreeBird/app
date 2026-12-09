@@ -124,6 +124,9 @@
 
 // MARK: - Fast block/mute
 
+static __thread BOOL awaitingBlockAlert;
+static char blockConfirmationKey;
+
 %hook TFNTwitterAccount
 
 - (BOOL)isXDSAlertBlockUserEnabled {
@@ -192,32 +195,30 @@
 
 %hook UIAlertController
 
-// Both block alerts get their cancel action from the constructor and add
-// exactly one destructive action, which is the one that does the blocking.
-- (id)tfn_addActionWithTitle:(NSString*)title
-                       style:(UIAlertActionStyle)style
-                     handler:(void (^)(void))handler {
-    if (awaitingBlockAlert && style == UIAlertActionStyleDestructive && handler) {
-        objc_setAssociatedObject(self, &kBlockConfirmHandlerKey, handler,
-                                 OBJC_ASSOCIATION_COPY_NONATOMIC);
+- (UIAlertAction*)tfn_addActionWithTitle:(NSString*)title
+                                   style:(UIAlertActionStyle)style
+                                 handler:(void (^)(UIAlertAction*))handler {
+    UIAlertAction* action = %orig;
+    if (awaitingBlockAlert && style == UIAlertActionStyleDestructive && handler && action) {
+        __weak UIAlertAction* blockAction = action;
+        objc_setAssociatedObject(self, &blockConfirmationKey, ^{ handler(blockAction); }, OBJC_ASSOCIATION_COPY_NONATOMIC);
     }
-    return %orig;
+    return action;
 }
 
 - (void)tfn_presentFromViewController:(UIViewController*)viewController {
     if (!awaitingBlockAlert) {
         return %orig;
     }
-    // Anything else reaching presentation while armed — an error alert raised
-    // during the dismissal, say — has no captured handler and is left alone.
-    void (^confirm)(void) = objc_getAssociatedObject(self, &kBlockConfirmHandlerKey);
+
+    void (^confirm)(void) = objc_getAssociatedObject(self, &blockConfirmationKey);
     if (!confirm) {
         return %orig;
     }
 
+    // Run X's action once and allow its follow-up alerts to present normally.
     awaitingBlockAlert = NO;
-    objc_setAssociatedObject(self, &kBlockConfirmHandlerKey, nil,
-                             OBJC_ASSOCIATION_COPY_NONATOMIC);
+    objc_setAssociatedObject(self, &blockConfirmationKey, nil, OBJC_ASSOCIATION_COPY_NONATOMIC);
     confirm();
 }
 
