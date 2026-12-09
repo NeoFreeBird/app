@@ -25,7 +25,6 @@ static NSString* const TenorPassThroughKey = @"BHTTenorPassThrough";
 static NSTimeInterval const TenorRequestTimeout = 15.0;
 
 BHTGifOperation operationForRequest(NSURLRequest* request);
-NSDictionary* variablesFromRequest(NSURLRequest* request);
 NSString* stringValue(id value);
 NSURL* tenorURL(NSString* path, NSDictionary<NSString*, NSString*>* extraParameters);
 NSURL* tenorURLForOperation(BHTGifOperation operation, NSDictionary* variables);

@@ -5,6 +5,31 @@
 
 #import "HookHelpers.h"
 
+NSDictionary* GraphQLRequestVariables(NSURLRequest* request) {
+    NSURLComponents* components = [NSURLComponents componentsWithURL:request.URL
+                                             resolvingAgainstBaseURL:NO];
+    for (NSURLQueryItem* item in components.queryItems) {
+        if (![item.name isEqualToString:@"variables"] || item.value.length == 0) {
+            continue;
+        }
+
+        NSData* data = [item.value dataUsingEncoding:NSUTF8StringEncoding];
+        id json = data ? [NSJSONSerialization JSONObjectWithData:data options:0 error:nil] : nil;
+        if ([json isKindOfClass:[NSDictionary class]]) {
+            return json;
+        }
+    }
+
+    NSData* body = request.HTTPBody;
+    id json = body ? [NSJSONSerialization JSONObjectWithData:body options:0 error:nil] : nil;
+    if (![json isKindOfClass:[NSDictionary class]]) {
+        return nil;
+    }
+
+    id variables = json[@"variables"];
+    return [variables isKindOfClass:[NSDictionary class]] ? variables : json;
+}
+
 void EnumerateSubviewsRecursively(UIView* view,
                                   void (^block)(UIView* currentView)) {
     if (!view || !block)
