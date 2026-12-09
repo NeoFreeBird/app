@@ -24,9 +24,6 @@ void PlayCustomSendSound(void) {
     }
 }
 
-// Set while a block confirmation alert is expected, so the alert can be
-// answered without being shown (Fast block/mute, below).
-
 void ShowConfirmation(void (^confirmed)(void)) {
     [(Class)objc_getClass("FLEXAlert")
         makeAlert:^(FLEXAlert* make) {
