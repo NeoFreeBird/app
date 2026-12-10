@@ -1,6 +1,7 @@
 #import "WebCreateTweet.h"
 #import "../HookHelpers.h"
 #import "DeferredResume.h"
+#import "TweetResponse.h"
 
 %hook T1WebViewController
 - (id)initWithRootURL:(NSURL*)rootURL
@@ -55,6 +56,19 @@
     NSURLRequest* effective = BHTPrepareCookieLoginLoad(self, request);
     return effective ? %orig(effective) : nil;
 }
+%end
+
+// Adapt web mutation responses before TNL hands them to the native GraphQL decoder.
+%hook TNLResponseInfo
+
+- (instancetype)initWithFinalURLRequest:(NSURLRequest*)request
+                            URLResponse:(NSURLResponse*)response
+                                 source:(NSInteger)source
+                                   data:(NSData*)data
+                     temporarySavedFile:(id)temporarySavedFile {
+    return %orig(request, response, source, BHTAdaptWebTweetResponse(data, request.URL), temporarySavedFile);
+}
+
 %end
 
 %hook NSURLSessionTask
