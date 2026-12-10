@@ -13,7 +13,6 @@ NSString* BHTCurrentWebUserID(void);
 BOOL BHTResolveWebCredentials(NSString* userID, NSString** authToken, NSString** ct0);
 BOOL BHTCachedWebCredentials(NSString* userID, NSString** authToken, NSString** ct0, BOOL* needsFetch);
 void BHTInvalidateWebCredentials(NSString* userID, NSURLRequest* request);
-void BHTUpdateCreateTweetQueryID(NSString* queryID);
 NSString* BHTCreateTweetPath(void);
 NSString* BHTCreateNoteTweetPath(void);
 

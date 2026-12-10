@@ -46,9 +46,10 @@ static NSURL* webEquivalentURL(NSURL* url) {
     }
 
     NSURLComponents* c = [NSURLComponents componentsWithURL:url resolvingAgainstBaseURL:NO];
-    if (c && [url.path hasSuffix:@"/CreateNoteTweet"]) {
+    if (c && isCreateTweetURL(url)) {
         c.host = @"x.com";
-        c.path = BHTCreateNoteTweetPath();
+        c.path = [url.path hasSuffix:@"/CreateNoteTweet"] ? BHTCreateNoteTweetPath()
+                                                          : BHTCreateTweetPath();
         return c.URL ?: url;
     }
     if (c && isPeriscopeAuthURL(url)) {
@@ -71,15 +72,6 @@ static NSURL* webEquivalentURL(NSURL* url) {
         return c.URL ?: url;
     }
     return url;
-}
-
-// The queryId sits in the request path: .../graphql/<queryId>/CreateTweet
-static NSString* queryIDFromCreateTweetURL(NSURL* url) {
-    NSArray<NSString*>* components = url.path.pathComponents;
-    if (components.count >= 2 && [components.lastObject isEqualToString:@"CreateTweet"]) {
-        return components[components.count - 2];
-    }
-    return nil;
 }
 
 // The native request signs with OAuth: oauth_token="<userID>-<secret>".
@@ -208,11 +200,6 @@ NSMutableURLRequest* BHTWebRequestFromNativeSend(NSURLRequest* request, BOOL* sh
     }
     if (postingUserID.length == 0) {
         return nil;
-    }
-
-    if (isCreateTweet) {
-        NSString* queryID = queryIDFromCreateTweetURL(url);
-        BHTUpdateCreateTweetQueryID(queryID);
     }
 
     BHTHarvestSharedCookies();
