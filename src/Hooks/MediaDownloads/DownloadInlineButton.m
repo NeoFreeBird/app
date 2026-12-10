@@ -116,17 +116,15 @@ static void LookupHLSResolutions(NSURL* url, BOOL hasMP4,
 #pragma mark - Download handler
 - (void)presentDownloadOptionsForMediaEntities:(NSArray*)mediaEntities {
     @try {
-        NSAttributedString* titleString = [[NSAttributedString alloc]
-            initWithString:[[BHTBundle sharedBundle]
-                               localizedStringForKey:@"DOWNLOAD_MENU_TITLE"]
-                attributes:@{
-                    NSFontAttributeName: [BHTManager menuTitleFont],
-                    NSForegroundColorAttributeName: UIColor.labelColor
-                }];
-        TFNActiveTextItem* title = [[objc_getClass("TFNActiveTextItem") alloc]
-            initWithTextModel:[[objc_getClass("TFNAttributedTextModel") alloc]
-                                  initWithAttributedString:titleString]
-                 activeRanges:nil];
+        NSString* fallbackTitle = [[BHTBundle sharedBundle]
+            localizedStringForKey:@"DOWNLOAD_VIDEOS_TITLE"];
+        NSString* stringsPath = [NSBundle.mainBundle pathForResource:@"T1Strings_T1Strings"
+                                                              ofType:@"bundle"];
+        NSBundle* strings = stringsPath ? [NSBundle bundleWithPath:stringsPath] : nil;
+        NSString* downloadTitle = [strings localizedStringForKey:@"DOWNLOAD_ACTIVITY_VIEW_LABEL"
+                                                           value:fallbackTitle
+                                                           table:nil]
+                                      ?: fallbackTitle;
 
         void (^showHUD)(NSString*) = ^(NSString* text) {
             self.hud = [[objc_getClass("TFNHUD") alloc] initWithText:text];
@@ -382,14 +380,18 @@ static void LookupHLSResolutions(NSURL* url, BOOL hasMP4,
             }
         }
 
-        void (^presentSheet)(NSArray*) = ^(NSArray* items) {
-            NSMutableArray* actions = [NSMutableArray arrayWithObject:title];
-            [actions addObjectsFromArray:items];
-
+        void (^presentSheet)(NSString*, NSArray*) = ^(NSString* title, NSArray* items) {
             TFNMenuSheetViewController* sheet =
                 [[objc_getClass("TFNMenuSheetViewController") alloc]
-                    initWithActionItems:actions.copy];
+                    initWithTitle:title
+                      actionItems:items];
             [sheet tfn_presentFromViewController:TopMostController() animated:YES];
+        };
+        NSString* qualityTitle = [[[BHTBundle sharedBundle]
+            localizedStringForKey:@"DOWNLOAD_MENU_TITLE"]
+            stringByTrimmingCharactersInSet:NSCharacterSet.whitespaceAndNewlineCharacterSet];
+        void (^presentQualitySheet)(NSArray*) = ^(NSArray* items) {
+            presentSheet(qualityTitle, items);
         };
 
         if (videoEntities.count > 1) {
@@ -407,7 +409,7 @@ static void LookupHLSResolutions(NSURL* url, BOOL hasMP4,
                                               (unsigned long)idx + 1]
                                             imageName:@"arrow_down_circle_stroke"
                                                action:^{
-                                                   buildVariantItems(media, presentSheet);
+                                                   buildVariantItems(media, presentQualitySheet);
                                                }]];
             }];
             // Offer a single item that grabs the best mp4 of every video. Downloads
@@ -452,9 +454,9 @@ static void LookupHLSResolutions(NSURL* url, BOOL hasMP4,
                                                   }]
                          atIndex:0];
             }
-            presentSheet(groups);
+            presentSheet(downloadTitle, groups);
         } else {
-            buildVariantItems(videoEntities.firstObject, presentSheet);
+            buildVariantItems(videoEntities.firstObject, presentQualitySheet);
         }
     } @catch (__unused NSException* ex) {
         UIAlertController* alert = [UIAlertController
