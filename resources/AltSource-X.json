@@ -10,7 +10,7 @@
       "name": "X",
       "bundleIdentifier": "com.atebits.Tweetie2",
       "developerName": "actuallyaridan, orionblur, nyaathea",
-      "subtitle": "NeoFreeBird version 6.11.0",
+      "subtitle": "NeoFreeBird version 6.11.1",
       "localizedDescription": "NeoFreeBird, looking like the modern X app.",
       "iconURL": "https://raw.githubusercontent.com/NeoFreeBird/app/v6/resources/x_icon_rounded.png",
       "tintColor": "#000000",
@@ -23,6 +23,15 @@
         "https://raw.githubusercontent.com/NeoFreeBird/app/v6/resources/timeline/timeline5.png"
       ],
       "versions": [
+        {
+          "version": "12.51",
+          "buildVersion": "29",
+          "date": "2026-12-10T21:59:26Z",
+          "downloadURL": "https://github.com/NeoFreeBird/app/releases/download/v6.11.1/NeoFreeBird-sideloaded-X_6.11.1_12.51.ipa",
+          "size": 268396838,
+          "minOSVersion": "15.4",
+          "localizedDescription": "New Features\n- Updated X to 12.51\n- Turning on “Hide Blocked Retweets” now hides blocked users in lists\n- Adds custom refresh sounds (same restrictions as custom send sounds)\n- Enabled the Undo and Redo Refresh buttons\n- Enabled the native articles composer  (X is rolling out Articles to non-Premium users, this is out of my control)\n- Updated the media downloader to use the refreshed menus\n\nFixes\n- Fixed poll bars being missing on the Dim theme\n- Fixed the “Lock Twitter” option permanently locking users out of the app\n- Fixed the web reply option not working\n- Fixed the video timestamp option not working\n- Fixed the spaces bar leaving a blank spot when the option to hide it was on\n- Fixed sideloading through SideStore/AltStore\n- Fixed sensitive profiles and tweets being hidden\n- Fixed the default reply sorting always loading replies by relevancy\n- Fixed forced LTR breaking Arabic text\n- Fixed Liquid Glass breaking some accent colors in versions 12.50+\n- Fixed the reply sort order being broken when sorting by most liked\n- Fixed the custom tab bar not being locked in correctly\n- Fixed Fast Blocking not working"
+        },
         {
           "version": "12.46.1",
           "buildVersion": "1",
