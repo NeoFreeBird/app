@@ -1,3 +1,4 @@
+#import "DeferredResume.h"
 #import "WebCreateTweetInternal.h"
 
 static const void* WebPostingUIDKey = &WebPostingUIDKey;
@@ -182,7 +183,7 @@ static NSMutableURLRequest* tonUploadRequestWithWebSession(NSURLRequest* request
     return outgoing;
 }
 
-NSMutableURLRequest* BHTWebRequestFromNativeSend(NSURLRequest* request) {
+NSMutableURLRequest* BHTWebRequestFromNativeSend(NSURLRequest* request, BOOL* shouldWait) {
     NSURL* url = request.URL;
     if (!url) {
         return nil;
@@ -217,7 +218,9 @@ NSMutableURLRequest* BHTWebRequestFromNativeSend(NSURLRequest* request) {
     BHTHarvestSharedCookies();
 
     NSString *authToken = nil, *ct0 = nil;
-    if (!BHTResolveWebCredentials(postingUserID, &authToken, &ct0)) {
+    BOOL credentials = shouldWait ? BHTCachedWebCredentials(postingUserID, &authToken, &ct0, shouldWait)
+                                  : BHTResolveWebCredentials(postingUserID, &authToken, &ct0);
+    if (!credentials) {
         return nil;
     }
 
@@ -232,7 +235,10 @@ NSMutableURLRequest* BHTWebRequestFromNativeSend(NSURLRequest* request) {
 
     // Web writes are routed to the web endpoint and carry a transaction id; reads
     // stay native and never need one.
-    NSString* token = isWriteRequest(outgoing.URL) ? BHTTransactionIDForRequest(outgoing) : nil;
+    NSString* token = isWriteRequest(outgoing.URL) ? BHTTransactionIDForRequest(outgoing, shouldWait) : nil;
+    if (shouldWait && *shouldWait) {
+        return nil;
+    }
     if (token.length) {
         [outgoing setValue:token forHTTPHeaderField:@"x-client-transaction-id"];
     } else if (isCreateTweet) {
@@ -297,14 +303,15 @@ void BHTWatchCreateTweetTask(id task, NSURLRequest* request) {
     }
 }
 
-static BOOL replaceTaskRequest(NSURLSessionTask* task, NSURLRequest* request) {
-    @try {
-        [task setValue:request forKey:@"originalRequest"];
-        [task setValue:request forKey:@"currentRequest"];
-    } @catch (__unused NSException* exception) {
-        return NO;
-    }
-    return task.currentRequest == request;
+// Rewrites that would wait for a ct0 or transaction id run when the task is resumed
+// instead, so creating the task never blocks the network queue.
+void BHTDeferWebRewrite(NSURLSessionTask* task, NSURLRequest* request) {
+    __weak NSURLSessionTask* weakTask = task;
+    BHTDeferResume(task, ^NSURLRequest*(NSURLRequest* original) {
+        NSMutableURLRequest* outgoing = BHTWebRequestFromNativeSend(original, NULL);
+        BHTWatchCreateTweetTask(weakTask, outgoing);
+        return outgoing;
+    });
 }
 
 void BHTPrepareWebTaskForResume(NSURLSessionTask* task) {
@@ -312,9 +319,12 @@ void BHTPrepareWebTaskForResume(NSURLSessionTask* task) {
     BOOL tonMediaDownload = isTonMediaDownload(request);
     BOOL grokOAuthRequest = isGrokURL(request.URL) && requestUsesNativeOAuth(request);
     if (task.state == NSURLSessionTaskStateSuspended && (tonMediaDownload || grokOAuthRequest)) {
-        NSMutableURLRequest* outgoing = BHTWebRequestFromNativeSend(request);
+        BOOL shouldWait = NO;
+        NSMutableURLRequest* outgoing = BHTWebRequestFromNativeSend(request, &shouldWait);
         if (outgoing) {
-            replaceTaskRequest(task, outgoing);
+            BHTReplaceTaskRequest(task, outgoing);
+        } else if (shouldWait) {
+            BHTDeferWebRewrite(task, request);
         }
     }
 }

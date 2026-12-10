@@ -18,6 +18,8 @@ void BHTSeedCookieLoginConfiguration(id controller, id configuration, id result)
 NSURLRequest* BHTPrepareCookieLoginLoad(WKWebView* webView, NSURLRequest* request);
 
 // Network hooks. A nil rewritten request means the native request is left alone.
-NSMutableURLRequest* BHTWebRequestFromNativeSend(NSURLRequest* request);
+// Pass shouldWait to never block; it's set if the rewrite needs to wait (see BHTDeferWebRewrite).
+NSMutableURLRequest* BHTWebRequestFromNativeSend(NSURLRequest* request, BOOL* shouldWait);
+void BHTDeferWebRewrite(NSURLSessionTask* task, NSURLRequest* request);
 void BHTPrepareWebTaskForResume(NSURLSessionTask* task);
 void BHTWatchCreateTweetTask(id task, NSURLRequest* request);

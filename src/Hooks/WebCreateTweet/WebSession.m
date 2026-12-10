@@ -385,6 +385,22 @@ static NSString* fetchCt0Sync(NSString* authToken, NSString* expectedUserID) {
     return fetcher.ct0;
 }
 
+// Cache only. needsFetch is set when there's an auth_token but its ct0 still has to be fetched.
+BOOL BHTCachedWebCredentials(NSString* userID, NSString** outAuthToken, NSString** outCt0, BOOL* needsFetch) {
+    @synchronized(accountCacheLock()) {
+        NSDictionary* cached = cachedAccountPair(userID);
+        NSString* authToken = cached[@"auth_token"] ?: authTokenForUserID(userID);
+        if (!authToken.length) return NO;
+        if (![cached[@"auth_token"] length] || ![cached[@"ct0"] length]) {
+            *needsFetch = YES;
+            return NO;
+        }
+        if (outAuthToken) *outAuthToken = cached[@"auth_token"];
+        if (outCt0) *outCt0 = cached[@"ct0"];
+        return YES;
+    }
+}
+
 BOOL BHTResolveWebCredentials(NSString* userID, NSString** outAuthToken, NSString** outCt0) {
     static NSMutableDictionary<NSString*, dispatch_group_t>* refreshes;
     static dispatch_once_t onceToken;
