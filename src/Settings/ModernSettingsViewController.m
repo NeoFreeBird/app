@@ -497,7 +497,7 @@
 }
 - (void)footerLabelLongPressed:(UILongPressGestureRecognizer*)sender {
     if (sender.state == UIGestureRecognizerStateBegan) {
-        NSURL* url = [NSURL URLWithString:@"https://youtube.com/watch?v=L9I9qsKJL5s"];
+        NSURL* url = [NSURL URLWithString:@"https://youtube.com/watch?v=uoPHRrYuwrA"];
         if ([[UIApplication sharedApplication] canOpenURL:url]) {
             [[UIApplication sharedApplication] openURL:url options:@{} completionHandler:nil];
         }
