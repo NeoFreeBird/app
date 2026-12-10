@@ -321,7 +321,7 @@ static void kickXTIDGeneration(NSString* method, NSString* path) {
     }
 }
 
-NSString* BHTTransactionIDForRequest(NSURLRequest* request) {
+NSString* BHTTransactionIDForRequest(NSURLRequest* request, BOOL* shouldWait) {
     NSURL* url = request.URL;
     if (url.path.length == 0) {
         return nil;
@@ -341,13 +341,15 @@ NSString* BHTTransactionIDForRequest(NSURLRequest* request) {
     BOOL coolingDown;
     @synchronized(xtidLock()) {
         coolingDown = CFAbsoluteTimeGetCurrent() < WebXTIDGiveUpUntil;
-        if (!coolingDown || isPost) {
-            WebXTIDWaiters[key] = @[method, url.path];
-        }
     }
-    if (coolingDown && !isPost) {
+    BOOL skipWait = coolingDown && !isPost;
+    if (skipWait || shouldWait) {
         dispatch_async(dispatch_get_main_queue(), ^{ kickXTIDGeneration(method, url.path); });
+        if (shouldWait) *shouldWait = !skipWait;
         return nil;
+    }
+    @synchronized(xtidLock()) {
+        WebXTIDWaiters[key] = @[method, url.path];
     }
 
     BOOL got = waitUntil(
