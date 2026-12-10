@@ -48,6 +48,7 @@ NSArray<BHTFeatureSwitchRule*>* BHTFeatureSwitchRules(void) {
                 @"ios_home_timeline_for_you_rewrite_enabled",
                 @"ios_home_timeline_visible_first_boot_refresh_enabled",
                 @"ios_native_articles_enabled",
+                @"ios_native_article_composer_enabled",
                 @"ios_client_performance_background_task_fixes_enabled",
             ],
                              @YES),
