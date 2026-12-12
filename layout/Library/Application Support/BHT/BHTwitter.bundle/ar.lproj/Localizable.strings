@@ -188,6 +188,8 @@
 "UPLOAD_FULL_HD_VIDEOS_DETAIL" = "إتاحة رفع الفيديوهات بدقة 1080p.";
 "CUSTOM_SEND_SOUND_TITLE" = "استيراد صوت الإرسال";
 "CUSTOM_SEND_SOUND_DEFAULT" = "لم يُحدد صوت مخصص";
+"CUSTOM_REFRESH_PULL_SOUND_TITLE" = "استيراد صوت السحب للتحديث";
+"CUSTOM_REFRESH_POP_SOUND_TITLE" = "استيراد صوت الإفلات للتحديث";
 "BYPASS_AGE_VERIFICATION_TITLE" = "تجاوز التحقق من العمر";
 "BYPASS_AGE_VERIFICATION_DETAIL" = "تخطي التحقق من العمر لعرض المحتوى الحساس.";
 "REPLY_SORTING_TITLE" = "إخفاء زر فرز الردود";
@@ -371,6 +373,8 @@
 "SETTINGS_RESET_SUCCESS_MESSAGE" = "أعد تشغيل التطبيق كي تسري التغييرات جميعها.";
 "CUSTOM_SEND_SOUND_FAILED_TITLE" = "تعذّر استيراد صوت الإرسال";
 "CUSTOM_SEND_SOUND_TOO_LONG" = "الصوت المحدد طويل جدًا. يجب ألا تتجاوز مدته 7 ثوانٍ.";
+"CUSTOM_REFRESH_SOUND_FAILED_TITLE" = "تعذّر استيراد صوت التحديث";
+"CUSTOM_REFRESH_SOUND_TOO_LONG" = "الصوت المحدد طويل جدًا. يجب ألا تتجاوز مدته 1.5 ثانية.";
 "SETTINGS_EXPORT_FAILED_TITLE" = "تعذّر التصدير";
 "SETTINGS_EXPORT_WRITE_FAILED" = "تعذّر إنشاء ملف الإعدادات.";
 "SETTINGS_IMPORT_CONFIRM_TITLE" = "استيراد الإعدادات؟";
