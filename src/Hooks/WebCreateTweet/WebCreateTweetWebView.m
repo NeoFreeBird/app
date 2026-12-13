@@ -305,7 +305,7 @@ static void serveXTIDWaiters(void) {
 
 // The wait runs on the app's shared network queue, so it is kept short: a healthy helper answers in
 // about a second. Sending without an id is what already happens when the wait times out.
-static const NSTimeInterval XTIDMaxWait = 6.0;
+static const NSTimeInterval XTIDMaxWait = 12.0;
 static const NSTimeInterval XTIDGiveUpCooldown = 30.0;
 
 static BOOL isPostMutationPath(NSString* path) {
