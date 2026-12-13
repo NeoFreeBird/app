@@ -346,6 +346,12 @@ NSArray<BHTFeatureSwitchRule*>* BHTFeatureSwitchRules(void) {
             ],
                                @NO, @YES),
 
+            // X 12.51 can repeatedly prompt for App Store sign-in when loading the cart.
+            BHTFixedSwitches(@[
+                @"complat_app_transaction_on_cart_enabled",
+            ],
+                             @NO),
+
             // Premium / verification upsells. Not all gate on !isPremiumTierUser, so
             // every upsell surface present in 12.3 is disabled here.
             BHTFixedSwitches(@[
