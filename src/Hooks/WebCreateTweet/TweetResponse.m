@@ -1,5 +1,7 @@
 #import "TweetResponse.h"
 
+void BHTShowSendDiagnostic(NSString* text);
+
 static NSDictionary* Dictionary(id value) {
     return [value isKindOfClass:NSDictionary.class] ? value : nil;
 }
@@ -158,6 +160,14 @@ NSData* BHTAdaptWebTweetResponse(NSData* data, NSURL* url) {
                                                                         options:NSJSONReadingMutableContainers
                                                                           error:nil]);
     NSDictionary* payload = Dictionary(Dictionary(response[@"data"])[mutation]);
+    static BOOL shownOnce = NO;
+    if (!shownOnce && (!response[@"errors"] || response[@"data"])) {
+        shownOnce = YES;
+        NSData* part = data.length > 5000 ? [data subdataWithRange:NSMakeRange(0, 5000)] : data;
+        NSString* text = [[NSString alloc] initWithData:part encoding:NSUTF8StringEncoding];
+        BHTShowSendDiagnostic([NSString stringWithFormat:@"X response to %@ (%lu bytes):\n%@", operation,
+                                                          (unsigned long)data.length, text ?: @"(no text)"]);
+    }
     // Make sure server errors stay the same
     if (!ResultID(Dictionary(payload[@"tweet_results"])[@"result"])) return data;
     if (!AdaptResultObjects(payload)) return data;

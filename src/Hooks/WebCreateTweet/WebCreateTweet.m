@@ -260,6 +260,9 @@ static NSMutableURLRequest* tonUploadRequestWithWebSession(NSURLRequest* request
 }
 
 NSMutableURLRequest* BHTWebRequestFromNativeSend(NSURLRequest* request, BOOL* shouldWait) {
+    if ([NSURLProtocol propertyForKey:@"NFBReplay" inRequest:request]) {
+        return nil;
+    }
     NSURL* url = request.URL;
     if (!url) {
         return nil;
@@ -292,6 +295,9 @@ NSMutableURLRequest* BHTWebRequestFromNativeSend(NSURLRequest* request, BOOL* sh
     BOOL credentials = shouldWait ? BHTCachedWebCredentials(postingUserID, &authToken, &ct0, shouldWait)
                                   : BHTResolveWebCredentials(postingUserID, &authToken, &ct0);
     if (!credentials) {
+        if (isCreateTweet && !(shouldWait && *shouldWait)) {
+            BHTShowSendDiagnostic(@"No web credentials (cookies) found for this account.");
+        }
         return nil;
     }
 
@@ -326,10 +332,128 @@ NSMutableURLRequest* BHTWebRequestFromNativeSend(NSURLRequest* request, BOOL* sh
     return outgoing;
 }
 
+// MARK: - Diagnostics
+
+static NSString* nfbClip(NSData* data, NSUInteger limit) {
+    if (data.length == 0) return @"(empty)";
+    NSString* prefix = @"";
+    const unsigned char* b = (const unsigned char*)data.bytes;
+    if (data.length > 18 && b[0] == 0x1f && b[1] == 0x8b && b[2] == 8 && b[3] == 0) {
+        // gzip without optional header fields: strip header (10) and trailer (8), inflate the rest
+        NSData* raw = [data subdataWithRange:NSMakeRange(10, data.length - 18)];
+        NSData* plain = nil;
+        if (@available(iOS 13.0, *)) {
+            plain = [raw decompressedDataUsingAlgorithm:NSDataCompressionAlgorithmZlib error:nil];
+        }
+        if (plain.length) {
+            data = plain;
+            prefix = @"[gzip] ";
+        }
+    }
+    NSData* part = data.length > limit ? [data subdataWithRange:NSMakeRange(0, limit)] : data;
+    NSString* text = [[NSString alloc] initWithData:part encoding:NSUTF8StringEncoding];
+    if (text) return [prefix stringByAppendingString:text];
+    NSUInteger n = MIN(data.length, (NSUInteger)96);
+    NSMutableString* hex = [NSMutableString string];
+    const unsigned char* d = (const unsigned char*)data.bytes;
+    for (NSUInteger i = 0; i < n; i++) [hex appendFormat:@"%02x", d[i]];
+    return [NSString stringWithFormat:@"(%lu bytes, binary) %@", (unsigned long)data.length, hex];
+}
+
+static NSString* nfbHeaderSummary(NSURLRequest* request) {
+    NSMutableArray* parts = [NSMutableArray array];
+    for (NSString* name in @[@"Content-Type", @"Content-Encoding", @"Content-Length"]) {
+        NSString* value = [request valueForHTTPHeaderField:name];
+        if (value.length) [parts addObject:[NSString stringWithFormat:@"%@: %@", name, value]];
+    }
+    return parts.count ? [parts componentsJoinedByString:@"\n"] : @"(none)";
+}
+
+// Re-sends the rejected request to read X's error text. X's web mutation lists missing
+// Relay "provided variables" one at a time, so each one it names is added (as false) and
+// the request is sent again; the names are remembered for all later posts. Because the
+// first attempt was rejected, a replay that is accepted is the post the user asked for.
+static void nfbReplaySend(NSURLRequest* request, NSData* body, NSString* head, NSString* sent,
+                          NSMutableArray<NSString*>* learned, int attempt) {
+    NSMutableURLRequest* replay = [request mutableCopy];
+    replay.HTTPBody = body;
+    [replay setValue:[NSString stringWithFormat:@"%lu", (unsigned long)body.length] forHTTPHeaderField:@"Content-Length"];
+    [NSURLProtocol setProperty:@YES forKey:@"NFBReplay" inRequest:replay];
+    NSURLSessionConfiguration* config = [NSURLSessionConfiguration ephemeralSessionConfiguration];
+    config.HTTPShouldSetCookies = NO;
+    NSURLSession* session = [NSURLSession sessionWithConfiguration:config];
+    [[session dataTaskWithRequest:replay
+                completionHandler:^(NSData* data, NSURLResponse* response, NSError* error) {
+                    [session finishTasksAndInvalidate];
+                    NSInteger replayCode = [response isKindOfClass:[NSHTTPURLResponse class]]
+                                               ? [(NSHTTPURLResponse*)response statusCode]
+                                               : 0;
+                    // Did X name another missing relay variable?
+                    NSString* missing = nil;
+                    if (replayCode == 422 && data.length) {
+                        id json = [NSJSONSerialization JSONObjectWithData:data options:0 error:nil];
+                        NSArray* errors = [json isKindOfClass:[NSDictionary class]] ? json[@"errors"] : nil;
+                        id first = [errors isKindOfClass:[NSArray class]] ? errors.firstObject : nil;
+                        NSArray* errPath = [first isKindOfClass:[NSDictionary class]] ? first[@"path"] : nil;
+                        NSString* name = [errPath isKindOfClass:[NSArray class]] && errPath.count > 1 ? errPath[1] : nil;
+                        if ([name isKindOfClass:[NSString class]] && [name hasPrefix:@"__relay_internal__pv__"]) {
+                            missing = name;
+                        }
+                    }
+                    if (missing && attempt < 15) {
+                        id parsed = [NSJSONSerialization JSONObjectWithData:body options:0 error:nil];
+                        if ([parsed isKindOfClass:[NSDictionary class]] &&
+                            [parsed[@"variables"] isKindOfClass:[NSDictionary class]]) {
+                            NSMutableDictionary* dict = [(NSDictionary*)parsed mutableCopy];
+                            NSMutableDictionary* vars = [(NSDictionary*)dict[@"variables"] mutableCopy];
+                            vars[missing] = @NO;
+                            dict[@"variables"] = vars;
+                            NSData* next = [NSJSONSerialization dataWithJSONObject:dict options:0 error:nil];
+                            if (next.length) {
+                                [learned addObject:missing];
+                                nfbReplaySend(request, next, head, sent, learned, attempt + 1);
+                                return;
+                            }
+                        }
+                    }
+                    if (learned.count) {
+                        NSUserDefaults* defaults = [NSUserDefaults standardUserDefaults];
+                        NSMutableOrderedSet* all = [NSMutableOrderedSet orderedSetWithArray:[defaults arrayForKey:@"nfb_relay_vars"] ?: @[]];
+                        [all addObjectsFromArray:learned];
+                        [defaults setObject:all.array forKey:@"nfb_relay_vars"];
+                    }
+                    NSString* learnedText = learned.count ? [NSString stringWithFormat:@"\nLearned (%lu): %@\n", (unsigned long)learned.count, [learned componentsJoinedByString:@", "]] : @"";
+                    if (replayCode >= 200 && replayCode < 300) {
+                        BHTShowSendNotice([NSString stringWithFormat:@"The post was accepted on retry and has been sent. Please do NOT send it again.\n%@\nResponse (HTTP %ld):\n%@", learnedText, (long)replayCode, nfbClip(data, 400)]);
+                        return;
+                    }
+                    NSString* answer = error ? error.localizedDescription : nfbClip(data, 1200);
+                    BHTShowSendDiagnostic([head stringByAppendingFormat:@"%@\nResponse (HTTP %ld):\n%@\n\nSent:\n%@",
+                                                                         learnedText, (long)replayCode, answer, sent]);
+                }] resume];
+}
+
+static void BHTDiagnoseFailedSend(NSURLRequest* request, NSData* body, NSInteger code) {
+    static CFAbsoluteTime lastReplay = 0;
+    CFAbsoluteTime now = CFAbsoluteTimeGetCurrent();
+    if (now - lastReplay < 30) return;
+    lastReplay = now;
+
+    NSString* path = request.URL.path ?: @"-";
+    NSString* sent = body.length ? nfbClip(body, 1200) : @"not readable (body is sent as a file/stream)";
+    NSString* head = [NSString stringWithFormat:@"Server response to CreateTweet: HTTP %ld\nURL: %@\nHeaders:\n%@\n", (long)code, path, nfbHeaderSummary(request)];
+    if (!request || body.length == 0) {
+        BHTShowSendDiagnostic([head stringByAppendingFormat:@"\nSent: %@", sent]);
+        return;
+    }
+    nfbReplaySend(request, body, head, sent, [NSMutableArray array], 0);
+}
+
 // MARK: - Task watcher
 
 @interface CreateTweetWatcher : NSObject
 @property (nonatomic, copy) NSString* userID;
+@property (nonatomic, copy) NSData* sentBody;
 @end
 
 @implementation CreateTweetWatcher
@@ -354,6 +478,9 @@ NSMutableURLRequest* BHTWebRequestFromNativeSend(NSURLRequest* request, BOOL* sh
                          : 0;
     // Only authentication failures invalidate CSRF. Rate limits and rejected tweet
     // contents should not force another session refresh. Ignore stale failures.
+    if (code >= 400) {
+        BHTDiagnoseFailedSend(task.originalRequest, keepAlive.sentBody ?: task.originalRequest.HTTPBody, code);
+    }
     if ((code == 401 || code == 403) && keepAlive.userID.length) {
         BHTInvalidateWebCredentials(keepAlive.userID, task.originalRequest);
     }
@@ -367,6 +494,7 @@ void BHTWatchCreateTweetTask(id task, NSURLRequest* request) {
     }
     CreateTweetWatcher* watcher = [CreateTweetWatcher new];
     watcher.userID = userID;
+    watcher.sentBody = request.HTTPBody;
     objc_setAssociatedObject(task, CreateTweetWatcherKey, watcher, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
     @try {
         [task addObserver:watcher
