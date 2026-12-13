@@ -110,6 +110,90 @@ static void setWebSessionCookies(NSMutableURLRequest* request, NSString* authTok
     [request setValue:[cookiePairs componentsJoinedByString:@"; "] forHTTPHeaderField:@"Cookie"];
 }
 
+// The native app posts {"variables":"<json string>","features":"<json string>"} (gzip).
+// X's web endpoint now wants the web format: plain JSON with real objects and a queryId.
+static NSData* nfbGunzip(NSData* data) {
+    const unsigned char* b = (const unsigned char*)data.bytes;
+    if (data.length > 18 && b[0] == 0x1f && b[1] == 0x8b && b[2] == 8 && b[3] == 0) {
+        NSData* raw = [data subdataWithRange:NSMakeRange(10, data.length - 18)];
+        if (@available(iOS 13.0, *)) {
+            return [raw decompressedDataUsingAlgorithm:NSDataCompressionAlgorithmZlib error:nil];
+        }
+        return nil;
+    }
+    return data;
+}
+
+static void nfbNormalizeCreateTweetBody(NSMutableURLRequest* request) {
+    NSData* body = request.HTTPBody;
+    if (body.length == 0) return;
+    NSData* plain = nfbGunzip(body);
+    if (plain.length == 0) return;
+    id parsed = [NSJSONSerialization JSONObjectWithData:plain options:0 error:nil];
+    if (![parsed isKindOfClass:[NSDictionary class]]) return;
+    NSMutableDictionary* dict = [(NSDictionary*)parsed mutableCopy];
+    BOOL changed = plain != body;
+    for (NSString* key in @[@"variables", @"features", @"fieldToggles"]) {
+        id value = dict[key];
+        if (![value isKindOfClass:[NSString class]]) continue;
+        id inner = [NSJSONSerialization JSONObjectWithData:[(NSString*)value dataUsingEncoding:NSUTF8StringEncoding]
+                                                   options:0
+                                                     error:nil];
+        if ([inner isKindOfClass:[NSDictionary class]]) {
+            dict[key] = inner;
+            changed = YES;
+        }
+    }
+    // The web mutation declares Relay "provided variables" the native app never sends.
+    id variables = dict[@"variables"];
+    if ([variables isKindOfClass:[NSDictionary class]]) {
+        NSMutableDictionary* merged = [(NSDictionary*)variables mutableCopy];
+        for (NSString* name in @[@"__relay_internal__pv__xclientsfeaturesappviewerisloggedinrelayprovider"]) {
+            if (!merged[name]) {
+                merged[name] = @YES;
+                changed = YES;
+            }
+        }
+        // Provided variables X's web mutation currently declares; false switches the optional
+        // extras off. More are learned at runtime (see the send diagnostic).
+        for (NSString* suffix in @[@"xclientsfeaturestweetliveeventpostcontextliveeventpostcontextenabledrelayprovider",
+                                   @"xclientsfeaturestweetcomponentspostctapostctafetchenabledrelayprovider",
+                                   @"xclientsfeaturestweetsportspostcontextenabledrelayprovider",
+                                   @"replydownvoteenabledrelayprovider",
+                                   @"xclientsfeaturestweetcomponentsgrokanalyzepostrelayprovider",
+                                   @"xclientsfeaturestranslationnoteautotranslationenabledrelayprovider",
+                                   @"xclientsfeaturestranslationgroktranslatedpostenabledrelayprovider"]) {
+            NSString* name = [@"__relay_internal__pv__" stringByAppendingString:suffix];
+            if (!merged[name]) {
+                merged[name] = @NO;
+                changed = YES;
+            }
+        }
+        // Names learned from earlier rejected posts (see the send diagnostic).
+        for (NSString* name in [[NSUserDefaults standardUserDefaults] arrayForKey:@"nfb_relay_vars"] ?: @[]) {
+            if ([name isKindOfClass:[NSString class]] && !merged[name]) {
+                merged[name] = @NO;
+                changed = YES;
+            }
+        }
+        dict[@"variables"] = merged;
+    }
+    if (!dict[@"queryId"]) {
+        NSArray<NSString*>* parts = request.URL.pathComponents;
+        if (parts.count >= 2) {
+            dict[@"queryId"] = parts[parts.count - 2];
+            changed = YES;
+        }
+    }
+    if (!changed) return;
+    NSData* out = [NSJSONSerialization dataWithJSONObject:dict options:0 error:nil];
+    if (out.length == 0) return;
+    request.HTTPBody = out;
+    [request setValue:nil forHTTPHeaderField:@"Content-Encoding"];
+    [request setValue:@"application/json" forHTTPHeaderField:@"Content-Type"];
+    [request setValue:[NSString stringWithFormat:@"%lu", (unsigned long)out.length] forHTTPHeaderField:@"Content-Length"];
+}
+
 // Replace the (invalid, placeholder) native OAuth with the web session's cookie auth.
 static void applyWebAuth(NSMutableURLRequest* request, NSString* authToken, NSString* ct0,
                          NSString* userID) {
@@ -219,6 +303,9 @@ NSMutableURLRequest* BHTWebRequestFromNativeSend(NSURLRequest* request, BOOL* sh
         outgoing.HTTPBody = nil;
     }
     applyWebAuth(outgoing, authToken, ct0, postingUserID);
+    if (isCreateTweet) {
+        nfbNormalizeCreateTweetBody(outgoing);
+    }
 
     // Web writes are routed to the web endpoint and carry a transaction id; reads
     // stay native and never need one.

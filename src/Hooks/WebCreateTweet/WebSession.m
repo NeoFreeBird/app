@@ -1,7 +1,7 @@
 #import "WebCreateTweetInternal.h"
 
 // Keep these web operation IDs authoritative for request rewriting and XTID prewarming.
-static NSString* const WebCreateTweetQueryID = @"l4hk8uVGvR-a8kzQ4nOhPA";
+static NSString* const WebCreateTweetQueryID = @"1pSLhrrFuwTJxuURnf1mEA";
 static NSString* const WebCreateNoteTweetQueryID = @"seOZkIS8AysCGfPo6yYPVA";
 
 // MARK: - Session state
