@@ -265,7 +265,8 @@ static void nfbPresentAlert(NSString* text, BOOL force) {
             }
         }
         UIViewController* top = window.rootViewController;
-        while (top.presentedViewController) top = top.presentedViewController;
+        while (top.presentedViewController)
+            top = top.presentedViewController;
         if (!top) return;
         UIAlertController* alert = [UIAlertController alertControllerWithTitle:(force ? @"NeoFreeBird: Notice" : @"NeoFreeBird: Sending failed")
                                                                        message:body
@@ -323,7 +324,7 @@ static void refreshXTIDForMethodPath(NSString* method, NSString* path) {
                                      ![(NSString*)result hasPrefix:@"ERR:"];
                            if (!ok) {
                                NSString* why = [result isKindOfClass:[NSString class]] ? (NSString*)result
-                                                                                         : (error.localizedDescription ?: @"no answer");
+                                                                                       : (error.localizedDescription ?: @"no answer");
                                WebXTIDLastError = [why copy];
                            }
                            @synchronized(xtidLock()) {

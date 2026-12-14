@@ -1,7 +1,5 @@
 #import "TweetResponse.h"
 
-void BHTShowSendDiagnostic(NSString* text);
-
 static NSDictionary* Dictionary(id value) {
     return [value isKindOfClass:NSDictionary.class] ? value : nil;
 }
@@ -62,7 +60,7 @@ static BOOL NFBLegacyizeUser(NSMutableDictionary* user) {
     legacy[@"profile_interstitial_type"] = @"";
     legacy[@"pinned_tweet_ids_str"] = @[];
     legacy[@"withheld_in_countries"] = @[];
-    legacy[@"entities"] = @{@"description" : @{@"urls" : @[]}};
+    legacy[@"entities"] = @{@"description": @{@"urls": @[]}};
     user[@"legacy"] = legacy;
     if (!user[@"is_blue_verified"]) {
         user[@"is_blue_verified"] = Dictionary(user[@"verification"])[@"is_blue_verified"] ?: @NO;
@@ -160,14 +158,6 @@ NSData* BHTAdaptWebTweetResponse(NSData* data, NSURL* url) {
                                                                         options:NSJSONReadingMutableContainers
                                                                           error:nil]);
     NSDictionary* payload = Dictionary(Dictionary(response[@"data"])[mutation]);
-    static BOOL shownOnce = NO;
-    if (!shownOnce && (!response[@"errors"] || response[@"data"])) {
-        shownOnce = YES;
-        NSData* part = data.length > 5000 ? [data subdataWithRange:NSMakeRange(0, 5000)] : data;
-        NSString* text = [[NSString alloc] initWithData:part encoding:NSUTF8StringEncoding];
-        BHTShowSendDiagnostic([NSString stringWithFormat:@"X response to %@ (%lu bytes):\n%@", operation,
-                                                          (unsigned long)data.length, text ?: @"(no text)"]);
-    }
     // Make sure server errors stay the same
     if (!ResultID(Dictionary(payload[@"tweet_results"])[@"result"])) return data;
     if (!AdaptResultObjects(payload)) return data;

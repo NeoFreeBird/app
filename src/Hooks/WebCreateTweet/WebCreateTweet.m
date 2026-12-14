@@ -356,7 +356,8 @@ static NSString* nfbClip(NSData* data, NSUInteger limit) {
     NSUInteger n = MIN(data.length, (NSUInteger)96);
     NSMutableString* hex = [NSMutableString string];
     const unsigned char* d = (const unsigned char*)data.bytes;
-    for (NSUInteger i = 0; i < n; i++) [hex appendFormat:@"%02x", d[i]];
+    for (NSUInteger i = 0; i < n; i++)
+        [hex appendFormat:@"%02x", d[i]];
     return [NSString stringWithFormat:@"(%lu bytes, binary) %@", (unsigned long)data.length, hex];
 }
 
@@ -429,7 +430,7 @@ static void nfbReplaySend(NSURLRequest* request, NSData* body, NSString* head, N
                     }
                     NSString* answer = error ? error.localizedDescription : nfbClip(data, 1200);
                     BHTShowSendDiagnostic([head stringByAppendingFormat:@"%@\nResponse (HTTP %ld):\n%@\n\nSent:\n%@",
-                                                                         learnedText, (long)replayCode, answer, sent]);
+                                                                        learnedText, (long)replayCode, answer, sent]);
                 }] resume];
 }
 
