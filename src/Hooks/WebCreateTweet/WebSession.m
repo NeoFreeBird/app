@@ -1,8 +1,8 @@
 #import "WebCreateTweetInternal.h"
 
-// Keep these web operation IDs authoritative for request rewriting and XTID prewarming.
-static NSString* const WebCreateTweetQueryID = @"1pSLhrrFuwTJxuURnf1mEA";
-static NSString* const WebCreateNoteTweetQueryID = @"seOZkIS8AysCGfPo6yYPVA";
+static NSString* const WebQueryIDDefaultsKey = @"nfb_createtweet_queryid";
+static NSString* WebCreateTweetQueryID = @"vwzfnq1lLOa1Nfx7htM2mw";
+static NSString* const WebCreateNoteTweetQueryID = @"SZfgMjZCY6hPBEzJ4h0K9Q";
 
 // MARK: - Session state
 
@@ -229,7 +229,9 @@ void webLoginDidCaptureCookies(NSString* userID, __unused NSString* username,
 }
 
 NSString* BHTCreateTweetPath(void) {
-    return [NSString stringWithFormat:@"/i/api/graphql/%@/CreateTweet", WebCreateTweetQueryID];
+    @synchronized(accountCacheLock()) {
+        return [NSString stringWithFormat:@"/i/api/graphql/%@/CreateTweet", WebCreateTweetQueryID];
+    }
 }
 
 NSString* BHTCreateNoteTweetPath(void) {
@@ -248,6 +250,14 @@ void prewarmWebCookiesIfNeeded(void) {
     if (!haveCookieLogin && !BHTNativeCreateTweetInterceptEnabled() &&
         ![BHTSettings boolForKey:@"show_account_location"]) {
         return;
+    }
+
+    NSString* savedQueryID =
+        [[NSUserDefaults standardUserDefaults] stringForKey:WebQueryIDDefaultsKey];
+    if (savedQueryID.length) {
+        @synchronized(accountCacheLock()) {
+            WebCreateTweetQueryID = [savedQueryID copy];
+        }
     }
 
     BHTRefreshWebCookiesViaWebView();
@@ -504,6 +514,15 @@ NSDictionary* BHTCachedWebSessionForAccount(id account) {
 NSString* BHTCurrentWebUserID(void) {
     @synchronized(accountCacheLock()) {
         return userIDFromTwid(WebTwid);
+    }
+}
+
+void BHTUpdateCreateTweetQueryID(NSString* queryID) {
+    @synchronized(accountCacheLock()) {
+        if (queryID.length && ![queryID isEqualToString:WebCreateTweetQueryID]) {
+            WebCreateTweetQueryID = [queryID copy];
+            [[NSUserDefaults standardUserDefaults] setObject:queryID forKey:WebQueryIDDefaultsKey];
+        }
     }
 }
 

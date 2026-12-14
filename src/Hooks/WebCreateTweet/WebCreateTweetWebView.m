@@ -239,12 +239,12 @@ static NSString* cachedXTIDForKey(NSString* key) {
 }
 
 // Diagnostic alerts are off unless built with --debug or switched on with the
-// NSUserDefaults flag "nfb_debug_alerts"; notices (force) are always shown.
+// NSUserDefaults flag "nfb_debug_alerts".
 #ifndef NFB_DEBUG_ALERTS
 #define NFB_DEBUG_ALERTS 0
 #endif
-static void nfbPresentAlert(NSString* text, BOOL force) {
-    if (!force && !NFB_DEBUG_ALERTS && ![[NSUserDefaults standardUserDefaults] boolForKey:@"nfb_debug_alerts"]) {
+void BHTShowSendDiagnostic(NSString* text) {
+    if (!NFB_DEBUG_ALERTS && ![[NSUserDefaults standardUserDefaults] boolForKey:@"nfb_debug_alerts"]) {
         return;
     }
     static CFAbsoluteTime lastShown = 0;
@@ -268,7 +268,7 @@ static void nfbPresentAlert(NSString* text, BOOL force) {
         while (top.presentedViewController)
             top = top.presentedViewController;
         if (!top) return;
-        UIAlertController* alert = [UIAlertController alertControllerWithTitle:(force ? @"NeoFreeBird: Notice" : @"NeoFreeBird: Sending failed")
+        UIAlertController* alert = [UIAlertController alertControllerWithTitle:@"NeoFreeBird: Sending failed"
                                                                        message:body
                                                                 preferredStyle:UIAlertControllerStyleAlert];
         [alert addAction:[UIAlertAction actionWithTitle:@"Copy"
@@ -280,9 +280,6 @@ static void nfbPresentAlert(NSString* text, BOOL force) {
         [top presentViewController:alert animated:YES completion:nil];
     });
 }
-
-void BHTShowSendDiagnostic(NSString* text) { nfbPresentAlert(text, NO); }
-void BHTShowSendNotice(NSString* text) { nfbPresentAlert(text, YES); }
 
 // Mint (or rotate) the transaction id for one (method, path) by calling the web
 // client's own generator in the helper webview. Deduped per key so concurrent sends
