@@ -46,10 +46,9 @@ static NSURL* webEquivalentURL(NSURL* url) {
     }
 
     NSURLComponents* c = [NSURLComponents componentsWithURL:url resolvingAgainstBaseURL:NO];
-    if (c && isCreateTweetURL(url)) {
+    if (c && [url.path hasSuffix:@"/CreateNoteTweet"]) {
         c.host = @"x.com";
-        c.path = [url.path hasSuffix:@"/CreateNoteTweet"] ? BHTCreateNoteTweetPath()
-                                                          : BHTCreateTweetPath();
+        c.path = BHTCreateNoteTweetPath();
         return c.URL ?: url;
     }
     if (c && isPeriscopeAuthURL(url)) {
@@ -72,6 +71,15 @@ static NSURL* webEquivalentURL(NSURL* url) {
         return c.URL ?: url;
     }
     return url;
+}
+
+// The queryId sits in the request path: .../graphql/<queryId>/CreateTweet
+static NSString* queryIDFromCreateTweetURL(NSURL* url) {
+    NSArray<NSString*>* components = url.path.pathComponents;
+    if (components.count >= 2 && [components.lastObject isEqualToString:@"CreateTweet"]) {
+        return components[components.count - 2];
+    }
+    return nil;
 }
 
 // The native request signs with OAuth: oauth_token="<userID>-<secret>".
@@ -110,7 +118,6 @@ static void setWebSessionCookies(NSMutableURLRequest* request, NSString* authTok
     [request setValue:[cookiePairs componentsJoinedByString:@"; "] forHTTPHeaderField:@"Cookie"];
 }
 
-// Replace the (invalid, placeholder) native OAuth with the web session's cookie auth.
 static void applyWebAuth(NSMutableURLRequest* request, NSString* authToken, NSString* ct0,
                          NSString* userID) {
     BOOL isWrite = isWriteRequest(request.URL);
@@ -202,12 +209,18 @@ NSMutableURLRequest* BHTWebRequestFromNativeSend(NSURLRequest* request, BOOL* sh
         return nil;
     }
 
+    if (isCreateTweet) {
+        BHTUpdateCreateTweetQueryID(queryIDFromCreateTweetURL(url));
+    }
     BHTHarvestSharedCookies();
 
     NSString *authToken = nil, *ct0 = nil;
     BOOL credentials = shouldWait ? BHTCachedWebCredentials(postingUserID, &authToken, &ct0, shouldWait)
                                   : BHTResolveWebCredentials(postingUserID, &authToken, &ct0);
     if (!credentials) {
+        if (isCreateTweet && !(shouldWait && *shouldWait)) {
+            BHTShowSendDiagnostic(@"No web credentials (cookies) found for this account.");
+        }
         return nil;
     }
 
@@ -267,6 +280,9 @@ NSMutableURLRequest* BHTWebRequestFromNativeSend(NSURLRequest* request, BOOL* sh
                          : 0;
     // Only authentication failures invalidate CSRF. Rate limits and rejected tweet
     // contents should not force another session refresh. Ignore stale failures.
+    if (code >= 400) {
+        BHTShowSendDiagnostic([NSString stringWithFormat:@"X rejected the post (HTTP %ld).", (long)code]);
+    }
     if ((code == 401 || code == 403) && keepAlive.userID.length) {
         BHTInvalidateWebCredentials(keepAlive.userID, task.originalRequest);
     }

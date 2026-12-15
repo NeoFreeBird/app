@@ -44,7 +44,7 @@ There is no NeoFreeBird entry in Twitter's own Settings and privacy menu, in Pri
 
 | Build | Tweak | Branding and icons | For |
 |---|---|---|---|
-| `.ipa` (sideloaded) | yes | yes | AltStore, SideStore, Feather, Sideloadly |
+| `.ipa` (sideloaded) | yes | yes | AltStore, SideStore, Feather, Sideloadly, [BeamIPA](https://beamipa.app/install?repo=NeoFreeBird/app) |
 | `.tipa` (TrollStore) | yes | yes | TrollStore |
 | `.deb` | yes | no (intended) | Jailbroken devices |
 

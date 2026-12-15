@@ -220,3 +220,8 @@
 @interface TFNPullToRefreshControl : UIView
 - (BOOL)loading;
 @end
+
+@interface _TtC10TFNUISwift29LegacySegmentedViewController : UIViewController
+@property (nonatomic, readonly) id dataSource;
+- (void)setSelectedIndex:(long long)index animated:(BOOL)animated;
+@end

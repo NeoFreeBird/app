@@ -13,6 +13,7 @@ NSString* BHTCurrentWebUserID(void);
 BOOL BHTResolveWebCredentials(NSString* userID, NSString** authToken, NSString** ct0);
 BOOL BHTCachedWebCredentials(NSString* userID, NSString** authToken, NSString** ct0, BOOL* needsFetch);
 void BHTInvalidateWebCredentials(NSString* userID, NSURLRequest* request);
+void BHTUpdateCreateTweetQueryID(NSString* queryID);
 NSString* BHTCreateTweetPath(void);
 NSString* BHTCreateNoteTweetPath(void);
 
@@ -22,3 +23,5 @@ void BHTSeedWebSessionCookies(WKHTTPCookieStore* store,
                               void (^done)(void));
 // With shouldWait set, never waits: returns nil and sets *shouldWait if it would have.
 NSString* BHTTransactionIDForRequest(NSURLRequest* request, BOOL* shouldWait);
+// Shows the reason a post could not be sent through the web path (at most once per 30 s).
+void BHTShowSendDiagnostic(NSString* text);

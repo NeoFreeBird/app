@@ -50,6 +50,8 @@
 "HIDE_WHO_TO_FOLLOW_DETAIL" = "Remove follow suggestions.";
 "HIDE_TIMELINE_PROMPTS_TITLE" = "No timeline prompts";
 "HIDE_TIMELINE_PROMPTS_DETAIL" = "Remove banners like 'Add contacts'.";
+"DEFAULT_FOLLOWING_TITLE" = "Default to 'Following'";
+"DEFAULT_FOLLOWING_DETAIL" = "Always open the app to 'Following' instead of 'For you'.";
 "HIDE_VIDEOS_FOR_YOU_TITLE" = "Hide 'Videos for you'";
 "HIDE_VIDEOS_FOR_YOU_DETAIL" = "Hides the 'Videos for you' module in your timeline.";
 "HIDE_SPACES_TITLE" = "Hide the Spaces bar";
@@ -338,7 +340,8 @@
 "PHONE_OR_EMAIL_OR_USERNAME_LABEL" = "Phone, email, or username";
 "PASSWORD_LABEL" = "Password";
 "LOG_IN_ACTION_LABEL" = "Log in";
-"LOG_IN_TITLE" = "Log in";
+"LOG_IN_TITLE" = "Log in to X";
+"WEB_LOGIN_RETRY" = "Couldn’t add your account. Retrying…";
 "WEB_LOGIN_FINISH_ACTION" = "Finish login";
 "WEB_LOGIN_NOT_READY_TITLE" = "Couldn't finish login";
 "WEB_LOGIN_SESSION_NOT_READY_MESSAGE" = "Your login session isn't ready yet. Finish signing in on this page, then tap Finish login again.";
