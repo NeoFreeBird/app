@@ -7,8 +7,8 @@
 
 #import "Settings/Pages/ProfilesSettingsViewController.h"
 #import "Core/BHTBundle.h"
-#import "Settings/Pages/AccountCreationDateSettingsViewController.h"
 #import "Headers/TWHeaders.h"
+#import "Settings/Pages/AccountCreationDateSettingsViewController.h"
 
 extern void applySquareAvatarsSetting(void);
 

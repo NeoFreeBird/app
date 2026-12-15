@@ -10,10 +10,18 @@ NSString* NFBFormatAccountCreationDate(NSDate* date) {
     formatter.calendar = [[NSCalendar alloc] initWithCalendarIdentifier:NSCalendarIdentifierGregorian];
     formatter.timeZone = [NSTimeZone localTimeZone];
     switch (dateFormat) {
-        case 1: formatter.dateFormat = @"MM/dd/yyyy"; break;
-        case 2: formatter.dateFormat = @"yyyy-MM-dd"; break;
-        case 3: formatter.dateStyle = NSDateFormatterLongStyle; break;
-        default: formatter.dateFormat = @"dd/MM/yyyy"; break;
+        case 1:
+            formatter.dateFormat = @"MM/dd/yyyy";
+            break;
+        case 2:
+            formatter.dateFormat = @"yyyy-MM-dd";
+            break;
+        case 3:
+            formatter.dateStyle = NSDateFormatterLongStyle;
+            break;
+        default:
+            formatter.dateFormat = @"dd/MM/yyyy";
+            break;
     }
     NSString* dateString = [formatter stringFromDate:date];
 

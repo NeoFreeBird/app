@@ -30,11 +30,13 @@
     BOOL isDate = [key isEqualToString:@"account_creation_date_format"];
     if (isDate || [key isEqualToString:@"account_creation_date_time_format"]) {
         ModernSettingsCompactButtonCell* cell =
-            [tableView dequeueReusableCellWithIdentifier:@"CompactButtonCell" forIndexPath:indexPath];
+            [tableView dequeueReusableCellWithIdentifier:@"CompactButtonCell"
+                                            forIndexPath:indexPath];
         NSString* titleKey = isDate ? @"ACCOUNT_CREATION_DATE_FORMAT_TITLE" : @"ACCOUNT_CREATION_DATE_TIME_FORMAT_TITLE";
         [cell configureWithTitle:[[BHTBundle sharedBundle] localizedStringForKey:titleKey]
                         subtitle:[self labelForKeys:isDate ? [self dateKeys] : [self timeKeys]
-                                              value:[BHTSettings integerForKey:key] fallback:isDate ? 0 : 1]];
+                                              value:[BHTSettings integerForKey:key]
+                                           fallback:isDate ? 0 : 1]];
         return cell;
     }
     return [super tableView:tableView cellForRowAtIndexPath:indexPath];
@@ -44,28 +46,32 @@
     BHTBundle* bundle = [BHTBundle sharedBundle];
     UIAlertController* alert = [UIAlertController
         alertControllerWithTitle:[bundle localizedStringForKey:titleKey]
-                         message:nil preferredStyle:UIAlertControllerStyleAlert];
+                         message:nil
+                  preferredStyle:UIAlertControllerStyleAlert];
     [options enumerateObjectsUsingBlock:^(NSString* labelKey, NSUInteger index, BOOL* stop) {
         [alert addAction:[UIAlertAction actionWithTitle:[bundle localizedStringForKey:labelKey]
                                                   style:UIAlertActionStyleDefault
                                                 handler:^(UIAlertAction* action) {
-            [[NSUserDefaults standardUserDefaults] setInteger:(NSInteger)index forKey:key];
-            [self.tableView reloadData];
-        }]];
+                                                    [[NSUserDefaults standardUserDefaults] setInteger:(NSInteger)index forKey:key];
+                                                    [self.tableView reloadData];
+                                                }]];
     }];
     [alert addAction:[UIAlertAction actionWithTitle:[bundle localizedStringForKey:@"CANCEL_ACTION_LABEL"]
-                                              style:UIAlertActionStyleCancel handler:nil]];
+                                              style:UIAlertActionStyleCancel
+                                            handler:nil]];
     [self presentViewController:alert animated:YES completion:nil];
 }
 
 - (void)showDateFormatPicker:(NSDictionary*)sender {
     [self showPickerForKey:@"account_creation_date_format"
-                 titleKey:@"ACCOUNT_CREATION_DATE_FORMAT_TITLE" options:[self dateKeys]];
+                  titleKey:@"ACCOUNT_CREATION_DATE_FORMAT_TITLE"
+                   options:[self dateKeys]];
 }
 
 - (void)showTimeFormatPicker:(NSDictionary*)sender {
     [self showPickerForKey:@"account_creation_date_time_format"
-                 titleKey:@"ACCOUNT_CREATION_DATE_TIME_FORMAT_TITLE" options:[self timeKeys]];
+                  titleKey:@"ACCOUNT_CREATION_DATE_TIME_FORMAT_TITLE"
+                   options:[self timeKeys]];
 }
 
 @end

@@ -238,13 +238,18 @@ static NSDictionary<NSString*, NSDictionary*>* BHTSettingsPages(void) {
                 @"titleKey": @"ACCOUNT_CREATION_DATE_TITLE",
                 @"subtitleKey": @"ACCOUNT_CREATION_DATE_SUBTITLE",
                 @"settings": @[
-                    @{@"key": @"account_creation_date_enabled", @"default": @NO,
+                    @{@"key": @"account_creation_date_enabled",
+                      @"default": @NO,
                       @"type": @"toggle"},
-                    @{@"key": @"account_creation_date_format", @"default": @0,
-                      @"type": @"compactButton", @"parentKey": @"account_creation_date_enabled",
+                    @{@"key": @"account_creation_date_format",
+                      @"default": @0,
+                      @"type": @"compactButton",
+                      @"parentKey": @"account_creation_date_enabled",
                       @"action": @"showDateFormatPicker:"},
-                    @{@"key": @"account_creation_date_time_format", @"default": @1,
-                      @"type": @"compactButton", @"parentKey": @"account_creation_date_enabled",
+                    @{@"key": @"account_creation_date_time_format",
+                      @"default": @1,
+                      @"type": @"compactButton",
+                      @"parentKey": @"account_creation_date_enabled",
                       @"action": @"showTimeFormatPicker:"}
                 ]
             },
