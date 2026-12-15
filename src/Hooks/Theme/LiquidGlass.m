@@ -152,6 +152,25 @@ static NSString* BHTGlassTabItemTitle(UIView* item, UIView* bar) {
     return nil;
 }
 
+// The labels live in an overlay above the bar, not inside the items, so they
+// don't inherit the item's visibility. When the glass bar minimizes while
+// scrolling, X hides or clips the tab items; mirror that onto the label.
+static CGFloat BHTGlassTabItemVisibleAlpha(UIView* item, UIView* bar) {
+    CGFloat alpha = 1.0;
+    for (UIView* view = item; view && view != bar; view = view.superview) {
+        if (view.hidden) return 0.0;
+        alpha *= view.alpha;
+        if (alpha < 0.01) return 0.0;
+        if (view != item && (view.clipsToBounds || view.layer.mask)) {
+            CGRect visible = CGRectIntersection([item convertRect:item.bounds toView:view], view.bounds);
+            // Treat a mostly clipped item as hidden.
+            if (CGRectIsNull(visible) ||
+                CGRectGetWidth(visible) < CGRectGetWidth(item.bounds) * 0.5) return 0.0;
+        }
+    }
+    return alpha;
+}
+
 void BHTLayoutGlassTabItem(UIView* item) {
     UILabel* label = objc_getAssociatedObject(item, &BHTGlassTabLabelKey);
     if (!label) return;
@@ -163,6 +182,9 @@ void BHTLayoutGlassTabItem(UIView* item) {
     if (overlay.superview && [item isDescendantOfView:overlay.superview]) {
         CGRect frame = CGRectMake(-6.0, height - 13.0, width + 12.0, 11.0);
         label.frame = [item convertRect:frame toView:overlay];
+        CGFloat alpha = BHTGlassTabItemVisibleAlpha(item, overlay.superview);
+        if (alpha < 0.01) showLabel = NO;
+        label.alpha = alpha;
     } else {
         showLabel = NO;
     }
