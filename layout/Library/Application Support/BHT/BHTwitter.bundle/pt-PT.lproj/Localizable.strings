@@ -50,6 +50,8 @@
 "HIDE_WHO_TO_FOLLOW_DETAIL" = "Remove as sugestões de contas para seguir.";
 "HIDE_TIMELINE_PROMPTS_TITLE" = "Sem avisos na cronologia";
 "HIDE_TIMELINE_PROMPTS_DETAIL" = "Remove avisos como 'Adicionar contactos'.";
+"DEFAULT_FOLLOWING_TITLE" = "Abrir em 'A seguir' por predefinição";
+"DEFAULT_FOLLOWING_DETAIL" = "Abre sempre a aplicação no separador 'A seguir' em vez de 'Para si'.";
 "HIDE_VIDEOS_FOR_YOU_TITLE" = "Ocultar 'Vídeos para si'";
 "HIDE_VIDEOS_FOR_YOU_DETAIL" = "Oculta o módulo 'Vídeos para si' da cronologia.";
 "HIDE_SPACES_TITLE" = "Ocultar barra do Spaces";
@@ -97,7 +99,7 @@
 "DOWNLOAD_VIDEOS_TITLE" = "Descarregar conteúdos multimédia";
 "DOWNLOAD_VIDEOS_DETAIL" = "Guarda vídeos ou GIFs diretamente a partir do menu de opções do Tweet.";
 "DOWNLOAD_HIGHEST_QUALITY_TITLE" = "Descarregar sempre na qualidade máxima";
-"DOWNLOAD_HIGHEST_QUALITY_DETAIL" = "Ignora a escolha da qualidade e guarda imediatamente o melhor MP4 disponível.";
+"DOWNLOAD_HIGHEST_QUALITY_DETAIL" = "Ignora a escolha da qualidade e permite descarregar o MP4 de maior qualidade ou apenas o áudio.";
 "DOWNLOAD_ALL_VIDEOS_TITLE" = "Descarregar todos os vídeos";
 "DOWNLOAD_ALL_VIDEOS_DETAIL" = "Adiciona uma opção para descarregar todos os vídeos de um Tweet.";
 "DIRECT_SAVE_TITLE" = "Guardar em Fotografias";
@@ -299,6 +301,8 @@
 "FETCHING_PROGRESS_TITLE" = "Só um momento...";
 "DOWNLOAD_AS_GIF_OPTION_TITLE" = "Descarregar como GIF";
 "DOWNLOAD_AS_MP4_OPTION_TITLE" = "Descarregar como MP4";
+"DOWNLOAD_VIDEO_OPTION_TITLE" = "Descarregar vídeo";
+"DOWNLOAD_AUDIO_OPTION_TITLE" = "Descarregar áudio";
 "DOWNLOAD_ALL_VIDEOS_OPTION_TITLE" = "Descarregar todos os vídeos";
 "APP_ICON_SETTINGS_MAC_ALERT_TITLE" = "Não foi possível alterar o ícone";
 "APP_ICON_SETTINGS_MAC_ALERT_MESSAGE" = "Não é possível alterar os ícones no macOS devido a uma limitação da Apple.";
@@ -338,7 +342,8 @@
 "PHONE_OR_EMAIL_OR_USERNAME_LABEL" = "Telemóvel, e-mail ou nome de utilizador";
 "PASSWORD_LABEL" = "Palavra-passe";
 "LOG_IN_ACTION_LABEL" = "Iniciar sessão";
-"LOG_IN_TITLE" = "Iniciar sessão";
+"LOG_IN_TITLE" = "Iniciar sessão no X";
+"WEB_LOGIN_RETRY" = "Não foi possível adicionar a sua conta. A tentar novamente…";
 "WEB_LOGIN_FINISH_ACTION" = "Concluir início de sessão";
 "WEB_LOGIN_NOT_READY_TITLE" = "Não foi possível concluir o início de sessão";
 "WEB_LOGIN_SESSION_NOT_READY_MESSAGE" = "A sua sessão ainda não está pronta. Conclua o início de sessão nesta página e volte a tocar em «Concluir início de sessão».";

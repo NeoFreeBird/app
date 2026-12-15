@@ -50,6 +50,8 @@
 "HIDE_WHO_TO_FOLLOW_DETAIL" = "Remove sugestões de perfis para seguir.";
 "HIDE_TIMELINE_PROMPTS_TITLE" = "Sem avisos na timeline";
 "HIDE_TIMELINE_PROMPTS_DETAIL" = "Remove banners como 'Adicionar contatos'.";
+"DEFAULT_FOLLOWING_TITLE" = "Abrir em 'Seguindo' por padrão";
+"DEFAULT_FOLLOWING_DETAIL" = "Sempre abre o aplicativo na aba 'Seguindo' em vez de 'Para você'.";
 "HIDE_VIDEOS_FOR_YOU_TITLE" = "Ocultar 'Vídeos para você'";
 "HIDE_VIDEOS_FOR_YOU_DETAIL" = "Oculta o módulo 'Vídeos para você' da timeline.";
 "HIDE_SPACES_TITLE" = "Ocultar barra do Spaces";
@@ -97,7 +99,7 @@
 "DOWNLOAD_VIDEOS_TITLE" = "Baixar mídia";
 "DOWNLOAD_VIDEOS_DETAIL" = "Salva vídeos ou GIFs pelo menu do Tweet.";
 "DOWNLOAD_HIGHEST_QUALITY_TITLE" = "Sempre baixar na maior qualidade";
-"DOWNLOAD_HIGHEST_QUALITY_DETAIL" = "Ignora a seleção de qualidade e salva o melhor MP4 disponível.";
+"DOWNLOAD_HIGHEST_QUALITY_DETAIL" = "Ignora a seleção de qualidade e permite baixar o MP4 de maior qualidade ou apenas o áudio.";
 "DOWNLOAD_ALL_VIDEOS_TITLE" = "Baixar todos os vídeos";
 "DOWNLOAD_ALL_VIDEOS_DETAIL" = "Adiciona uma opção para baixar todos os vídeos de um Tweet.";
 "DIRECT_SAVE_TITLE" = "Salvar em Fotos";
@@ -299,6 +301,8 @@
 "FETCHING_PROGRESS_TITLE" = "Só um instante...";
 "DOWNLOAD_AS_GIF_OPTION_TITLE" = "Baixar como GIF";
 "DOWNLOAD_AS_MP4_OPTION_TITLE" = "Baixar como MP4";
+"DOWNLOAD_VIDEO_OPTION_TITLE" = "Baixar vídeo";
+"DOWNLOAD_AUDIO_OPTION_TITLE" = "Baixar áudio";
 "DOWNLOAD_ALL_VIDEOS_OPTION_TITLE" = "Baixar todos os vídeos";
 "APP_ICON_SETTINGS_MAC_ALERT_TITLE" = "Falha ao alterar ícone";
 "APP_ICON_SETTINGS_MAC_ALERT_MESSAGE" = "Não é possível alterar ícones no macOS devido a uma limitação da Apple.";
@@ -338,7 +342,8 @@
 "PHONE_OR_EMAIL_OR_USERNAME_LABEL" = "Telefone, e-mail ou nome de usuário";
 "PASSWORD_LABEL" = "Senha";
 "LOG_IN_ACTION_LABEL" = "Entrar";
-"LOG_IN_TITLE" = "Entrar";
+"LOG_IN_TITLE" = "Entrar no X";
+"WEB_LOGIN_RETRY" = "Não foi possível adicionar sua conta. Tentando novamente…";
 "WEB_LOGIN_FINISH_ACTION" = "Concluir login";
 "WEB_LOGIN_NOT_READY_TITLE" = "Não foi possível concluir o login";
 "WEB_LOGIN_SESSION_NOT_READY_MESSAGE" = "Sua sessão de login ainda não está pronta. Conclua o login nesta página e toque novamente em \"Concluir login\".";
