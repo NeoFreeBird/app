@@ -99,7 +99,7 @@
 "DOWNLOAD_VIDEOS_TITLE" = "Download media";
 "DOWNLOAD_VIDEOS_DETAIL" = "Save videos or GIFs right from the Tweet overflow menu.";
 "DOWNLOAD_HIGHEST_QUALITY_TITLE" = "Always download highest quality";
-"DOWNLOAD_HIGHEST_QUALITY_DETAIL" = "Skip the quality picker and save the best MP4 straight away.";
+"DOWNLOAD_HIGHEST_QUALITY_DETAIL" = "Skip the quality picker and choose to download the best MP4 or just its audio.";
 "DOWNLOAD_ALL_VIDEOS_TITLE" = "Download all videos";
 "DOWNLOAD_ALL_VIDEOS_DETAIL" = "Add an option to download every video in a Tweet.";
 "DIRECT_SAVE_TITLE" = "Save to Photos";
@@ -301,6 +301,8 @@
 "FETCHING_PROGRESS_TITLE" = "Just a second...";
 "DOWNLOAD_AS_GIF_OPTION_TITLE" = "Download as GIF";
 "DOWNLOAD_AS_MP4_OPTION_TITLE" = "Download as MP4";
+"DOWNLOAD_VIDEO_OPTION_TITLE" = "Download video";
+"DOWNLOAD_AUDIO_OPTION_TITLE" = "Download audio";
 "DOWNLOAD_ALL_VIDEOS_OPTION_TITLE" = "Download all videos";
 "APP_ICON_SETTINGS_MAC_ALERT_TITLE" = "Icon change failed";
 "APP_ICON_SETTINGS_MAC_ALERT_MESSAGE" = "Icons can't be changed on macOS, this is an Apple limitation.";
