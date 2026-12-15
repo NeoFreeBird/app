@@ -46,7 +46,14 @@
 }
 
 - (NSString*)localizedStringForKey:(NSString*)key {
-    return [self.mainBundle localizedStringForKey:key value:key table:nil];
+    NSString* localized = [self.mainBundle localizedStringForKey:key value:key table:nil];
+    // Fall back to English for the new profile-date strings in untranslated locales.
+    if ([localized isEqualToString:key] && [key hasPrefix:@"ACCOUNT_CREATION_DATE_"]) {
+        NSString* path = [self.mainBundle pathForResource:@"en" ofType:@"lproj"];
+        NSBundle* english = path ? [NSBundle bundleWithPath:path] : nil;
+        localized = [english localizedStringForKey:key value:key table:nil] ?: key;
+    }
+    return localized;
 }
 
 // Fetches one of Twitter's own strings, reusing the app's translations for

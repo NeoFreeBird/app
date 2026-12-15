@@ -402,3 +402,20 @@
 "COMPOSITION_COMPLETE_SENDING_TWEET_TOAST_NOTIFICATION_MESSAGE" = "A sua resposta foi enviada!";
 "DM_MESSAGE_ACTION_OPEN_GENERIC_TITLE" = "Abrir Tweet";
 "DISMISS_LABEL" = "Dispensar";
+
+// Account creation date
+"ACCOUNT_CREATION_DATE_TITLE" = "Data de criação da conta";
+"ACCOUNT_CREATION_DATE_SUBTITLE" = "Personalize a apresentação das datas de criação das contas nos perfis.";
+"ACCOUNT_CREATION_DATE_ENABLED_TITLE" = "Mostrar data completa";
+"ACCOUNT_CREATION_DATE_ENABLED_DETAIL" = "Mostra a data exata de criação da conta.";
+"ACCOUNT_CREATION_DATE_FORMAT_TITLE" = "Formato da data";
+"ACCOUNT_CREATION_DATE_TIME_FORMAT_TITLE" = "Formato da hora";
+"ACCOUNT_CREATION_DATE_DMY" = "DD/MM/AAAA";
+"ACCOUNT_CREATION_DATE_MDY" = "MM/DD/AAAA";
+"ACCOUNT_CREATION_DATE_YMD" = "AAAA-MM-DD";
+"ACCOUNT_CREATION_DATE_LONG" = "Por extenso";
+"ACCOUNT_CREATION_DATE_NO_TIME" = "Não mostrar a hora";
+"ACCOUNT_CREATION_DATE_24H" = "24 horas (14:35)";
+"ACCOUNT_CREATION_DATE_12H" = "12 horas (2:35 PM)";
+"ACCOUNT_CREATION_DATE_COPY_TITLE" = "Copiar data?";
+"ACCOUNT_CREATION_DATE_COPY" = "Copiar";

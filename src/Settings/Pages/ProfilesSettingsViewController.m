@@ -7,6 +7,7 @@
 
 #import "Settings/Pages/ProfilesSettingsViewController.h"
 #import "Core/BHTBundle.h"
+#import "Settings/Pages/AccountCreationDateSettingsViewController.h"
 #import "Headers/TWHeaders.h"
 
 extern void applySquareAvatarsSetting(void);
@@ -15,6 +16,12 @@ extern void applySquareAvatarsSetting(void);
 
 - (NSString*)pageKey {
     return @"profiles";
+}
+
+- (void)showAccountCreationDateSettings:(NSDictionary*)sender {
+    AccountCreationDateSettingsViewController* page =
+        [[AccountCreationDateSettingsViewController alloc] initWithAccount:self.account];
+    [self.navigationController pushViewController:page animated:YES];
 }
 
 - (void)switchChanged:(UISwitch*)sender {

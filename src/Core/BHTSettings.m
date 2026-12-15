@@ -234,6 +234,20 @@ static NSDictionary<NSString*, NSDictionary*>* BHTSettingsPages(void) {
                     }
                 ]
             },
+            @"account_creation_date": @{
+                @"titleKey": @"ACCOUNT_CREATION_DATE_TITLE",
+                @"subtitleKey": @"ACCOUNT_CREATION_DATE_SUBTITLE",
+                @"settings": @[
+                    @{@"key": @"account_creation_date_enabled", @"default": @NO,
+                      @"type": @"toggle"},
+                    @{@"key": @"account_creation_date_format", @"default": @0,
+                      @"type": @"compactButton", @"parentKey": @"account_creation_date_enabled",
+                      @"action": @"showDateFormatPicker:"},
+                    @{@"key": @"account_creation_date_time_format", @"default": @1,
+                      @"type": @"compactButton", @"parentKey": @"account_creation_date_enabled",
+                      @"action": @"showTimeFormatPicker:"}
+                ]
+            },
             @"profiles": @{
                 @"titleKey": @"MODERN_SETTINGS_PROFILES_TITLE",
                 @"subtitleKey": @"MODERN_SETTINGS_PROFILES_SUBTITLE",
@@ -245,6 +259,11 @@ static NSDictionary<NSString*, NSDictionary*>* BHTSettingsPages(void) {
                         @"key": @"copy_profile_info",
                         @"default": @NO,
                         @"type": @"toggle"
+                    },
+                    @{
+                        @"type": @"compactButton",
+                        @"titleKey": @"ACCOUNT_CREATION_DATE_TITLE",
+                        @"action": @"showAccountCreationDateSettings:"
                     },
                     @{
                         @"key": @"fast_block",

@@ -1,4 +1,5 @@
 #import "Profile.h"
+#import "AccountCreationDate.h"
 
 void PresentCopyProfileInfoSheet(T1ProfileUserViewModel* viewModel) {
     NSMutableArray<TFNActionItem*>* items = [NSMutableArray array];
@@ -32,7 +33,9 @@ void PresentCopyProfileInfoSheet(T1ProfileUserViewModel* viewModel) {
     NSDateFormatter* dateFormatter = [[NSDateFormatter alloc] init];
     dateFormatter.dateStyle = NSDateFormatterLongStyle;
     addCopyItem(@"COPY_PROFILE_INFO_MENU_OPTION_8", @"calendar",
-                [dateFormatter stringFromDate:viewModel.userDataSource.user.createdDate]);
+                [BHTSettings boolForKey:@"account_creation_date_enabled"]
+                    ? NFBFormatAccountCreationDate(viewModel.userDataSource.user.createdDate)
+                    : [dateFormatter stringFromDate:viewModel.userDataSource.user.createdDate]);
 
     if (!items.count) {
         return;
