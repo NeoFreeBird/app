@@ -11,8 +11,8 @@
 - (void)nfb_copyAccountCreationDate:(id)sender;
 @end
 
-// Use the same date formatter entry point as TwitDate. Do not affect the
-// host's other NSDate formatting methods. Disabled returns the original.
+// Customize the profile date formatter while leaving other NSDate
+// formatting methods unchanged. When disabled, use the original behavior.
 %group NFBAccountCreationDateFormatter
 %hook NSDate
 - (NSString*)tfs_monthYearDateStringNoTime {
@@ -94,7 +94,7 @@
 %end
 
 // Install each hook independently, so a changed button API does not disable
-// the formatter. The selectors and argument counts match the original tweak.
+// the formatter. Check selector availability and argument counts.
 static BOOL NFBHasDateMethod(Class cls, SEL selector, unsigned int count) {
     Method method = cls ? class_getInstanceMethod(cls, selector) : NULL;
     return method && method_getNumberOfArguments(method) == count;
