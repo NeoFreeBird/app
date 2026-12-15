@@ -160,7 +160,9 @@ static void LookupHLSResolutions(NSURL* url, BOOL hasMP4,
                         [feedback prepare];
 
                         if ([ReturnCode isSuccess:returnCode]) {
-                            if (![BHTSettings boolForKey:@"direct_save"]) {
+                            // Audio files can't save to Photos directly
+                            if ([ext isEqualToString:@"m4a"] ||
+                                ![BHTSettings boolForKey:@"direct_save"]) {
                                 [BHTManager showSaveVC:outFile];
                             } else {
                                 [feedback
@@ -230,6 +232,22 @@ static void LookupHLSResolutions(NSURL* url, BOOL hasMP4,
                                          @"mp4", durationMs, nil);
                                  }];
             };
+
+        TFNActionItem* (^makeAudioItem)(NSURL*, double) = ^TFNActionItem*(
+            NSURL* url, double durationMs) {
+            return [objc_getClass("TFNActionItem")
+                actionItemWithTitle:
+                    [[BHTBundle sharedBundle]
+                        localizedStringForKey:@"DOWNLOAD_AUDIO_OPTION_TITLE"]
+                          imageName:@"arrow_down_circle_stroke"
+                             action:^{
+                                 ffmpegDownload(
+                                     [NSString stringWithFormat:
+                                                   @"-i \"%@\" -map 0:a:0 -vn -c:a copy -f mp4",
+                                                   url.absoluteString],
+                                     @"m4a", durationMs, nil);
+                             }];
+        };
 
         TFNActionItem* (^makeGIFItem)(NSURL*, double) = ^TFNActionItem*(
             NSURL* url, double durationMs) {
@@ -316,10 +334,13 @@ static void LookupHLSResolutions(NSURL* url, BOOL hasMP4,
 
             if ([BHTSettings boolForKey:@"download_highest_quality"] &&
                 media.mediaType == 3 && mp4URLs.count > 0) {
-                ffmpegDownload(
-                    [NSString stringWithFormat:@"-i %@ -c copy",
-                                               bestMP4URL(media).absoluteString],
-                    @"mp4", 0, nil);
+                NSURL* url = bestMP4URL(media);
+                done(@[
+                    makeMP4Item(url, durationMs,
+                                [[BHTBundle sharedBundle]
+                                    localizedStringForKey:@"DOWNLOAD_VIDEO_OPTION_TITLE"]),
+                    makeAudioItem(url, durationMs)
+                ]);
                 return;
             }
 
@@ -339,6 +360,9 @@ static void LookupHLSResolutions(NSURL* url, BOOL hasMP4,
                     if (isGIF)
                         [items addObject:makeGIFItem(url, videoDurationMs)];
                 }
+                // GIFs are also delivered as MP4, but have no audio track.
+                if (!isGIF && mp4URLs.count > 0)
+                    [items addObject:makeAudioItem(bestMP4URL(media), videoDurationMs)];
                 for (NSString* resolution in hlsResolutions) {
                     if ([offered containsObject:resolution])
                         continue;
