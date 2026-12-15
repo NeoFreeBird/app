@@ -1,4 +1,5 @@
 #import "Fonts.h"
+#import "FontImport.h"
 
 // MARK: - Change font
 
@@ -14,89 +15,74 @@
 }
 %new
 - (void)customFontsHandler {
-    if ([[NSFileManager defaultManager]
-            fileExistsAtPath:@"/var/mobile/Library/Fonts/AddedFontCache.plist"]) {
-        NSAttributedString* AttString = [[NSAttributedString alloc]
-            initWithString:[[BHTBundle sharedBundle] localizedStringForKey:@"CUSTOM_FONTS_MENU_TITLE"]
-                attributes:@{
-                    NSFontAttributeName: [BHTManager menuTitleFont],
-                    NSForegroundColorAttributeName: UIColor.labelColor
-                }];
-        TFNActiveTextItem* title =
-            [[%c(TFNActiveTextItem) alloc] initWithTextModel:[[%c(TFNAttributedTextModel) alloc]
-                                                                     initWithAttributedString:AttString]
-                                                    activeRanges:nil];
+    NSAttributedString* AttString = [[NSAttributedString alloc]
+        initWithString:[[BHTBundle sharedBundle] localizedStringForKey:@"CUSTOM_FONTS_MENU_TITLE"]
+            attributes:@{
+                NSFontAttributeName: [BHTManager menuTitleFont],
+                NSForegroundColorAttributeName: UIColor.labelColor
+            }];
+    TFNActiveTextItem* title =
+        [[%c(TFNActiveTextItem) alloc] initWithTextModel:[[%c(TFNAttributedTextModel) alloc]
+                                                                 initWithAttributedString:AttString]
+                                                activeRanges:nil];
 
-        NSMutableArray* actions = [[NSMutableArray alloc] init];
-        [actions addObject:title];
+    // Hands a font to the settings page: the regular picker stores the family,
+    // the bold picker (includeFaces) the exact face.
+    void (^useFont)(NSString*) = ^(NSString* fontName) {
+        NSString* attribute = self.configuration.includeFaces ? UIFontDescriptorNameAttribute
+                                                              : UIFontDescriptorFamilyAttribute;
+        if (!self.configuration.includeFaces) {
+            // The regular picker stores a family, but fonts are listed by face name.
+            UIFont* face = [UIFont fontWithName:fontName size:12];
+            if (face.familyName.length > 0) fontName = face.familyName;
+        }
+        [self setSelectedFontDescriptor:[UIFontDescriptor
+                                            fontDescriptorWithFontAttributes:@{attribute: fontName}]];
+        [self.delegate fontPickerViewControllerDidPickFont:self];
+    };
 
-        NSDictionary* plistDictionary = [NSPropertyListSerialization
-            propertyListWithData:
-                [NSData dataWithContentsOfURL:
-                            [NSURL fileURLWithPath:@"/var/mobile/Library/Fonts/AddedFontCache.plist"]]
-                         options:NSPropertyListImmutable
-                          format:NULL
-                           error:nil];
-        [plistDictionary enumerateKeysAndObjectsUsingBlock:^(id _Nonnull key, id _Nonnull obj,
-                                                             BOOL* _Nonnull stop) {
-            @try {
-                NSString* fontName = ((NSArray*)[obj valueForKey:@"psNames"]).firstObject;
-                TFNActionItem* fontAction = [%c(TFNActionItem)
-                    actionItemWithTitle:fontName
-                                 action:^{
-                                     if (self.configuration.includeFaces) {
-                                         [self setSelectedFontDescriptor:[UIFontDescriptor
-                                                                             fontDescriptorWithFontAttributes:@{
-                                                                                 UIFontDescriptorNameAttribute:
-                                                                                     fontName
-                                                                             }]];
-                                     } else {
-                                         [self setSelectedFontDescriptor:[UIFontDescriptor
-                                                                             fontDescriptorWithFontAttributes:@{
-                                                                                 UIFontDescriptorFamilyAttribute:
-                                                                                     fontName
-                                                                             }]];
-                                     }
-                                     [self.delegate fontPickerViewControllerDidPickFont:self];
-                                 }];
-                [actions addObject:fontAction];
-            } @catch (NSException* exception) {
-                NSLog(@"Unable to find installed fonts /n reason: %@", exception.reason);
-            }
-        }];
+    NSMutableArray* actions = [[NSMutableArray alloc] init];
+    [actions addObject:title];
 
-        TFNMenuSheetViewController* alert = [[%c(TFNMenuSheetViewController) alloc]
-            initWithActionItems:[NSArray arrayWithArray:actions]];
-        [alert tfnPresentedCustomPresentFromViewController:self animated:YES completion:nil];
-    } else {
-        UIAlertController* errAlert = [UIAlertController
-            alertControllerWithTitle:@"BHTwitter"
-                             message:[[BHTBundle sharedBundle]
-                                         localizedStringForKey:@"CUSTOM_FONTS_TUT_ALERT_MESSAGE"]
-                      preferredStyle:UIAlertControllerStyleAlert];
+    [actions addObject:[%c(TFNActionItem)
+                           actionItemWithTitle:[[BHTBundle sharedBundle]
+                                                   localizedStringForKey:@"FONT_IMPORT_ACTION_TITLE"]
+                                        action:^{
+                                            BHTPresentFontImport(self, useFont);
+                                        }]];
 
-        [errAlert
-            addAction:
-                [UIAlertAction
-                    actionWithTitle:[[BHTBundle sharedBundle]
-                                        localizedStringForKey:@"INSTALL_IFONT_BUTTON_TITLE"]
-                              style:UIAlertActionStyleDefault
-                            handler:^(UIAlertAction* _Nonnull action) {
-                                [[UIApplication sharedApplication]
-                                              openURL:[NSURL
-                                                          URLWithString:
-                                                              @"https://apps.apple.com/sa/app/"
-                                                              @"ifont-find-install-any-font/id1173222289"]
-                                              options:@{}
-                                    completionHandler:nil];
-                            }]];
-        [errAlert addAction:[UIAlertAction
-                                actionWithTitle:[[BHTBundle sharedBundle]
-                                                    localizedTwitterStringForKey:@"OK_ACTION_LABEL"]
-                                          style:UIAlertActionStyleCancel
-                                        handler:nil]];
-        [self presentViewController:errAlert animated:true completion:nil];
+    for (NSDictionary* importedFont in BHTImportedFonts()) {
+        NSString* postScriptName = importedFont[@"name"];
+        [actions addObject:[%c(TFNActionItem) actionItemWithTitle:importedFont[@"display"]
+                                                               action:^{
+                                                                   useFont(postScriptName);
+                                                               }]];
     }
+
+    // Fonts installed through the system cache (jailbroken devices only).
+    NSData* cacheData = [NSData dataWithContentsOfURL:[NSURL fileURLWithPath:@"/var/mobile/Library/Fonts/AddedFontCache.plist"]];
+    NSDictionary* plistDictionary =
+        cacheData ? [NSPropertyListSerialization propertyListWithData:cacheData
+                                                              options:NSPropertyListImmutable
+                                                               format:NULL
+                                                                error:nil]
+                  : nil;
+    [plistDictionary enumerateKeysAndObjectsUsingBlock:^(id _Nonnull key, id _Nonnull obj,
+                                                         BOOL* _Nonnull stop) {
+        @try {
+            NSString* fontName = ((NSArray*)[obj valueForKey:@"psNames"]).firstObject;
+            [actions addObject:[%c(TFNActionItem) actionItemWithTitle:fontName
+                                                                   action:^{
+                                                                       useFont(fontName);
+                                                                   }]];
+        } @catch (NSException* exception) {
+            NSLog(@"Unable to find installed fonts /n reason: %@", exception.reason);
+        }
+    }];
+
+    TFNMenuSheetViewController* alert = [[%c(TFNMenuSheetViewController) alloc]
+        initWithActionItems:[NSArray arrayWithArray:actions]];
+    [alert tfnPresentedCustomPresentFromViewController:self animated:YES completion:nil];
 }
 %end
 
