@@ -17,7 +17,11 @@
 "NO_TAB_BAR_HIDING_DETAIL" = "Navigationsleiste beim Scrollen nicht ausblenden.";
 "DISABLE_RTL_TITLE" = "Links-nach-rechts-Layout verwenden";
 "DISABLE_RTL_DETAIL" = "Erzwingt ein Links-nach-Rechts-Layout, selbst für Sprachen, die von rechts nach links gelesen werden.";
+"NO_FOCUS_LOST_TITLE" = "Fokus nicht verlieren";
+"NO_FOCUS_LOST_DETAIL" = "Verhindert, dass Twitter erkennt, wenn du zu einer anderen App wechselst – so verlierst du deine Position im Thread nicht.";
 "SHOW_SCROLL_INDICATOR_TITLE" = "Scrollleiste immer anzeigen";
+"IPAD_SPLIT_VIEW_TITLE" = "iPad Split View aktivieren";
+"IPAD_SPLIT_VIEW_DETAIL" = "Ermöglicht die Nutzung von Twitter in Split View auf dem iPad (und dem iPhone Duo). So kannst du auf einer Seite einen Tweet und auf der anderen deine Timeline geöffnet haben.";
 
 /* appearance */
 
@@ -30,6 +34,8 @@
 "TAB_BAR_THEMING_DETAIL" = "Wendet deine Akzentfarbe auf das gewählte Navigationselement an.";
 "RESTORE_TAB_LABELS_TITLE" = "Navigationsbeschriftungen";
 "RESTORE_TAB_LABELS_DETAIL" = "Zeigt Beschriftungen unter Symbolen wie im alten Twitter an.";
+"ENABLE_DIM_THEME_TITLE" = "Gedimmtes Design aktivieren";
+"ENABLE_DIM_THEME_DETAIL" = "Verwendet im Dunkelmodus das entfernte gedimmte Design von Twitter statt des schwarzen Designs.";
 "CUSTOM_FONTS_TITLE" = "Benutzerdefinierte Schriftarten";
 "CUSTOM_FONTS_DETAIL" = "Wähle eine benutzerdefinierte Schriftart für Twitter.";
 "REGULAR_FONTS_PICKER_OPTION_TITLE" = "Eine Schriftart wählen";
@@ -44,9 +50,35 @@
 "HIDE_WHO_TO_FOLLOW_DETAIL" = "Folge-Empfehlungen entfernen.";
 "HIDE_TIMELINE_PROMPTS_TITLE" = "Keine Timeline-Hinweise";
 "HIDE_TIMELINE_PROMPTS_DETAIL" = "Banner wie „Kontakte hinzufügen“ entfernen.";
+"DEFAULT_FOLLOWING_TITLE" = "Standardmäßig „Folge ich“";
+"DEFAULT_FOLLOWING_DETAIL" = "Öffnet die App immer mit „Folge ich“ statt mit „Für dich“.";
+"HIDE_VIDEOS_FOR_YOU_TITLE" = "„Videos für dich“ ausblenden";
+"HIDE_VIDEOS_FOR_YOU_DETAIL" = "Blendet das Modul „Videos für dich“ in deiner Timeline aus.";
 "HIDE_SPACES_TITLE" = "Spaces-Leiste ausblenden";
 "HIDE_CUSTOM_TIMELINES_TITLE" = "Benutzerdefinierte Timelines ausblenden";
 "HIDE_CUSTOM_TIMELINES_DETAIL" = "Entfernt die Hinzufügen-Schaltfläche aus den Timeline-Tabs der Startseite.";
+"SHOW_QUOTE_NUMBERS_TITLE" = "Anzahl der Zitate anzeigen";
+"SHOW_QUOTE_NUMBERS_DETAIL" = "Zeigt, wie oft ein Tweet zitiert und retweetet wurde.";
+"SHOW_UNROUNDED_QUOTE_NUMBERS_TITLE" = "Ungerundete Zitatanzahl anzeigen";
+"SHOW_UNROUNDED_QUOTE_NUMBERS_DETAIL" = "Zeigt die genaue Anzahl an Zitaten und Retweets eines Tweets. Kann zu Darstellungsproblemen führen.";
+"HIDE_BLOCKED_RETWEETS_TITLE" = "Blockierte Retweets ausblenden";
+"HIDE_BLOCKED_RETWEETS_DETAIL" = "Blendet Retweets von Accounts aus, die dich blockiert haben.";
+"HIDE_TWEET_BUTTON_TITLE" = "Tweet-Button ausblenden";
+"HIDE_TWEET_BUTTON_DETAIL" = "Entfernt den Tweet-Button aus der Navigationsleiste.";
+"HIDE_RETWEETS_TITLE" = "Retweets ausblenden";
+"HIDE_RETWEETS_DETAIL" = "Blendet Retweets in deiner Timeline aus.";
+"HIDE_AI_TWEETS_TITLE" = "KI-Tweets ausblenden";
+"HIDE_AI_TWEETS_DETAIL" = "Blendet Tweets in deiner Timeline aus, die als „Mit KI erstellt“ markiert sind.";
+"HIDE_PAID_TWEETS_TITLE" = "Bezahlte Tweets ausblenden";
+"HIDE_PAID_TWEETS_DETAIL" = "Blendet Tweets in deiner Timeline aus, die als „Bezahlte Partnerschaft“ markiert sind.";
+"HIDE_QUOTE_TWEETS_TITLE" = "Zitierte Tweets ausblenden";
+"HIDE_QUOTE_TWEETS_DETAIL" = "Blendet Zitat-Tweets in deiner Timeline aus.";
+"HIDE_VERIFIED_TWEETS_TITLE" = "Verifizierte Tweets ausblenden";
+"HIDE_VERIFIED_TWEETS_DETAIL" = "Blendet Tweets verifizierter Accounts in deiner Timeline und in Antworten aus – außer der Verfasser hat im selben Thread darauf geantwortet oder du folgst dem Account.";
+"HIDE_VIDEO_HISTORY_TITLE" = "Tab „Videos“ im Verlauf ausblenden";
+"HIDE_VIDEO_HISTORY_DETAIL" = "Entfernt nach einem Neustart der App den Tab „Videos“ aus dem Verlauf.";
+"HIDE_ARTICLE_HISTORY_TITLE" = "Tab „Artikel“ im Verlauf ausblenden";
+"HIDE_ARTICLE_HISTORY_DETAIL" = "Entfernt nach einem Neustart der App den Tab „Artikel“ aus dem Verlauf.";
 "RESTORE_REFRESH_SOUNDS_TITLE" = "Töne beim Aktualisieren";
 
 /* grok */
@@ -66,6 +98,10 @@
 "MODERN_SETTINGS_MEDIA_SUBTITLE" = "Videos herunterladen, Zeitstempel aktivieren u. v. m.";
 "DOWNLOAD_VIDEOS_TITLE" = "Medien herunterladen";
 "DOWNLOAD_VIDEOS_DETAIL" = "Speichere Videos oder GIFs direkt aus Tweets.";
+"DOWNLOAD_HIGHEST_QUALITY_TITLE" = "Immer in höchster Qualität laden";
+"DOWNLOAD_HIGHEST_QUALITY_DETAIL" = "Überspringt die Qualitätsauswahl und speichert direkt die beste MP4.";
+"DOWNLOAD_ALL_VIDEOS_TITLE" = "Alle Videos herunterladen";
+"DOWNLOAD_ALL_VIDEOS_DETAIL" = "Fügt eine Option hinzu, um alle Videos eines Tweets herunterzuladen.";
 "DIRECT_SAVE_TITLE" = "In „Fotos“ speichern";
 "DIRECT_SAVE_DETAIL" = "Gespeicherte Videos werden direkt in deiner Fotos-App abgelegt.";
 "DISABLE_VIDEO_CAPTIONS_TITLE" = "Keine Videountertitel";
@@ -74,7 +110,13 @@
 "FORCE_TWEET_FULL_FRAME_TITLE" = "Große Bilder";
 "RESTORE_VIDEO_TIMESTAMP_TITLE" = "Video-Zeitstempel";
 "RESTORE_VIDEO_TIMESTAMP_DETAIL" = "Zeigt Zeitstempel im Vollbild-Videoplayer an.";
+"DISABLE_DOUBLE_TAP_LIKE_TITLE" = "Doppeltippen zum Liken deaktivieren";
+"DISABLE_DOUBLE_TAP_LIKE_DETAIL" = "Verhindert, dass ein Video durch Doppeltippen geliked wird.";
 "DISABLE_IMMERSIVE_SCROLL_TITLE" = "Kein Video-Feed-Scrollen";
+"DISABLE_VIDEO_DOCKING_TITLE" = "Kein Video-Andocken";
+"DISABLE_VIDEO_DOCKING_DETAIL" = "Verhindert, dass der Bild-in-Bild-Button erscheint, wenn du Videos herausziehst.";
+"TAP_TO_PAUSE_TITLE" = "Tippen zum Pausieren";
+"TAP_TO_PAUSE_DETAIL" = "Tippe mit 2 Fingern auf ein Video, um es zu pausieren, statt den Pause-Button zu benutzen.";
 
 /* profiles */
 
@@ -84,6 +126,8 @@
 "FOLLOW_CONFIRM_DETAIL" = "Vor dem Folgen nachfragen.";
 "COPY_PROFILE_INFO_TITLE" = "Profildetails kopieren";
 "COPY_PROFILE_INFO_DETAIL" = "Benutzernamen, Bios und mehr mit einem Tipp kopieren.";
+"FAST_BLOCK_TITLE" = "Schnell blockieren/stummschalten";
+"FAST_BLOCK_DETAIL" = "Accounts ohne Bestätigungsdialog blockieren oder stummschalten.";
 "DISABLE_ARTICLES_TITLE" = "Kein Artikel-Tab";
 "DISABLE_ARTICLES_DETAIL" = "Blendet den Artikel-Tab in Profilen aus.";
 "DISABLE_HIGHLIGHTS_TITLE" = "Kein Highlights-Tab";
@@ -92,10 +136,25 @@
 "HIDE_BLUE_VERIFIED_DETAIL" = "Bezahltes Verifizierungsabzeichen bei Tweets ausblenden. Dies gilt nicht für Marken- oder Regierungskonten.";
 "HIDE_FOLLOW_BUTTON_TITLE" = "Keine Folgen-Schaltfläche bei Tweets";
 "HIDE_FOLLOW_BUTTON_DETAIL" = "Blendet die Folgen-Schaltfläche in Tweets aus.";
+"HIDE_MESSAGE_BUTTON_TITLE" = "Kein Nachrichten-Button bei Tweets";
+"HIDE_MESSAGE_BUTTON_DETAIL" = "Blendet den Nachrichten-Button bei Tweets aus.";
+"SHOW_UNROUNDED_COUNTS_TITLE" = "Ungerundete Zahlen anzeigen";
+"SHOW_UNROUNDED_COUNTS_DETAIL" = "Zeigt die genaue Anzahl an Followern, gefolgten Accounts und Tweets, statt sie auf Tausend oder Millionen zu runden.";
 "RESTORE_FOLLOW_BUTTON_TITLE" = "Keine Abonnieren-Schaltfläche";
 "RESTORE_FOLLOW_BUTTON_DETAIL" = "Blendet die Abonnieren-Schaltfläche in Tweets und Profilen aus.";
 "SQUARE_AVATARS_TITLE" = "Quadratische Profilbilder";
 "SQUARE_AVATARS_DETAIL" = "Zeigt für alle Nutzer quadratische Profilbilder wie bei Marken im alten Twitter.";
+
+/* chat */
+
+"MODERN_SETTINGS_CHAT_TITLE" = "Chat";
+"MODERN_SETTINGS_CHAT_SUBTITLE" = "Füge der XChat-Oberfläche neue Funktionen hinzu.";
+"HIDE_TYPING_INDICATOR_TITLE" = "Tippanzeige ausblenden";
+"HIDE_TYPING_INDICATOR_DETAIL" = "Sendet anderen in Chats nicht mehr die Anzeige „schreibt …“.";
+"DOWNLOAD_VOICE_MESSAGES_TITLE" = "Sprachnachrichten herunterladen";
+"DOWNLOAD_VOICE_MESSAGES_DETAIL" = "Speichere Sprachnachrichten nach dem Abspielen auf deinem Gerät (halte eine Audionachricht mit 2 Fingern gedrückt, um sie herunterzuladen).";
+"BLOCK_SCREENSHOT_DETECTION_TITLE" = "Screenshot-Erkennung blockieren";
+"BLOCK_SCREENSHOT_DETECTION_DETAIL" = "Ermöglicht Screenshots von „sicheren“ Chats, ohne blockiert zu werden.";
 
 /* tweets */
 
@@ -114,11 +173,31 @@
 "HIDE_BOOKMARK_BUTTON_DETAIL" = "Entferne den Lesezeichen-Button aus Tweets.";
 "HIDE_DOWNVOTE_BUTTON_TITLE" = "Downvotes ausblenden";
 "HIDE_DOWNVOTE_BUTTON_DETAIL" = "Entferne den Downvote-Button aus Tweets.";
+"HIDE_MADE_ON_X_TITLE" = "„Made on X“ ausblenden";
+"HIDE_MADE_ON_X_DETAIL" = "Entfernt die Beschriftung „Made on X“ von Tweets.";
+"USE_TENOR_GIFS_TITLE" = "Tenor-GIFs verwenden";
+"USE_TENOR_GIFS_DETAIL" = "Verwendet Tenor-GIFs statt der GIFs von Twitter (GIPHY). Tenor bietet mehr Auswahl.";
+"DISABLE_MEDIA_CAROUSEL_TITLE" = "Medienkarussell deaktivieren";
+"DISABLE_MEDIA_CAROUSEL_DETAIL" = "Stellt die alte Darstellung für mehrere Medienanhänge wieder her.";
+"HIDE_MEDIA_PREVIEWS_TITLE" = "Medienvorschauen ausblenden";
+"HIDE_MEDIA_PREVIEWS_DETAIL" = "Blendet Fotos, Videos und GIFs in Timelines aus. (Datensparmodus)";
 "DISABLE_SENSITIVE_TWEET_WARNINGS_TITLE" = "Keine Warnungen wegen sensibler Inhalte";
+"SHOW_POLL_RESULTS_TITLE" = "Umfrageergebnisse vor dem Abstimmen anzeigen";
+"SHOW_POLL_RESULTS_DETAIL" = "Hängt die Ergebnisse vor deiner Abstimmung an die Antwortoptionen an, damit du siehst, wie andere abgestimmt haben.";
+"SHOW_ACCOUNT_LOCATION_TITLE" = "Account-Standort anzeigen";
+"SHOW_ACCOUNT_LOCATION_DETAIL" = "Zeigt im Tweet-Footer den Standort des Accounts an, der den Tweet gepostet hat.";
+"UPLOAD_FULL_HD_VIDEOS_TITLE" = "Videos in Full HD hochladen";
+"UPLOAD_FULL_HD_VIDEOS_DETAIL" = "Schaltet das Hochladen von Videos in 1080p frei.";
+"CUSTOM_SEND_SOUND_TITLE" = "Sendeton importieren";
+"CUSTOM_SEND_SOUND_DEFAULT" = "Kein eigener Ton ausgewählt";
+"CUSTOM_REFRESH_PULL_SOUND_TITLE" = "Ton beim Herunterziehen importieren";
+"CUSTOM_REFRESH_POP_SOUND_TITLE" = "Pop-Ton beim Aktualisieren importieren";
 "BYPASS_AGE_VERIFICATION_TITLE" = "Altersverifizierung umgehen";
 "BYPASS_AGE_VERIFICATION_DETAIL" = "Überspringt die Altersverifizierung für sensible Inhalte.";
 "REPLY_SORTING_TITLE" = "Keine Antwortsortierung";
 "REPLY_SORTING_DETAIL" = "Deaktiviert die Sortierung von Antworten in Tweet-Unterhaltungen.";
+"DEFAULT_REPLY_SORTING_TITLE" = "Standard-Sortierung für Antworten";
+"DEFAULT_REPLY_SORTING_DETAIL" = "Wähle die Standard-Sortierung der Antworten für alle Tweets.";
 "RESTORE_REPLY_CONTEXT_TITLE" = "Antwortkontext wiederherstellen";
 "RESTORE_REPLY_CONTEXT_DETAIL" = "Zeigt unter dem Tweet an, auf wen geantwortet wurde.";
 
@@ -143,18 +222,30 @@
 "REFRESH_PILL_LABEL_DETAIL" = "Fügt der Aktualisierungspille wieder die Beschriftung hinzu, wenn jemand tweetet.";
 "COLOR_TWITTER_ICON_IN_TOP_BAR_TITLE" = "Twitter-Symbol einfärben";
 "COLOR_TWITTER_ICON_IN_TOP_BAR_DETAIL" = "Wendet die Akzentfarbe auf das Twitter-Symbol in der oberen Leiste an.";
+"BLUE_LAUNCH_SCREEN_TITLE" = "Blauen Startbildschirm wiederherstellen";
+"BLUE_LAUNCH_SCREEN_DETAIL" = "Stellt den ursprünglichen blauen Startbildschirm wieder her.";
 
 /* presets */
 
 "MODERN_SETTINGS_PRESETS_TITLE" = "Voreinstellungen";
 "MODERN_SETTINGS_PRESETS_SUBTITLE" = "Wende vorkonfigurierte Einstellungen an oder exportiere und importiere deine eigenen.";
+"SETTINGS_EXPORT_TITLE" = "Einstellungen exportieren";
+"SETTINGS_IMPORT_TITLE" = "Einstellungen importieren";
+"SETTINGS_RESET_TITLE" = "Einstellungen zurücksetzen";
 
 /* experimental */
 
 "MODERN_SETTINGS_EXPERIMENTAL_TITLE" = "Lab";
 "MODERN_SETTINGS_EXPERIMENTAL_SUBTITLE" = "Teste experimentelle Funktionen.";
+"WIDE_TIMELINE_MARGINS_TITLE" = "Breite Timeline-Ränder";
+"WIDE_TIMELINE_MARGINS_DETAIL" = "Fügt auf dem aufgeklappten iPhone Duo links und rechts von Tweets Platz hinzu. Schalte die Option aus, um die volle Breite zu nutzen. Erfordert einen Neustart.";
+"WIDE_TIMELINE_MARGINS_RESTART_ALERT_MESSAGE" = "Starte die App neu, damit die Einstellung für die Timeline-Ränder wirksam wird.";
 "REPLY_IN_WEBVIEW_TITLE" = "In Webansicht antworten";
 "REPLY_IN_WEBVIEW_DETAIL" = "Öffnet das Antwortfeld in einer Webansicht, um Attestation zu umgehen.";
+"LIQUID_GLASS_TITLE" = "Liquid Glass aktivieren";
+"LIQUID_GLASS_DETAIL" = "Aktiviert die neue Liquid-Glass-Oberfläche von X. Dieses Redesign ist experimentell und kann Probleme verursachen.";
+"VERTICAL_TAB_RAIL_TITLE" = "Vertikale Navigationsleiste";
+"VERTICAL_TAB_RAIL_DETAIL" = "Verschiebt die Navigationsleiste und den Tweet-Button in die vertikale Leiste am Bildschirmrand. Erfordert X 12.46 oder neuer.";
 
 /* web */
 
@@ -165,6 +256,10 @@
 "ALWAYS_OPEN_SAFARI_DETAIL" = "Links in Safari oder deinem Standardbrowser öffnen.";
 "NEW_INAPP_WEBVIEW_TITLE" = "Verbesserter In-App-Browser (Beta)";
 "NEW_INAPP_WEBVIEW_DETAIL" = "Verwende Twitters neuen In-App-Browser zum Öffnen von Links.";
+"BLOCK_LINK_TRACKING_TITLE" = "Link-Tracking blockieren";
+"BLOCK_LINK_TRACKING_DETAIL" = "Öffnet Links direkt statt über t.co – ohne t.co-Anfragen im Hintergrund und ohne Werbe-Klick-IDs. Die Warnungen von Twitter vor unsicheren Links werden dann nicht angezeigt.";
+"STRIP_TRACKING_PARAMS_TITLE" = "Tracking-Parameter entfernen";
+"STRIP_TRACKING_PARAMS_DETAIL" = "Entfernt utm_- und andere Tracking-Parameter aus Links, die du öffnest.";
 
 /* debug */
 
@@ -178,11 +273,26 @@
 "NFB_SETTINGS_TITLE" = "NeoFreeBird";
 "NFB_SETTINGS_DETAIL" = "Passe dein Twitter-Erlebnis an. Verstecke Werbung, aktiviere Blue-Funktionen und mehr.";
 "CONFIRM_ALERT_MESSAGE" = "Bist du dir sicher, dass du das tun wolltest?";
+"YES_ACTION_LABEL" = "Ja";
+"NO_ACTION_LABEL" = "Nein";
+"CANCEL_ACTION_LABEL" = "Abbrechen";
+"CONTINUE_ACTION_LABEL" = "Weiter";
+"DONE" = "Fertig";
+"SAVE" = "Speichern";
+"SAVE_ACTION_LABEL" = "Speichern";
+"OK_ACTION_LABEL" = "OK";
 "COOL_KIDS_SECTION_HEADER_TITLE" = "Coole Kinder";
 "SPECIAL_THANKS_SECTION_HEADER_TITLE" = "Besonderer Dank";
+"TRANSLATOR_PAGE_SECTION_HEADER_TITLE" = "Übersetzer";
 "FOLLOW_OFFICIAL_PAGE_SECTION_HEADER_TITLE" = "NeoFreeBird folgen";
+"POST_INTERACTIONS_COUNTS_TITLE" = "Zitate: %@  Retweets: %@";
+"POST_INTERACTIONS_UNROUNDED_COUNTS_TITLE" = "Zitate: %lld  Retweets: %lld";
 "RESTORE_TWEET_LABELS_TITLE" = "Tweet-Quellenbeschriftungen anzeigen";
 "RESTORE_TWEET_LABELS_DETAIL" = "Zeigt, mit welchem Client der Tweet erstellt wurde.";
+"LIQUID_GLASS_RESTART_ALERT_TITLE" = "Neustart erforderlich";
+"LIQUID_GLASS_RESTART_ALERT_MESSAGE" = "Das Liquid-Glass-Redesign wird erst nach einem Neustart wirksam.";
+"VERTICAL_TAB_RAIL_RESTART_ALERT_MESSAGE" = "Die vertikale Navigationsleiste wird erst nach einem Neustart wirksam.";
+"LIQUID_GLASS_RESTART_ALERT_RESTART_BUTTON" = "Neu starten";
 "DEVELOPER_SECTION_HEADER_TITLE" = "Entwickler";
 "CUSTOM_FONTS_NAVIGATION_BUTTON_TITLE" = "Benutzerdefinierte Schriftarten";
 "CUSTOM_FONTS_MENU_TITLE" = "\nSchriftart auswählen";
@@ -191,20 +301,31 @@
 "FETCHING_PROGRESS_TITLE" = "Einen Moment...";
 "DOWNLOAD_AS_GIF_OPTION_TITLE" = "Als GIF herunterladen";
 "DOWNLOAD_AS_MP4_OPTION_TITLE" = "Als MP4 herunterladen";
+"DOWNLOAD_ALL_VIDEOS_OPTION_TITLE" = "Alle Videos herunterladen";
+"APP_ICON_SETTINGS_MAC_ALERT_TITLE" = "Symbol konnte nicht geändert werden";
+"APP_ICON_SETTINGS_MAC_ALERT_MESSAGE" = "Unter macOS lassen sich App-Symbole nicht ändern – das ist eine Einschränkung von Apple.";
 "COPY_PROFILE_INFO_MENU_OPTION_1" = "Bio kopieren";
 "COPY_PROFILE_INFO_MENU_OPTION_2" = "Benutzernamen kopieren";
 "COPY_PROFILE_INFO_MENU_OPTION_3" = "Vollen Benutzernamen kopieren";
 "COPY_PROFILE_INFO_MENU_OPTION_4" = "Bio-Link kopieren";
 "COPY_PROFILE_INFO_MENU_OPTION_5" = "Ort kopieren";
+"COPY_PROFILE_INFO_MENU_OPTION_6" = "Profil-URL kopieren";
+"COPY_PROFILE_INFO_MENU_OPTION_7" = "Nutzer-ID kopieren";
+"COPY_PROFILE_INFO_MENU_OPTION_8" = "Beitrittsdatum kopieren";
 "THEME_SETTINGS_NAVIGATION_TITLE" = "Theme";
 "THEME_SETTINGS_NAVIGATION_DETAIL" = "Wähle eine Themenfarbe, die nur du sehen kannst.";
 "CUSTOM_TAB_BAR_SETTINGS_NAVIGATION_TITLE" = "Benutzerdefinierte Navigation";
+"CUSTOM_TAB_BAR_UNAVAILABLE_MESSAGE" = "Das Anpassen der Navigationsleiste ist in dieser App-Version nicht verfügbar.";
 "CUSTOM_TAB_BAR_GRID_DETAIL" = "Tap a destination to add or remove it. Drag the bar below to reorder.";
 "CUSTOM_TAB_BAR_RESET_MESSAGE" = "Möchtest du die Navigationsleiste wirklich auf Standard zurücksetzen?";
 "REFRESH_PILL_TEXT" = "Post gesendet";
+"HIDE_QUICK_COMPOSE_TITLE" = "Schnell-Tweet ausblenden";
+"HIDE_QUICK_COMPOSE_DETAIL" = "Entfernt den Schnell-Tweet-Button aus der Navigationsleiste (nur bei Liquid Glass).";
 "MODERN_SETTINGS_PLACEHOLDER_TEXT" = "Hier gibt es noch nichts zu sehen.";
 "MODERN_SETTINGS_PLACEHOLDER_DETAIL_TEXT" = "Dieser Bereich kommt bald. Freu dich auf weitere NeoFreeBird-Funktionen!";
 "SOURCE_UNAVAILABLE" = "Quelle nicht verfügbar";
+"LOCATION_UNAVAILABLE" = "Standort nicht verfügbar";
+"CONTRIBUTOR_PAGE_SECTION_HEADER_TITLE" = "Mitwirkende";
 "PADLOCK_LOCKED_LABEL" = "Locked";
 "UNKNOWN_SOURCE" = "Unknown Source";
 "DOWNLOAD_VIDEO_NUMBER_TITLE" = "Video %lu";
@@ -216,6 +337,16 @@
 "LEGACY_LOGIN_VERIFYING_STATUS" = "Verifying…";
 "LEGACY_LOGIN_SIGNING_IN_STATUS" = "Signing in…";
 "LEGACY_LOGIN_UNAVAILABLE_TITLE" = "Unavailable";
+"PHONE_OR_EMAIL_OR_USERNAME_LABEL" = "Telefon, E-Mail oder Nutzername";
+"PASSWORD_LABEL" = "Passwort";
+"LOG_IN_ACTION_LABEL" = "Anmelden";
+"LOG_IN_TITLE" = "Anmelden";
+"WEB_LOGIN_RETRY" = "Dein Konto konnte nicht hinzugefügt werden. Neuer Versuch …";
+"WEB_LOGIN_FINISH_ACTION" = "Anmeldung abschließen";
+"WEB_LOGIN_NOT_READY_TITLE" = "Anmeldung konnte nicht abgeschlossen werden";
+"WEB_LOGIN_SESSION_NOT_READY_MESSAGE" = "Deine Anmeldesitzung ist noch nicht bereit. Schließe die Anmeldung auf dieser Seite ab und tippe dann erneut auf „Anmeldung abschließen“.";
+"WEB_LOGIN_ACCOUNT_NOT_READY_MESSAGE" = "Du bist angemeldet, aber deine Kontodaten sind noch nicht bereit. Öffne in diesem Fenster deine Home-Timeline, warte, bis sie geladen ist, und tippe dann erneut auf „Anmeldung abschließen“.";
+"WEB_LOGIN_HANDOFF_FAILED_MESSAGE" = "Deine Anmeldesitzung wurde gefunden, aber die App konnte dein Konto nicht hinzufügen. Tippe auf „Anmeldung abschließen“, um es erneut zu versuchen.";
 "LEGACY_LOGIN_CLASSES_MISSING_MESSAGE" = "Login classes missing.";
 "LEGACY_LOGIN_BUILD_COMMAND_FAILED_MESSAGE" = "Could not build command.";
 "LEGACY_LOGIN_CRASH_AVOIDED_TITLE" = "Crash avoided";
@@ -230,3 +361,47 @@
 "LEGACY_LOGIN_RATE_LIMITED_TITLE" = "Likely rate limited (243)";
 "LEGACY_LOGIN_RATE_LIMITED_MESSAGE" = "Too many attempts. Wait a while or switch network/VPN, then try again.\n\nDetails:\n%@";
 "LEGACY_LOGIN_UNKNOWN_ERROR" = "Unknown error";
+"DOWNLOAD_ACTIVITY_VIEW_LABEL" = "Medien herunterladen";
+"DOWNLOAD_LIVE_ACTIVITY_DOWNLOADING" = "Wird heruntergeladen";
+"SUBSCRIPTION_APP_ICON_SETTINGS_TITLE" = "App-Symbol ändern";
+"SUBSCRIPTION_APP_ICON_SETTINGS_DETAIL" = "Wähle ein eigenes App-Symbol für den Home-Bildschirm deines Geräts. Du kannst es jederzeit ändern.";
+"SUBSCRIPTION_TAB_CUSTOMIZATION_RESTORE_BUTTON_TITLE" = "Auf Standard zurücksetzen";
+"Restore to default" = "Auf Standard zurücksetzen";
+"SUBSCRIPTION_UNDO_SEND_DURATION_TITLE" = "Dauer für Rücknahme";
+"SUBSCRIPTION_UNDO_SEND_DURATION_DETAIL" = "Wähle, wie lange der Rückgängig-Button nach dem Senden eines Tweets sichtbar bleibt.";
+"SETTINGS_RESET_CONFIRM_TITLE" = "Alle Einstellungen zurücksetzen?";
+"SETTINGS_RESET_CONFIRM_MESSAGE" = "Dadurch werden alle NeoFreeBird-Einstellungen auf ihre Standardwerte zurückgesetzt.";
+"SETTINGS_RESET_CONFIRM_BUTTON" = "Zurücksetzen";
+"SETTINGS_RESET_SUCCESS_TITLE" = "Einstellungen zurückgesetzt";
+"SETTINGS_RESET_SUCCESS_MESSAGE" = "Alle Einstellungen wurden zurückgesetzt. Starte die App neu, damit alle Änderungen wirksam werden.";
+"CUSTOM_SEND_SOUND_FAILED_TITLE" = "Sendeton konnte nicht importiert werden";
+"CUSTOM_SEND_SOUND_TOO_LONG" = "Der ausgewählte Ton ist zu lang. Er darf höchstens 7 Sekunden dauern.";
+"CUSTOM_REFRESH_SOUND_FAILED_TITLE" = "Import des Aktualisierungstons fehlgeschlagen";
+"CUSTOM_REFRESH_SOUND_TOO_LONG" = "Der gewählte Ton ist zu lang. Er darf höchstens 1,5 Sekunden dauern.";
+"SETTINGS_EXPORT_FAILED_TITLE" = "Export fehlgeschlagen";
+"SETTINGS_EXPORT_WRITE_FAILED" = "Die Einstellungsdatei konnte nicht erstellt werden.";
+"SETTINGS_IMPORT_CONFIRM_TITLE" = "Einstellungen importieren?";
+"SETTINGS_IMPORT_CONFIRM_MESSAGE" = "Deine aktuellen NeoFreeBird-Einstellungen werden durch die aus der gewählten Datei ersetzt.";
+"SETTINGS_IMPORT_CONFIRM_BUTTON" = "Datei auswählen";
+"SETTINGS_IMPORT_FAILED_TITLE" = "Import fehlgeschlagen";
+"SETTINGS_IMPORT_SUCCESS_TITLE" = "Einstellungen importiert";
+"SETTINGS_IMPORT_SUCCESS_MESSAGE" = "%ld Einstellungen wurden übernommen. Starte die App neu, damit alle wirksam werden.";
+"SETTINGS_IMPORT_RESTART_BUTTON" = "Neu starten";
+"SETTINGS_IMPORT_LATER_BUTTON" = "Später";
+"SETTINGS_TRANSFER_UNREADABLE_FILE" = "Diese Datei konnte nicht gelesen werden.";
+"SETTINGS_TRANSFER_MALFORMED_FILE" = "Diese Datei ist kein NeoFreeBird-Einstellungsexport.";
+"SETTINGS_TRANSFER_NO_SETTINGS" = "Diese Datei enthält keine Einstellungen, die diese Version kennt.";
+"Off" = "Aus";
+"Cancel" = "Abbrechen";
+"5 seconds" = "5 Sekunden";
+"10 seconds" = "10 Sekunden";
+"20 seconds" = "20 Sekunden";
+"30 seconds" = "30 Sekunden";
+"60 seconds" = "60 Sekunden";
+"GENERIC_OFF_LABEL" = "Aus";
+"SUBSCRIPTION_UNDO_SEND_DURATION_LABEL" = "%ld Sekunden";
+"GITHUB_DOWNLOAD_WARNING_TITLE" = "Willkommen!";
+"GITHUB_DOWNLOAD_WARNING_MESSAGE" = "Stell sicher, dass du NeoFreeBird von unserem offiziellen GitHub installiert hast. Bei Problemen mit anderen IPAs können wir nicht helfen, und du kannst nicht wissen, ob deine Version frei von Schadcode ist. Wenn du Fragen hast, erstelle bitte ein Issue auf GitHub.";
+"COMPOSITION_COMPLETE_SENDING_TWEET_TOAST_NOTIFICATION_MESSAGE" = "Deine Antwort wurde gesendet!";
+"DM_MESSAGE_ACTION_OPEN_GENERIC_TITLE" = "Tweet öffnen";
+"DISMISS_LABEL" = "Schließen";
