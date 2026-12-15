@@ -1,5 +1,5 @@
-#import <stdatomic.h>
 #import "HomeBars.h"
+#import <stdatomic.h>
 
 static NSString* const kLastSelectedHomeTabKey =
     @"THFHomeTimelineContainerViewController.lastSelectedTimelineTabIdentifier";
