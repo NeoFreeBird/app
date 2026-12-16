@@ -409,8 +409,8 @@
 "DISMISS_LABEL" = "Dispensar";
 
 // Account creation date
-"ACCOUNT_CREATION_DATE_TITLE" = "Mostrar data de criação da conta";
-"ACCOUNT_CREATION_DATE_DETAIL" = "Mostra a data e a hora exatas em que o usuário do perfil visitado criou sua conta.";
+"PROFILE_DATE_STYLE_TITLE" = "Mostrar data de criação da conta";
+"PROFILE_DATE_STYLE_DETAIL" = "Mostra a data e a hora exatas em que o usuário do perfil visitado criou sua conta.";
 "ACCOUNT_CREATION_DATE_FORMAT_TITLE" = "Formato da data";
 "ACCOUNT_CREATION_DATE_TIME_FORMAT_TITLE" = "Formato do horário";
 "ACCOUNT_CREATION_DATE_DMY" = "DD/MM/AAAA";
@@ -418,7 +418,7 @@
 "ACCOUNT_CREATION_DATE_YMD" = "AAAA-MM-DD";
 "ACCOUNT_CREATION_DATE_LONG" = "Por extenso";
 "ACCOUNT_CREATION_DATE_NO_TIME" = "Não exibir horário";
-"ACCOUNT_CREATION_DATE_24H" = "24 horas (14:35)";
-"ACCOUNT_CREATION_DATE_12H" = "12 horas (2:35 PM)";
+"ACCOUNT_CREATION_DATE_24H" = "24 horas";
+"ACCOUNT_CREATION_DATE_12H" = "12 horas";
 "ACCOUNT_CREATION_DATE_COPY_TITLE" = "Copiar data?";
 "ACCOUNT_CREATION_DATE_COPY" = "Copiar";
