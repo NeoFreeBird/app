@@ -409,10 +409,8 @@
 "DISMISS_LABEL" = "Dismiss";
 
 // Account creation date
-"ACCOUNT_CREATION_DATE_TITLE" = "Account creation date";
-"ACCOUNT_CREATION_DATE_SUBTITLE" = "Customize how account creation dates appear on profiles.";
-"ACCOUNT_CREATION_DATE_ENABLED_TITLE" = "Show full creation date";
-"ACCOUNT_CREATION_DATE_ENABLED_DETAIL" = "Show the exact account creation date.";
+"ACCOUNT_CREATION_DATE_TITLE" = "Show account creation date";
+"ACCOUNT_CREATION_DATE_DETAIL" = "Shows the exact date and time the owner of the profile you’re viewing created their account.";
 "ACCOUNT_CREATION_DATE_FORMAT_TITLE" = "Date format";
 "ACCOUNT_CREATION_DATE_TIME_FORMAT_TITLE" = "Time format";
 "ACCOUNT_CREATION_DATE_DMY" = "DD/MM/YYYY";

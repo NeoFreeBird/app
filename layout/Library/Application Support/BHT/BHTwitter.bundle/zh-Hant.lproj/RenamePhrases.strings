@@ -3,3 +3,4 @@ RenameOverrides.strings, not in generic word substitutions. */
 
 "發佈" = "推文";
 "已發佈" = "已推文";
+"這裡還沒有任何內容。" = "這則推文已被刪除。";

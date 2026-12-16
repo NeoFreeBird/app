@@ -1,36 +1,33 @@
 #import "AccountCreationDate.h"
 #import "Core/BHTSettings.h"
 
-NSString* NFBFormatAccountCreationDate(NSDate* date) {
-    if (![date isKindOfClass:[NSDate class]]) return nil;
+NSInteger NFBProfileDateStyle(void) {
+    if (![BHTSettings boolForKey:@"copy_profile_info"]) return 0;
+    NSInteger style = [BHTSettings integerForKey:@"profile_date_style"];
+    return (style > 0 && style <= NFBDateFormats * NFBTimeFormats) ? style : 0;
+}
 
+NSString* NFBFormatAccountCreationDate(NSDate* date, NSInteger style) {
+    if (![date isKindOfClass:[NSDate class]] || style < 1 ||
+        style > NFBDateFormats * NFBTimeFormats) return nil;
+
+    NSInteger dateFormat = (style - 1) / NFBTimeFormats;
+    NSInteger timeFormat = (style - 1) % NFBTimeFormats;
     NSDateFormatter* formatter = [[NSDateFormatter alloc] init];
-    NSInteger dateFormat = [BHTSettings integerForKey:@"account_creation_date_format"];
-    formatter.locale = dateFormat == 3 ? [NSLocale autoupdatingCurrentLocale] : [NSLocale localeWithLocaleIdentifier:@"en_US_POSIX"];
+    NSLocale* posix = [NSLocale localeWithLocaleIdentifier:@"en_US_POSIX"];
+    formatter.locale = dateFormat == 3 ? [NSLocale currentLocale] : posix;
     formatter.calendar = [[NSCalendar alloc] initWithCalendarIdentifier:NSCalendarIdentifierGregorian];
     formatter.timeZone = [NSTimeZone localTimeZone];
-    switch (dateFormat) {
-        case 1:
-            formatter.dateFormat = @"MM/dd/yyyy";
-            break;
-        case 2:
-            formatter.dateFormat = @"yyyy-MM-dd";
-            break;
-        case 3:
-            formatter.dateStyle = NSDateFormatterLongStyle;
-            break;
-        default:
-            formatter.dateFormat = @"dd/MM/yyyy";
-            break;
+    if (dateFormat == 3) {
+        formatter.dateStyle = NSDateFormatterLongStyle;
+    } else {
+        formatter.dateFormat = @[@"dd/MM/yyyy", @"MM/dd/yyyy", @"yyyy-MM-dd"][dateFormat];
     }
-    NSString* dateString = [formatter stringFromDate:date];
+    NSString* day = [formatter stringFromDate:date];
+    if (timeFormat == 0) return day;
 
-    NSInteger timeFormat = [BHTSettings integerForKey:@"account_creation_date_time_format"];
-    if (timeFormat == 0) return dateString;
-    // POSIX prevents the system's 12/24-hour override from changing the user's explicit choice.
-    formatter.locale = [NSLocale localeWithLocaleIdentifier:@"en_US_POSIX"];
-    formatter.calendar = [[NSCalendar alloc] initWithCalendarIdentifier:NSCalendarIdentifierGregorian];
-    formatter.timeZone = [NSTimeZone localTimeZone];
+    // Honor the explicit 12/24-hour choice even when the device setting differs.
+    formatter.locale = posix;
     formatter.dateFormat = timeFormat == 2 ? @"h:mm a" : @"HH:mm";
-    return [NSString stringWithFormat:@"%@ %@", dateString, [formatter stringFromDate:date]];
+    return [NSString stringWithFormat:@"%@ %@", day, [formatter stringFromDate:date]];
 }

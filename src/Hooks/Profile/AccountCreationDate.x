@@ -16,10 +16,8 @@
 %group NFBAccountCreationDateFormatter
 %hook NSDate
 - (NSString*)tfs_monthYearDateStringNoTime {
-    if ([BHTSettings boolForKey:@"account_creation_date_enabled"]) {
-        NSString* formatted = NFBFormatAccountCreationDate(self);
-        if (formatted.length) return formatted;
-    }
+    NSString* formatted = NFBFormatAccountCreationDate(self, NFBProfileDateStyle());
+    if (formatted.length) return formatted;
     return %orig;
 }
 %end
@@ -32,7 +30,7 @@
 - (id)_t1_buildBulletpointButtonWithLineBreakMode:(NSInteger)mode
                           accessibilityIdentifier:(NSString*)identifier
                                            action:(SEL)action {
-    if ([BHTSettings boolForKey:@"account_creation_date_enabled"] &&
+    if (NFBProfileDateStyle() &&
         [identifier isEqualToString:@"ProfileHeaderCreatedDate"]) {
         return %orig(mode, identifier, @selector(nfb_copyAccountCreationDate:));
     }
@@ -41,9 +39,8 @@
 
 %new
 - (void)nfb_copyAccountCreationDate:(id)sender {
-    if (![BHTSettings boolForKey:@"account_creation_date_enabled"] ||
-        ![self respondsToSelector:@selector(createdDate)]) return;
-    NSString* date = NFBFormatAccountCreationDate([self createdDate]);
+    if (![self respondsToSelector:@selector(createdDate)]) return;
+    NSString* date = NFBFormatAccountCreationDate([self createdDate], NFBProfileDateStyle());
     if (!date.length) return;
 
     // Walk the actual responder chain, not a potentially unrelated window.
@@ -84,7 +81,7 @@
                             linkable:(BOOL)linkable
                        invisibleLink:(BOOL)invisibleLink
                  accessibilityFormat:(BOOL)accessibilityFormat {
-    if ([BHTSettings boolForKey:@"account_creation_date_enabled"] &&
+    if (NFBProfileDateStyle() &&
         [self respondsToSelector:@selector(createdDateButton)] &&
         [button isEqual:[self createdDateButton]]) {
         %orig(button, title, image, YES, YES, accessibilityFormat);
