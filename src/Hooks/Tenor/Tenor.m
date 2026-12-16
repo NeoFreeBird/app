@@ -256,7 +256,8 @@ NSURL* tenorURLForOperation(BHTGifOperation operation, NSDictionary* variables) 
         case BHTGifOperationComposerTrending: {
             NSString* query = operation == BHTGifOperationComposerTrending
                                   ? @""
-                                  : stringValue(variables[@"query"]) ?: @"";
+                              : stringValue(variables[@"query"]) ?
+                                                                 : @"";
             return tenorURL(@"/search", @{
                 @"q": query,
                 @"limit": limit,
