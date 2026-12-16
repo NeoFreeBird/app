@@ -1,28 +1,26 @@
 #import "../HookHelpers.h"
 
-// The three operations the GIF picker issues, identified by the trailing path
-// component of the persisted-query URL.
+static NSString* const TenorAPIBase = @"https://api.tenor.com/v1";
+static NSString* const TenorAPIKey = @"3Z0688EVWYKH";
+static NSString* const TenorContentFilter = @"medium";
+static NSString* const TenorMediaFilter = @"default";
+static NSUInteger const TenorResultLimit = 50;
+static NSTimeInterval const TenorRequestTimeout = 15.0;
+static NSUInteger const TenorMaxUploadBytes = 15 * 1024 * 1024;
+static NSString* const GifItemTypename = @"GifItem";
+static NSString* const GifImageTypename = @"GifImage";
+static NSString* const GifCategoryTypename = @"GifCategory";
+static NSString* const GifCategorySliceTypename = @"GifCategorySlice";
+static NSString* const TenorPassThroughKey = @"BHTTenorPassThrough";
+
 typedef NS_ENUM(NSUInteger, BHTGifOperation) {
     BHTGifOperationNone = 0,
     BHTGifOperationSearch,     // GifSearchQuery(query:, image_format:)
     BHTGifOperationCategory,   // GifEnumerateCategoryQuery(category:, image_format:)
     BHTGifOperationCategories, // GifCategoriesQuery(image_format:)
+    BHTGifOperationComposerSearch,
+    BHTGifOperationComposerTrending,
 };
-
-static NSString* const GifCategorySliceTypename = @"GifCategorySlice";
-static NSString* const GifCategoryTypename = @"GifCategory";
-static NSString* const GifSliceTypename = @"GifSlice";
-static NSString* const GifImageTypename = @"GifImage";
-static NSString* const GifItemTypename = @"GifItemData";
-
-static NSUInteger const TenorMaxUploadBytes = 15 * 1024 * 1024;
-static NSUInteger const TenorResultLimit = 50;
-static NSString* const TenorMediaFilter = @"default";
-static NSString* const TenorContentFilter = @"medium";
-static NSString* const TenorAPIKey = @"3Z0688EVWYKH";
-static NSString* const TenorAPIBase = @"https://api.tenor.com/v1";
-static NSString* const TenorPassThroughKey = @"BHTTenorPassThrough";
-static NSTimeInterval const TenorRequestTimeout = 15.0;
 
 BHTGifOperation operationForRequest(NSURLRequest* request);
 NSString* stringValue(id value);
