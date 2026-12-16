@@ -44,7 +44,6 @@ static NSDictionary* imageNode(NSDictionary* media, NSArray<NSString*>* keys,
         }
 
         return @{
-            @"__typename": GifImageTypename,
             @"url": url,
             @"width": @(width),
             @"height": @(height),
@@ -53,7 +52,7 @@ static NSDictionary* imageNode(NSDictionary* media, NSArray<NSString*>* keys,
     return nil;
 }
 
-static NSDictionary* gifItemFromResult(NSDictionary* result, NSString* format) {
+static NSDictionary* gifItemFromResult(NSDictionary* result, NSString* format, BOOL composer) {
     if (![result isKindOfClass:[NSDictionary class]]) {
         return nil;
     }
@@ -81,12 +80,26 @@ static NSDictionary* gifItemFromResult(NSDictionary* result, NSString* format) {
     // The id is provider-scoped, not opaque: X's own items come back as
     // `giphy_<providerId>`, so the provider the uploader resolves against is read
     // off the id itself. The web client's Tenor swap relies on the same prefix.
+    NSString* providerID = [@"tenor_" stringByAppendingString:identifier];
     NSDictionary* thumbnail = imageNode(media, thumbnailKeysForFormat(format), 0) ?: fullImage;
+    if (composer) {
+        return @{
+            @"id": providerID,
+            @"full_image": fullImage,
+            @"thumbnail_images": @[@{@"url": thumbnail[@"url"]}],
+        };
+    }
+
+    NSMutableDictionary* typedImage = [fullImage mutableCopy];
+    typedImage[@"__typename"] = GifImageTypename;
+    NSMutableDictionary* typedThumbnail = [thumbnail mutableCopy];
+    typedThumbnail[@"__typename"] = GifImageTypename;
     return @{
         @"__typename": GifItemTypename,
-        @"id": [@"tenor_" stringByAppendingString:identifier],
-        @"full_image": fullImage,
-        @"thumbnail_images": @[thumbnail],
+        @"id": providerID,
+        @"full_image": typedImage,
+        @"preview_image": typedImage,
+        @"thumbnail_images": @[typedThumbnail],
     };
 }
 
@@ -94,8 +107,8 @@ static NSData* payloadFromRoot(NSDictionary* root) {
     return [NSJSONSerialization dataWithJSONObject:@{@"data": root} options:0 error:nil];
 }
 
-// { data: { <sliceKey>: { __typename, items: [...] } } }
-static NSData* gifSlicePayload(NSString* sliceKey, NSDictionary* tenorJSON,
+// Chat uses typed slices, while the composer query only requests items.
+static NSData* gifSlicePayload(NSString* sliceKey, NSString* typename, NSDictionary* tenorJSON,
                                NSString* format) {
     NSArray* results = tenorJSON[@"results"];
     if (![results isKindOfClass:[NSArray class]]) {
@@ -104,7 +117,7 @@ static NSData* gifSlicePayload(NSString* sliceKey, NSDictionary* tenorJSON,
 
     NSMutableArray<NSDictionary*>* items = [NSMutableArray arrayWithCapacity:results.count];
     for (NSDictionary* result in results) {
-        NSDictionary* item = gifItemFromResult(result, format);
+        NSDictionary* item = gifItemFromResult(result, format, typename == nil);
         if (item) {
             [items addObject:item];
         }
@@ -115,12 +128,11 @@ static NSData* gifSlicePayload(NSString* sliceKey, NSDictionary* tenorJSON,
         return nil;
     }
 
-    return payloadFromRoot(@{
-        sliceKey: @{
-            @"__typename": GifSliceTypename,
-            @"items": items,
-        }
-    });
+    NSMutableDictionary* slice = [@{@"items": items} mutableCopy];
+    if (typename) {
+        slice[@"__typename"] = typename;
+    }
+    return payloadFromRoot(@{sliceKey: slice});
 }
 
 static NSData* gifCategoriesPayload(NSDictionary* tenorJSON) {
@@ -183,14 +195,21 @@ BHTGifOperation operationForRequest(NSURLRequest* request) {
         return BHTGifOperationNone;
     }
 
-    if ([path hasSuffix:@"/GifSearchQuery"]) {
+    if ([path hasSuffix:@"/GifSearch"]) {
         return BHTGifOperationSearch;
     }
-    if ([path hasSuffix:@"/GifEnumerateCategoryQuery"]) {
+    if ([path hasSuffix:@"/GifEnumerateCategory"]) {
         return BHTGifOperationCategory;
     }
     if ([path hasSuffix:@"/GifCategoriesQuery"]) {
         return BHTGifOperationCategories;
+    }
+    if ([path hasSuffix:@"/gifPickerButtonQuery"]) {
+        NSDictionary* variables = GraphQLRequestVariables(request);
+        id isSearch = variables[@"isSearch"];
+        return [isSearch isEqual:@YES] && stringValue(variables[@"query"])
+                   ? BHTGifOperationComposerSearch
+                   : BHTGifOperationComposerTrending;
     }
     return BHTGifOperationNone;
 }
@@ -232,11 +251,13 @@ NSURL* tenorURLForOperation(BHTGifOperation operation, NSDictionary* variables) 
     NSString* limit = [@(TenorResultLimit) stringValue];
 
     switch (operation) {
-        case BHTGifOperationSearch: {
-            NSString* query = stringValue(variables[@"query"]);
-            if (!query) {
-                return nil;
-            }
+        case BHTGifOperationSearch:
+        case BHTGifOperationComposerSearch:
+        case BHTGifOperationComposerTrending: {
+            NSString* query = operation == BHTGifOperationComposerTrending
+                                  ? @""
+                              : stringValue(variables[@"query"]) ?
+                                                                 : @"";
             return tenorURL(@"/search", @{
                 @"q": query,
                 @"limit": limit,
@@ -246,17 +267,11 @@ NSURL* tenorURLForOperation(BHTGifOperation operation, NSDictionary* variables) 
 
         case BHTGifOperationCategory: {
             NSString* category = stringValue(variables[@"category"]);
-            if (!category) {
-                return nil;
-            }
-            if ([category caseInsensitiveCompare:@"trending"] == NSOrderedSame) {
-                return tenorURL(@"/trending", @{
-                    @"limit": limit,
-                    @"media_filter": TenorMediaFilter,
-                });
+            if (category && [category caseInsensitiveCompare:@"trending"] == NSOrderedSame) {
+                category = nil;
             }
             return tenorURL(@"/search", @{
-                @"q": category,
+                @"q": category ?: @"",
                 @"limit": limit,
                 @"media_filter": TenorMediaFilter,
             });
@@ -280,11 +295,16 @@ NSData* payloadForOperation(BHTGifOperation operation, NSData* tenorData,
 
     switch (operation) {
         case BHTGifOperationSearch:
-            return gifSlicePayload(@"gif_search_slice", json, format);
+            return gifSlicePayload(@"gif_search_slice", @"GifSearchSlice", json, format);
         case BHTGifOperationCategory:
-            return gifSlicePayload(@"gif_enumerate_category_slice", json, format);
+            return gifSlicePayload(@"gif_enumerate_category_slice", @"GifEnumerateCategorySlice",
+                                   json, format);
         case BHTGifOperationCategories:
             return gifCategoriesPayload(json);
+        case BHTGifOperationComposerSearch:
+            return gifSlicePayload(@"gif_search_slice", nil, json, format);
+        case BHTGifOperationComposerTrending:
+            return gifSlicePayload(@"gif_enumerate_category_slice", nil, json, format);
         case BHTGifOperationNone:
             break;
     }
