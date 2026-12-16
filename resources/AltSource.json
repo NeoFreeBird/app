@@ -14,7 +14,7 @@
       "name": "Twitter",
       "bundleIdentifier": "com.atebits.Tweetie2",
       "developerName": "actuallyaridan, orionblur, nyaathea",
-      "subtitle": "NeoFreeBird version 7.4.0",
+      "subtitle": "NeoFreeBird version 7.4.2",
       "localizedDescription": "NeoFreeBird, changed to look like the app before the rebrand.",
       "iconURL": "https://raw.githubusercontent.com/NeoFreeBird/app/v7/resources/icon_rounded.png",
       "tintColor": "#1DA1F2",
@@ -27,6 +27,15 @@
         "https://raw.githubusercontent.com/NeoFreeBird/app/v7/resources/timeline/timeline5.png"
       ],
       "versions": [
+        {
+          "version": "12.51",
+          "buildVersion": "29",
+          "date": "2026-12-10T22:05:48Z",
+          "downloadURL": "https://github.com/NeoFreeBird/app/releases/download/v7.4.2/NeoFreeBird-sideloaded-Twitter_7.4.2_12.51.ipa",
+          "size": 295337284,
+          "minOSVersion": "15.4",
+          "localizedDescription": "Fixes\n- Fixed tweets and replies being unable to be sent\n- Fixed extremely slow loading times"
+        },
         {
           "version": "12.46.1",
           "buildVersion": "1",

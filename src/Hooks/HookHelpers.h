@@ -55,6 +55,8 @@ NSString* formatNumberWithSuffix(long long number);
 
 bool NFBLiquidGlassEnabled(void);
 
+NSDictionary* GraphQLRequestVariables(NSURLRequest* request);
+
 // Long press on the home navigation bar opens NeoFreeBird settings (Settings.x)
 void attachNeoFreeBirdSettingsGesture(UIViewController* home);
 

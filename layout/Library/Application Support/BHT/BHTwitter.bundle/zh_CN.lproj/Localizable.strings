@@ -188,6 +188,8 @@
 "UPLOAD_FULL_HD_VIDEOS_DETAIL" = "解锁以 1080p 上传视频的能力。";
 "CUSTOM_SEND_SOUND_TITLE" = "导入发送声音";
 "CUSTOM_SEND_SOUND_DEFAULT" = "未选择自定义声音";
+"CUSTOM_REFRESH_PULL_SOUND_TITLE" = "导入下拉刷新声音";
+"CUSTOM_REFRESH_POP_SOUND_TITLE" = "导入刷新弹出声音";
 "BYPASS_AGE_VERIFICATION_TITLE" = "绕过年龄验证";
 "BYPASS_AGE_VERIFICATION_DETAIL" = "跳过敏感内容的年龄验证流程。";
 "REPLY_SORTING_TITLE" = "不排序回复";
@@ -337,6 +339,11 @@
 "PASSWORD_LABEL" = "密码";
 "LOG_IN_ACTION_LABEL" = "登录";
 "LOG_IN_TITLE" = "登录";
+"WEB_LOGIN_FINISH_ACTION" = "完成登录";
+"WEB_LOGIN_NOT_READY_TITLE" = "无法完成登录";
+"WEB_LOGIN_SESSION_NOT_READY_MESSAGE" = "你的登录会话尚未就绪。请在此页面完成登录，然后再次点按“完成登录”。";
+"WEB_LOGIN_ACCOUNT_NOT_READY_MESSAGE" = "你已登录，但账户详情尚未就绪。请在此窗口中打开你的主时间线，等待加载完成，然后再次点按“完成登录”。";
+"WEB_LOGIN_HANDOFF_FAILED_MESSAGE" = "已找到你的登录会话，但应用无法添加你的账户。点按“完成登录”重试。";
 "LEGACY_LOGIN_CLASSES_MISSING_MESSAGE" = "缺少登录相关类。";
 "LEGACY_LOGIN_BUILD_COMMAND_FAILED_MESSAGE" = "无法构建命令。";
 "LEGACY_LOGIN_CRASH_AVOIDED_TITLE" = "已避免崩溃";
@@ -366,6 +373,8 @@
 "SETTINGS_RESET_SUCCESS_MESSAGE" = "所有设置已恢复。重启应用使所有更改生效。";
 "CUSTOM_SEND_SOUND_FAILED_TITLE" = "发送声音导入失败";
 "CUSTOM_SEND_SOUND_TOO_LONG" = "你选择的声音太长了。它必须不超过 7 秒。";
+"CUSTOM_REFRESH_SOUND_FAILED_TITLE" = "刷新声音导入失败";
+"CUSTOM_REFRESH_SOUND_TOO_LONG" = "你选择的声音太长了。它必须不超过 1.5 秒。";
 "SETTINGS_EXPORT_FAILED_TITLE" = "导出失败";
 "SETTINGS_EXPORT_WRITE_FAILED" = "无法创建设置文件。";
 "SETTINGS_IMPORT_CONFIRM_TITLE" = "导入设置？";

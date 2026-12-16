@@ -6,7 +6,7 @@
 /* general */
 
 "MODERN_SETTINGS_LAYOUT_TITLE" = "Général";
-"MODERN_SETTINGS_LAYOUT_SUBTITLE" = "Verrouillez l'app, gardez la barre de navigation visible et plus encore.";
+"MODERN_SETTINGS_LAYOUT_SUBTITLE" = "Verrouillez l’app, gardez la barre de navigation visible et plus encore.";
 "PADLOCK_TITLE" = "Verrouiller Twitter";
 "PADLOCK_DETAIL" = "Nécessite Face ID ou un code pour ouvrir Twitter.";
 "HIDE_PROMOTED_TITLE" = "Sans pubs";
@@ -26,12 +26,12 @@
 /* appearance */
 
 "MODERN_SETTINGS_APPEARANCE_TITLE" = "Apparence";
-"MODERN_SETTINGS_APPEARANCE_SUBTITLE" = "Personnalisez Twitter avec des thèmes, des icônes d'app personnalisées, des polices et plus encore.";
+"MODERN_SETTINGS_APPEARANCE_SUBTITLE" = "Personnalisez Twitter avec des thèmes, des icônes d’app personnalisées, des polices et plus encore.";
 "THEME_OPTION_TITLE" = "Changer de thème";
 "APP_ICON_TITLE" = "Changer l’icône de l’app";
 "CUSTOM_TAB_BAR_OPTION_TITLE" = "Modifier la barre de navigation";
 "TAB_BAR_THEMING_TITLE" = "Barre de navigation classique";
-"TAB_BAR_THEMING_DETAIL" = "Applique votre couleur d'accent à l'élément de navigation sélectionné.";
+"TAB_BAR_THEMING_DETAIL" = "Applique votre couleur d’accent à l’élément de navigation sélectionné.";
 "RESTORE_TAB_LABELS_TITLE" = "Étiquettes de navigation";
 "RESTORE_TAB_LABELS_DETAIL" = "Affiche les étiquettes sous les icônes de la barre de navigation.";
 "ENABLE_DIM_THEME_TITLE" = "Activer le thème bleu nuit";
@@ -54,7 +54,7 @@
 "HIDE_VIDEOS_FOR_YOU_DETAIL" = "Masque le module « Vidéos pour vous » dans votre fil.";
 "HIDE_SPACES_TITLE" = "Masquer la barre Spaces";
 "HIDE_CUSTOM_TIMELINES_TITLE" = "Masquer les fils personnalisés";
-"HIDE_CUSTOM_TIMELINES_DETAIL" = "Supprime le bouton « Ajouter des onglets » du fil d'accueil.";
+"HIDE_CUSTOM_TIMELINES_DETAIL" = "Supprime le bouton « Ajouter des onglets » du fil d’accueil.";
 "SHOW_QUOTE_NUMBERS_TITLE" = "Afficher le nombre de citations";
 "SHOW_QUOTE_NUMBERS_DETAIL" = "Affiche le nombre de citations et de retweets reçus par un tweet.";
 "SHOW_UNROUNDED_QUOTE_NUMBERS_TITLE" = "Afficher le nombre exact de citations";
@@ -77,7 +77,7 @@
 "HIDE_VIDEO_HISTORY_DETAIL" = "Supprime l’onglet « Vidéos » de l’historique après le redémarrage de l’application.";
 "HIDE_ARTICLE_HISTORY_TITLE" = "Masquer l’onglet « Articles » de l’historique";
 "HIDE_ARTICLE_HISTORY_DETAIL" = "Supprime l’onglet « Articles » de l’historique après le redémarrage de l’application.";
-"RESTORE_REFRESH_SOUNDS_TITLE" = "Sons lors de l'actualisation";
+"RESTORE_REFRESH_SOUNDS_TITLE" = "Sons lors de l’actualisation";
 
 /* grok */
 
@@ -86,7 +86,7 @@
 "HIDE_GROK_ANALYZE_TITLE" = "Masquer les boutons d’analyse Grok";
 "HIDE_GROK_SIDEBAR_TITLE" = "Masquer Grok dans la barre latérale";
 "HIDE_GROK_CREATE_TITLE" = "Masquer les boutons de création Grok";
-"HIDE_GROK_CREATE_DETAIL" = "Supprime les options de création ou de modification d'images et de vidéos avec Grok.";
+"HIDE_GROK_CREATE_DETAIL" = "Supprime les options de création ou de modification d’images et de vidéos avec Grok.";
 "DISABLE_AUTO_TRANSLATE_TITLE" = "Désactiver la traduction automatique";
 "DISABLE_AUTO_TRANSLATE_DETAIL" = "Ne traduit jamais automatiquement les publications et les bios.";
 
@@ -107,7 +107,7 @@
 "AUTO_HIGHEST_LOAD_DETAIL" = "Charge toujours les photos et les vidéos dans la résolution la plus élevée possible.";
 "FORCE_TWEET_FULL_FRAME_TITLE" = "Images larges";
 "RESTORE_VIDEO_TIMESTAMP_TITLE" = "Horodatage vidéo";
-"RESTORE_VIDEO_TIMESTAMP_DETAIL" = "Affiche l'horodatage dans le lecteur immersif.";
+"RESTORE_VIDEO_TIMESTAMP_DETAIL" = "Affiche l’horodatage dans le lecteur immersif.";
 "DISABLE_DOUBLE_TAP_LIKE_TITLE" = "Désactiver le « J’aime » par double appui";
 "DISABLE_DOUBLE_TAP_LIKE_DETAIL" = "Empêche d’aimer une vidéo en appuyant deux fois dessus.";
 "DISABLE_IMMERSIVE_SCROLL_TITLE" = "Pas de défilement des vidéos";
@@ -141,7 +141,7 @@
 "RESTORE_FOLLOW_BUTTON_TITLE" = "Pas de bouton « S’abonner »";
 "RESTORE_FOLLOW_BUTTON_DETAIL" = "Masque le bouton « S’abonner » dans les tweets et les profils.";
 "SQUARE_AVATARS_TITLE" = "Photos de profil carrées";
-"SQUARE_AVATARS_DETAIL" = "Affiche des photos de profil carrées pour tout le monde, comme les comptes de marque sur l'ancien Twitter.";
+"SQUARE_AVATARS_DETAIL" = "Affiche des photos de profil carrées pour tout le monde, comme les comptes de marque sur l’ancien Twitter.";
 
 /* chat */
 
@@ -166,7 +166,7 @@
 "TWEET_TO_IMAGE_TITLE" = "Enregistrer un tweet en image";
 "TWEET_TO_IMAGE_DETAIL" = "Appuyez longuement sur le bouton de partage pour exporter les tweets en images.";
 "HIDE_VIEW_COUNT_TITLE" = "Masquer les vues";
-"HIDE_VIEW_COUNT_DETAIL" = "N'affiche pas le nombre de vues sous les tweets.";
+"HIDE_VIEW_COUNT_DETAIL" = "N’affiche pas le nombre de vues sous les tweets.";
 "HIDE_BOOKMARK_BUTTON_TITLE" = "Masquer les signets";
 "HIDE_BOOKMARK_BUTTON_DETAIL" = "Supprime le bouton de signet des tweets.";
 "HIDE_DOWNVOTE_BUTTON_TITLE" = "Masquer les votes négatifs";
@@ -179,7 +179,7 @@
 "DISABLE_MEDIA_CAROUSEL_DETAIL" = "Rétablit l’ancienne présentation des tweets contenant plusieurs médias.";
 "HIDE_MEDIA_PREVIEWS_TITLE" = "Masquer les aperçus des médias";
 "HIDE_MEDIA_PREVIEWS_DETAIL" = "Masque les photos, vidéos et GIFs dans les fils. (Mode économie de données)";
-"DISABLE_SENSITIVE_TWEET_WARNINGS_TITLE" = "Pas d'avertissements de contenu sensible";
+"DISABLE_SENSITIVE_TWEET_WARNINGS_TITLE" = "Pas d’avertissements de contenu sensible";
 "SHOW_POLL_RESULTS_TITLE" = "Afficher les résultats des sondages avant de voter";
 "SHOW_POLL_RESULTS_DETAIL" = "Ajoute les résultats du sondage aux intitulés des réponses avant votre vote pour voir comment les autres ont voté.";
 "SHOW_ACCOUNT_LOCATION_TITLE" = "Afficher la localisation du compte";
@@ -188,8 +188,10 @@
 "UPLOAD_FULL_HD_VIDEOS_DETAIL" = "Permet de publier des vidéos en 1080p.";
 "CUSTOM_SEND_SOUND_TITLE" = "Importer un son d’envoi";
 "CUSTOM_SEND_SOUND_DEFAULT" = "Aucun son personnalisé sélectionné";
-"BYPASS_AGE_VERIFICATION_TITLE" = "Contourner la vérification d'âge";
-"BYPASS_AGE_VERIFICATION_DETAIL" = "Ignore la vérification d'âge pour le contenu sensible.";
+"CUSTOM_REFRESH_PULL_SOUND_TITLE" = "Importer un son de début d’actualisation";
+"CUSTOM_REFRESH_POP_SOUND_TITLE" = "Importer un son de fin d’actualisation";
+"BYPASS_AGE_VERIFICATION_TITLE" = "Contourner la vérification d’âge";
+"BYPASS_AGE_VERIFICATION_DETAIL" = "Ignore la vérification d’âge pour le contenu sensible.";
 "REPLY_SORTING_TITLE" = "Pas de tri des réponses";
 "REPLY_SORTING_DETAIL" = "Masque le bouton de tri des réponses dans les conversations de tweets.";
 "DEFAULT_REPLY_SORTING_TITLE" = "Tri des réponses par défaut";
@@ -200,24 +202,24 @@
 /* search */
 
 "MODERN_SETTINGS_SEARCH_TITLE" = "Recherche et découverte";
-"MODERN_SETTINGS_SEARCH_SUBTITLE" = "Modifiez ce que vous voyez dans l'onglet « Recherche ».";
+"MODERN_SETTINGS_SEARCH_SUBTITLE" = "Modifiez ce que vous voyez dans l’onglet « Recherche ».";
 "NO_HISTORY_TITLE" = "Désactiver l’historique des recherches";
 "NO_HISTORY_DETAIL" = "Twitter n’enregistrera plus vos recherches.";
 "HIDE_TRENDS_TITLE" = "Masquer les tendances";
-"HIDE_TRENDS_DETAIL" = "Affiche uniquement la barre de recherche dans l'onglet « Explorer », en masquant les tendances, l'actualité et les onglets de page.";
+"HIDE_TRENDS_DETAIL" = "Affiche uniquement la barre de recherche dans l’onglet « Explorer », en masquant les tendances, l’actualité et les onglets de page.";
 "HIDE_TREND_VIDEOS_TITLE" = "Pas de vidéos tendances";
 "HIDE_TREND_VIDEOS_DETAIL" = "Supprime les vidéos tendances de la recherche.";
 
 /* branding */
 
 "MODERN_SETTINGS_BRANDING_TITLE" = "Image de marque";
-"MODERN_SETTINGS_BRANDING_SUBTITLE" = "Ajustez le degré de retour à l'image de marque Twitter.";
+"MODERN_SETTINGS_BRANDING_SUBTITLE" = "Ajustez le degré de retour à l’image de marque Twitter.";
 "RESTORE_TWITTER_NAMES_TITLE" = "Restaurer la terminologie Twitter";
-"RESTORE_TWITTER_NAMES_DETAIL" = "Remplace « X » par « Twitter », « Post » par « Tweet », « Repost » par « Retweet », etc. dans toute l'interface de l'application.";
-"REFRESH_PILL_LABEL_TITLE" = "Ajouter une étiquette à la pastille d'actualisation";
+"RESTORE_TWITTER_NAMES_DETAIL" = "Remplace « X » par « Twitter », « Post » par « Tweet », « Repost » par « Retweet », etc. dans toute l’interface de l’application.";
+"REFRESH_PILL_LABEL_TITLE" = "Ajouter une étiquette à la pastille d’actualisation";
 "REFRESH_PILL_LABEL_DETAIL" = "Rétablit l’étiquette de la pastille d’actualisation lorsque quelqu’un publie un tweet.";
-"COLOR_TWITTER_ICON_IN_TOP_BAR_TITLE" = "Colorer l'icône Twitter";
-"COLOR_TWITTER_ICON_IN_TOP_BAR_DETAIL" = "Applique la couleur d'accent à l'icône Twitter dans la barre supérieure.";
+"COLOR_TWITTER_ICON_IN_TOP_BAR_TITLE" = "Colorer l’icône Twitter";
+"COLOR_TWITTER_ICON_IN_TOP_BAR_DETAIL" = "Applique la couleur d’accent à l’icône Twitter dans la barre supérieure.";
 "BLUE_LAUNCH_SCREEN_TITLE" = "Restaurer l’écran de démarrage bleu";
 "BLUE_LAUNCH_SCREEN_DETAIL" = "Rétablit l’écran de démarrage bleu d’origine.";
 
@@ -277,7 +279,7 @@
 "SAVE" = "Enregistrer";
 "SAVE_ACTION_LABEL" = "Enregistrer";
 "OK_ACTION_LABEL" = "OK";
-"COOL_KIDS_SECTION_HEADER_TITLE" = "L'élite";
+"COOL_KIDS_SECTION_HEADER_TITLE" = "L’élite";
 "SPECIAL_THANKS_SECTION_HEADER_TITLE" = "Remerciements spéciaux";
 "TRANSLATOR_PAGE_SECTION_HEADER_TITLE" = "Traducteurs";
 "FOLLOW_OFFICIAL_PAGE_SECTION_HEADER_TITLE" = "Suivre NeoFreeBird";
@@ -318,14 +320,14 @@
 "HIDE_QUICK_COMPOSE_TITLE" = "Masquer la composition rapide";
 "HIDE_QUICK_COMPOSE_DETAIL" = "Supprime le bouton de composition rapide de la barre de navigation (uniquement avec Liquid Glass).";
 "MODERN_SETTINGS_PLACEHOLDER_TEXT" = "Rien à voir ici pour le moment.";
-"MODERN_SETTINGS_PLACEHOLDER_DETAIL_TEXT" = "Cette section arrive bientôt. Restez à l'affût pour plus de fonctionnalités NeoFreeBird !";
+"MODERN_SETTINGS_PLACEHOLDER_DETAIL_TEXT" = "Cette section arrive bientôt. Restez à l’affût pour plus de fonctionnalités NeoFreeBird !";
 "SOURCE_UNAVAILABLE" = "Source indisponible";
 "LOCATION_UNAVAILABLE" = "Localisation indisponible";
 "CONTRIBUTOR_PAGE_SECTION_HEADER_TITLE" = "Contributeurs";
 "PADLOCK_LOCKED_LABEL" = "Verrouillé";
 "UNKNOWN_SOURCE" = "Source inconnue";
 "DOWNLOAD_VIDEO_NUMBER_TITLE" = "Vidéo %lu";
-"UNKNOWN_ERROR" = "Une erreur inconnue s'est produite.";
+"UNKNOWN_ERROR" = "Une erreur inconnue s’est produite.";
 "INSTALL_IFONT_BUTTON_TITLE" = "Application iFont";
 "LEGACY_LOGIN_INFO_LABEL" = "Connectez-vous avec votre nom d’utilisateur et votre mot de passe.\n\nLa connexion via Google ou Apple n’est pas prise en charge. Si votre compte utilise l’un de ces services, ajoutez-lui d’abord un mot de passe.";
 "LEGACY_LOGIN_MISSING_INPUT_TITLE" = "Champ manquant";
@@ -343,7 +345,7 @@
 "WEB_LOGIN_ACCOUNT_NOT_READY_MESSAGE" = "Vous êtes connecté, mais les informations de votre compte ne sont pas encore prêtes. Ouvrez votre fil d’accueil dans cette fenêtre, attendez qu’il se charge, puis touchez à nouveau « Terminer la connexion ».";
 "WEB_LOGIN_HANDOFF_FAILED_MESSAGE" = "Votre session de connexion a été trouvée, mais l’application n’a pas pu ajouter votre compte. Touchez « Terminer la connexion » pour réessayer.";
 "LEGACY_LOGIN_CLASSES_MISSING_MESSAGE" = "Classes de connexion manquantes.";
-"LEGACY_LOGIN_BUILD_COMMAND_FAILED_MESSAGE" = "La commande n'a pas pu être créée.";
+"LEGACY_LOGIN_BUILD_COMMAND_FAILED_MESSAGE" = "La commande n’a pas pu être créée.";
 "LEGACY_LOGIN_CRASH_AVOIDED_TITLE" = "Plantage évité";
 "LEGACY_LOGIN_UNEXPECTED_RESPONSE_TITLE" = "Réponse inattendue";
 "LEGACY_LOGIN_NO_TOKEN_NO_CHALLENGE_MESSAGE" = "Aucun jeton ni défi d’authentification.";
@@ -362,7 +364,7 @@
 "SUBSCRIPTION_APP_ICON_SETTINGS_DETAIL" = "Choisissez une icône personnalisée pour l’écran d’accueil de votre appareil. Vous pouvez la changer à tout moment.";
 "SUBSCRIPTION_TAB_CUSTOMIZATION_RESTORE_BUTTON_TITLE" = "Rétablir par défaut";
 "Restore to default" = "Rétablir par défaut";
-"SUBSCRIPTION_UNDO_SEND_DURATION_TITLE" = "Durée d'annulation";
+"SUBSCRIPTION_UNDO_SEND_DURATION_TITLE" = "Durée d’annulation";
 "SUBSCRIPTION_UNDO_SEND_DURATION_DETAIL" = "Choisissez combien de temps le bouton d’annulation reste affiché après l’envoi d’un tweet.";
 "SETTINGS_RESET_CONFIRM_TITLE" = "Réinitialiser tous les paramètres ?";
 "SETTINGS_RESET_CONFIRM_MESSAGE" = "Tous les paramètres NeoFreeBird seront rétablis à leurs valeurs par défaut.";
@@ -371,6 +373,8 @@
 "SETTINGS_RESET_SUCCESS_MESSAGE" = "Tous les paramètres ont été rétablis à leurs valeurs par défaut. Redémarrez l’application pour que toutes les modifications prennent effet.";
 "CUSTOM_SEND_SOUND_FAILED_TITLE" = "Échec de l’importation du son d’envoi";
 "CUSTOM_SEND_SOUND_TOO_LONG" = "Le son sélectionné est trop long. Sa durée doit être de 7 secondes maximum.";
+"CUSTOM_REFRESH_SOUND_FAILED_TITLE" = "Échec de l’importation du son d’actualisation";
+"CUSTOM_REFRESH_SOUND_TOO_LONG" = "Le son sélectionné est trop long. Sa durée doit être de 1,5 seconde maximum.";
 "SETTINGS_EXPORT_FAILED_TITLE" = "Échec de l’exportation";
 "SETTINGS_EXPORT_WRITE_FAILED" = "Le fichier de paramètres n’a pas pu être créé.";
 "SETTINGS_IMPORT_CONFIRM_TITLE" = "Importer les paramètres ?";
@@ -381,7 +385,7 @@
 "SETTINGS_IMPORT_SUCCESS_MESSAGE" = "%ld paramètres ont été appliqués. Redémarrez l’application pour qu’ils prennent tous effet.";
 "SETTINGS_IMPORT_RESTART_BUTTON" = "Redémarrer";
 "SETTINGS_IMPORT_LATER_BUTTON" = "Plus tard";
-"SETTINGS_TRANSFER_UNREADABLE_FILE" = "Ce fichier n'a pas pu être lu.";
+"SETTINGS_TRANSFER_UNREADABLE_FILE" = "Ce fichier n’a pas pu être lu.";
 "SETTINGS_TRANSFER_MALFORMED_FILE" = "Ce fichier n’est pas un export de paramètres NeoFreeBird.";
 "SETTINGS_TRANSFER_NO_SETTINGS" = "Ce fichier ne contient aucun paramètre reconnu par cette version de NeoFreeBird.";
 "Off" = "Désactivé";

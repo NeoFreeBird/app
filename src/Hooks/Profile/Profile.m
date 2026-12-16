@@ -41,7 +41,5 @@ void PresentCopyProfileInfoSheet(T1ProfileUserViewModel* viewModel) {
     TFNMenuSheetViewController* sheet = [[(Class)objc_getClass("TFNMenuSheetViewController") alloc]
         initWithTitle:[[BHTBundle sharedBundle] localizedStringForKey:@"COPY_PROFILE_INFO_TITLE"]
           actionItems:items];
-    [sheet tfnPresentedCustomPresentFromViewController:topMostController()
-                                              animated:YES
-                                            completion:nil];
+    [sheet tfn_presentFromViewController:topMostController() animated:YES];
 }

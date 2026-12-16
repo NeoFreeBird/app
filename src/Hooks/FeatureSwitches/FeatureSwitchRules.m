@@ -44,15 +44,18 @@ NSArray<BHTFeatureSwitchRule*>* BHTFeatureSwitchRules(void) {
 
             BHTFixedSwitches(@[
                 @"ios_home_timeline_undo_enabled",
+                @"ios_home_timeline_undo_redo_enabled",
                 @"ios_home_timeline_for_you_rewrite_enabled",
                 @"ios_home_timeline_visible_first_boot_refresh_enabled",
                 @"ios_native_articles_enabled",
+                @"ios_native_article_composer_enabled",
                 @"ios_client_performance_background_task_fixes_enabled",
             ],
                              @YES),
 
             BHTFixedSwitches(@[
                 @"ios_home_timeline_visible_first_boot_refresh_enabled",
+                @"ios_liquid_glass_tab_bar_no_highlights_enabled",
             ],
                              @NO),
 
@@ -168,6 +171,7 @@ NSArray<BHTFeatureSwitchRule*>* BHTFeatureSwitchRules(void) {
                                @"hide_grok_analyze", @YES, @NO),
             BHTFixedSwitches(@[
                 @"ios_settings_redesign_enabled",
+                @"post_about_tray_enabled",
             ],
                              @YES),
 
@@ -341,6 +345,12 @@ NSArray<BHTFeatureSwitchRule*>* BHTFeatureSwitchRules(void) {
                 @"ios_home_timeline_logo_pull_to_refresh_enabled",
             ],
                                @NO, @YES),
+
+            // X 12.51 can repeatedly prompt for App Store sign-in when loading the cart.
+            BHTFixedSwitches(@[
+                @"complat_app_transaction_on_cart_enabled",
+            ],
+                             @NO),
 
             // Premium / verification upsells. Not all gate on !isPremiumTierUser, so
             // every upsell surface present in 12.3 is disabled here.
