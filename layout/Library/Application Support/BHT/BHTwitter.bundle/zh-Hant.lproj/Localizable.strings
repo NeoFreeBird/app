@@ -407,10 +407,3 @@
 "COMPOSITION_COMPLETE_SENDING_TWEET_TOAST_NOTIFICATION_MESSAGE" = "你的回覆已送出！";
 "DM_MESSAGE_ACTION_OPEN_GENERIC_TITLE" = "開啟推文";
 "DISMISS_LABEL" = "關閉";
-
-/* Previously hard-coded strings */
-"PADLOCK_UNLOCK_BUTTON_TITLE" = "解鎖";
-"PADLOCK_BIOMETRIC_REASON" = "需要使用 Touch ID 或 Face ID 才能使用 Twitter";
-"PADLOCK_PASSCODE_REASON" = "需要輸入密碼才能使用 Twitter";
-"WEB_CREATE_TWEET_SEND_FAILED_TITLE" = "NeoFreeBird：發送失敗";
-"COPY_ACTION_LABEL" = "複製";
