@@ -120,8 +120,8 @@
 + (void)showSaveVC:(NSURL*)url fromSourceView:(UIView*)sourceView {
     UIWindow* sourceWindow = sourceView.window;
     UIViewController* presenter = sourceWindow
-        ? topMostControllerInWindow(sourceWindow)
-        : topMostController();
+                                      ? topMostControllerInWindow(sourceWindow)
+                                      : topMostController();
     UIWindow* window = presenter.viewIfLoaded.window;
     if (!window) {
         return;
