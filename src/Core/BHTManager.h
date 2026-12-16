@@ -15,6 +15,7 @@
 + (BOOL)doesContainDigitsOnly:(NSString*)string;
 + (UIViewController*)BHTSettingsWithAccount:(TFNTwitterAccount*)twAccount;
 + (void)showSaveVC:(NSURL*)url;
++ (void)showSaveVC:(NSURL*)url fromSourceView:(UIView* _Nullable)sourceView;
 + (void)save:(NSURL*)url;
 + (void)saveGIF:(NSURL*)url;
 + (MediaInformation*)getM3U8Information:(NSURL*)mediaURL;
