@@ -4,7 +4,6 @@
 static NSString* const kLastSelectedHomeTabKey =
     @"THFHomeTimelineContainerViewController.lastSelectedTimelineTabIdentifier";
 static atomic_bool homeHasAppeared = false;
-static __thread BOOL restoringHomeAtLaunch;
 
 %hook _TtC10TFNUISwift29LegacySegmentedViewController
 
@@ -24,7 +23,7 @@ static __thread BOOL restoringHomeAtLaunch;
 
 - (id)objectForKey:(id)key {
     if ([kLastSelectedHomeTabKey isEqual:key] &&
-        (restoringHomeAtLaunch || !atomic_load_explicit(&homeHasAppeared, memory_order_relaxed)) &&
+        !atomic_load_explicit(&homeHasAppeared, memory_order_relaxed) &&
         [BHTSettings boolForKey:@"default_following"]) {
         return @"latest";
     }
@@ -38,15 +37,6 @@ static __thread BOOL restoringHomeAtLaunch;
 // The repository publishes the pinned list through this single delegate call, so
 // handing it an empty array hides the tabs without touching persisted state.
 %hook _TtC32TwitterHomeFeatureImplementation35HomeTimelineContainerViewController
-
-- (void)twitterDidFinishStarting:(id)notification {
-    restoringHomeAtLaunch = YES;
-    @try {
-        %orig;
-    } @finally {
-        restoringHomeAtLaunch = NO;
-    }
-}
 
 - (void)pinnedTimelinesRepository:(id)repository
     didChangeWithPinnedTimelineModels:(NSArray*)models {
