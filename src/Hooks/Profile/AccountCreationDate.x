@@ -16,7 +16,7 @@
 %end
 %end
 
-%ctor {
+    %ctor {
     Method method = class_getInstanceMethod([NSDate class], @selector(tfs_monthYearDateStringNoTime));
     if (method && method_getNumberOfArguments(method) == 2) {
         %init(NFBAccountCreationDateFormatter);
