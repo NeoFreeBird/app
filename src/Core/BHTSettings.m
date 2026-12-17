@@ -247,6 +247,12 @@ static NSDictionary<NSString*, NSDictionary*>* BHTSettingsPages(void) {
                         @"type": @"toggle"
                     },
                     @{
+                        @"key": @"profile_date_style",
+                        @"default": @0,
+                        @"type": @"toggle",
+                        @"parentKey": @"copy_profile_info"
+                    },
+                    @{
                         @"key": @"fast_block",
                         @"default": @NO,
                         @"type": @"toggle"

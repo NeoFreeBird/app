@@ -1,4 +1,5 @@
 #import "Profile.h"
+#import "AccountCreationDate.h"
 
 void PresentCopyProfileInfoSheet(T1ProfileUserViewModel* viewModel) {
     NSMutableArray<TFNActionItem*>* items = [NSMutableArray array];
@@ -29,10 +30,14 @@ void PresentCopyProfileInfoSheet(T1ProfileUserViewModel* viewModel) {
                     [NSString stringWithFormat:@"https://x.com/%@", viewModel.username]);
     }
     addCopyItem(@"COPY_PROFILE_INFO_MENU_OPTION_7", @"bar_chart", [NSString stringWithFormat:@"%ld", (long)viewModel.userDataSource.user.userID]);
-    NSDateFormatter* dateFormatter = [[NSDateFormatter alloc] init];
-    dateFormatter.dateStyle = NSDateFormatterLongStyle;
-    addCopyItem(@"COPY_PROFILE_INFO_MENU_OPTION_8", @"calendar",
-                [dateFormatter stringFromDate:viewModel.userDataSource.user.createdDate]);
+    NSDate* created = viewModel.userDataSource.user.createdDate;
+    NSString* date = NFBFormatAccountCreationDate(created, NFBProfileDateStyle());
+    if (!date && created) {
+        date = [NSDateFormatter localizedStringFromDate:created
+                                              dateStyle:NSDateFormatterLongStyle
+                                              timeStyle:NSDateFormatterNoStyle];
+    }
+    addCopyItem(@"COPY_PROFILE_INFO_MENU_OPTION_8", @"calendar", date);
 
     if (!items.count) {
         return;

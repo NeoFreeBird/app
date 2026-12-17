@@ -407,3 +407,18 @@
 "COMPOSITION_COMPLETE_SENDING_TWEET_TOAST_NOTIFICATION_MESSAGE" = "Your reply has been sent!";
 "DM_MESSAGE_ACTION_OPEN_GENERIC_TITLE" = "Open Tweet";
 "DISMISS_LABEL" = "Dismiss";
+
+// Account creation date
+"PROFILE_DATE_STYLE_TITLE" = "Show account creation date";
+"PROFILE_DATE_STYLE_DETAIL" = "Shows the exact date and time the owner of the profile you’re viewing created their account.";
+"ACCOUNT_CREATION_DATE_FORMAT_TITLE" = "Date format";
+"ACCOUNT_CREATION_DATE_TIME_FORMAT_TITLE" = "Time format";
+"ACCOUNT_CREATION_DATE_DMY" = "DD/MM/YYYY";
+"ACCOUNT_CREATION_DATE_MDY" = "MM/DD/YYYY";
+"ACCOUNT_CREATION_DATE_YMD" = "YYYY-MM-DD";
+"ACCOUNT_CREATION_DATE_LONG" = "Long date";
+"ACCOUNT_CREATION_DATE_NO_TIME" = "Don't show time";
+"ACCOUNT_CREATION_DATE_24H" = "24-hour";
+"ACCOUNT_CREATION_DATE_12H" = "12-hour";
+"ACCOUNT_CREATION_DATE_COPY_TITLE" = "Copy date?";
+"ACCOUNT_CREATION_DATE_COPY" = "Copy";
