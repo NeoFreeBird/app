@@ -2,6 +2,22 @@
 
 %hook T1AnimatedLaunchScreenView
 - (void)layoutSubviews {
+    // In portrait, the animated logo is slightly bigger and higher than the one
+    // on the launch cover. Shrink it and move it down so it doesn't jump.
+    if ([BHTManager isTwitterBranded]) {
+        for (NSLayoutConstraint* c in self.subviews.firstObject.constraints) {
+            if (c.firstAttribute == NSLayoutAttributeBottom &&
+                c.secondAttribute == NSLayoutAttributeCenterY) {
+                c.constant = 2.5;
+                UIView* logo = c.firstItem;
+                for (NSLayoutConstraint* size in logo.constraints) {
+                    if (size.constant == 64) {
+                        size.constant = 61;
+                    }
+                }
+            }
+        }
+    }
     %orig;
     if (![BHTSettings boolForKey:@"blue_launch_screen"]) {
         return;
