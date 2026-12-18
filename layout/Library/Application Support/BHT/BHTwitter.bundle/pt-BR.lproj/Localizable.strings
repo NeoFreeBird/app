@@ -405,14 +405,13 @@
 "DISMISS_LABEL" = "Dispensar";
 
 // Account creation date
-"PROFILE_DATE_STYLE_TITLE" = "Mostrar data de criação da conta";
-"PROFILE_DATE_STYLE_DETAIL" = "Mostra a data e a hora exatas em que o usuário do perfil visitado criou sua conta.";
 "ACCOUNT_CREATION_DATE_FORMAT_TITLE" = "Formato da data";
 "ACCOUNT_CREATION_DATE_TIME_FORMAT_TITLE" = "Formato do horário";
 "ACCOUNT_CREATION_DATE_DMY" = "DD/MM/AAAA";
 "ACCOUNT_CREATION_DATE_MDY" = "MM/DD/AAAA";
 "ACCOUNT_CREATION_DATE_YMD" = "AAAA-MM-DD";
 "ACCOUNT_CREATION_DATE_LONG" = "Por extenso";
+"ACCOUNT_CREATION_DATE_DEFAULT" = "Automático";
 "ACCOUNT_CREATION_DATE_NO_TIME" = "Não exibir horário";
 "ACCOUNT_CREATION_DATE_24H" = "24 horas";
 "ACCOUNT_CREATION_DATE_12H" = "12 horas";

@@ -48,8 +48,7 @@
 - (NSString*)localizedStringForKey:(NSString*)key {
     NSString* localized = [self.mainBundle localizedStringForKey:key value:key table:nil];
     // Fall back to English for the new profile-date strings in untranslated locales.
-    if ([localized isEqualToString:key] &&
-        ([key hasPrefix:@"ACCOUNT_CREATION_DATE_"] || [key hasPrefix:@"PROFILE_DATE_STYLE_"])) {
+    if ([localized isEqualToString:key] && [key hasPrefix:@"ACCOUNT_CREATION_DATE_"]) {
         NSString* path = [self.mainBundle pathForResource:@"en" ofType:@"lproj"];
         NSBundle* english = path ? [NSBundle bundleWithPath:path] : nil;
         localized = [english localizedStringForKey:key value:key table:nil] ?: key;

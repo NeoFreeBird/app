@@ -29,6 +29,7 @@
 - (NSString*)pageTitleKey;
 - (NSString*)pageSubtitleKey;
 - (void)buildSettingsList;
+- (NSString*)subtitleForEntry:(NSDictionary*)entry;
 
 - (void)updateVisibleToggles;
 - (void)switchChanged:(UISwitch*)sender;
