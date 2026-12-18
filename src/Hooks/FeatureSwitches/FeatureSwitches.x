@@ -205,6 +205,16 @@ static __thread NSUInteger NFBLiquidGlassInstallationDepth;
 
 %end
 
+// MARK: - High quality videos
+
+%hook TAVTechnologicalPlayerInternalState
+
+- (BOOL)allowsRaisedMaximumResolution {
+    return [BHTSettings boolForKey:@"auto_highest_load"] ? YES : %orig;
+}
+
+%end
+
 // MARK: - Promoted content
 
 %hook TFNTwitterAPICommandContext
