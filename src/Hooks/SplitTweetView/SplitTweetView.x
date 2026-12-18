@@ -11,6 +11,27 @@ static const CGFloat BHTSplitTweetPrimaryWidthFraction = 0.55;
 @property (nonatomic, readonly) UINavigationController* currentTabNavigationController;
 @end
 
+@interface BHTSplitTweetState ()
+@property (nonatomic, weak) UIViewController* closingHomePager;
+@end
+
+static UIViewController* BHTHomePager(UINavigationController* primary) {
+    UIViewController* home = primary.topViewController;
+    if (![home isKindOfClass:NSClassFromString(@"_TtC32TwitterHomeFeatureImplementation35HomeTimelineContainerViewController")]) {
+        return nil;
+    }
+    Class segmentedClass = NSClassFromString(@"_TtC10TFNUISwift29LegacySegmentedViewController");
+    for (UIViewController* child in home.childViewControllers) {
+        if ([child isKindOfClass:segmentedClass] && child.isViewLoaded) {
+            _TtC10TFNUISwift29LegacySegmentedViewController* tabs = (id)child;
+            if ([tabs respondsToSelector:@selector(pagingViewController)]) {
+                return tabs.pagingViewController;
+            }
+        }
+    }
+    return nil;
+}
+
 @implementation BHTSplitTweetHostController
 
 - (instancetype)initWithContent:(UIViewController*)content detail:(UINavigationController*)detail {
@@ -267,8 +288,16 @@ static const CGFloat BHTSplitTweetPrimaryWidthFraction = 0.55;
     }
 }
 
+- (void)finishClosingDetail {
+    [self discardHiddenDetail];
+    self.closingHomePager = nil;
+}
+
 - (void)clearDetailAnimated:(BOOL)animated {
     [self.glassHost finishColumnAnimation];
+    if (self.active && !self.collapsed) {
+        self.closingHomePager = BHTHomePager([self currentPrimary]);
+    }
     [self restoreCloseItem];
     self.active = NO;
     self.collapsed = NO;
@@ -280,11 +309,11 @@ static const CGFloat BHTSplitTweetPrimaryWidthFraction = 0.55;
         [self.glassHost setDetailVisible:NO
                                 animated:animated
                               completion:^{
-                                  [weakSelf discardHiddenDetail];
+                                  [weakSelf finishClosingDetail];
                               }];
     } else {
         [self setDetailVisible:NO animated:animated];
-        if (!animated || UIAccessibilityIsReduceMotionEnabled()) [self discardHiddenDetail];
+        if (!self.nativeColumnTransitioning) [self finishClosingDetail];
     }
 }
 
@@ -561,7 +590,7 @@ static const CGFloat BHTSplitTweetPrimaryWidthFraction = 0.55;
     // transition:NO at completion.
     if (state && !state.glassHost && removeSubviews && !prelayout) {
         state.nativeColumnTransitioning = NO;
-        [state discardHiddenDetail];
+        [state finishClosingDetail];
         [state scheduleUpdate];
     }
 }
@@ -572,7 +601,20 @@ static const CGFloat BHTSplitTweetPrimaryWidthFraction = 0.55;
 
     %group BHTIPadTweetColumn
 
-    %hook T1AppSplitViewController
+    %hook _TtC10TFNUISwift26LegacyPagingViewController
+
+- (void)scrollViewDidScroll:(UIScrollView*)scrollView {
+    if (BHTTweetStateForController((UIViewController*)self).closingHomePager == (id)self &&
+        !scrollView.tracking && !scrollView.dragging && !scrollView.decelerating) {
+        // Tell X to just reposition the page and not change it.
+        return;
+    }
+    %orig;
+}
+
+%end
+
+%hook T1AppSplitViewController
 
 - (void)viewDidLayoutSubviews {
     %orig;
