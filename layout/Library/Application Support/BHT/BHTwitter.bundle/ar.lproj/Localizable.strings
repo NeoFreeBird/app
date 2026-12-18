@@ -50,6 +50,8 @@
 "HIDE_WHO_TO_FOLLOW_DETAIL" = "إزالة اقتراحات المتابعة.";
 "HIDE_TIMELINE_PROMPTS_TITLE" = "إخفاء لافتات الخط الزمني";
 "HIDE_TIMELINE_PROMPTS_DETAIL" = "إزالة لافتات مثل «إضافة جهات الاتصال».";
+"DEFAULT_FOLLOWING_TITLE" = "«أتابعهم» افتراضيًا";
+"DEFAULT_FOLLOWING_DETAIL" = "فتح التطبيق دائمًا على «أتابعهم» بدل «لك».";
 "HIDE_VIDEOS_FOR_YOU_TITLE" = "إخفاء «فيديوهات لك»";
 "HIDE_VIDEOS_FOR_YOU_DETAIL" = "إخفاء قسم «فيديوهات لك» من خطك الزمني.";
 "HIDE_SPACES_TITLE" = "إخفاء شريط المساحات";
@@ -299,6 +301,8 @@
 "FETCHING_PROGRESS_TITLE" = "لحظة فقط…";
 "DOWNLOAD_AS_GIF_OPTION_TITLE" = "تنزيل بصيغة GIF";
 "DOWNLOAD_AS_MP4_OPTION_TITLE" = "تنزيل بصيغة MP4";
+"DOWNLOAD_VIDEO_OPTION_TITLE" = "تنزيل الفيديو";
+"DOWNLOAD_AUDIO_OPTION_TITLE" = "تنزيل الصوت";
 "DOWNLOAD_ALL_VIDEOS_OPTION_TITLE" = "تنزيل جميع الفيديوهات";
 "APP_ICON_SETTINGS_MAC_ALERT_TITLE" = "تعذّر تغيير الأيقونة";
 "APP_ICON_SETTINGS_MAC_ALERT_MESSAGE" = "لا يمكن تغيير أيقونة التطبيق على macOS بسبب قيود تفرضها Apple.";
@@ -339,6 +343,7 @@
 "PASSWORD_LABEL" = "كلمة المرور";
 "LOG_IN_ACTION_LABEL" = "تسجيل الدخول";
 "LOG_IN_TITLE" = "تسجيل الدخول";
+"WEB_LOGIN_RETRY" = "تعذّرت إضافة حسابك. جارٍ إعادة المحاولة…";
 "WEB_LOGIN_FINISH_ACTION" = "إتمام تسجيل الدخول";
 "WEB_LOGIN_NOT_READY_TITLE" = "لم يكتمل تسجيل الدخول";
 "WEB_LOGIN_SESSION_NOT_READY_MESSAGE" = "جلسة تسجيل الدخول غير جاهزة بعد. أكمل تسجيل الدخول من هذه الصفحة، ثم اضغط على «إتمام تسجيل الدخول» مجددًا.";
@@ -402,3 +407,13 @@
 "COMPOSITION_COMPLETE_SENDING_TWEET_TOAST_NOTIFICATION_MESSAGE" = "أُرسل ردك!";
 "DM_MESSAGE_ACTION_OPEN_GENERIC_TITLE" = "فتح التغريدة";
 "DISMISS_LABEL" = "إغلاق";
+"ACCOUNT_CREATION_DATE_FORMAT_TITLE" = "تنسيق التاريخ";
+"ACCOUNT_CREATION_DATE_TIME_FORMAT_TITLE" = "تنسيق الوقت";
+"ACCOUNT_CREATION_DATE_DMY" = "يوم/شهر/سنة";
+"ACCOUNT_CREATION_DATE_MDY" = "شهر/يوم/سنة";
+"ACCOUNT_CREATION_DATE_YMD" = "سنة-شهر-يوم";
+"ACCOUNT_CREATION_DATE_LONG" = "تاريخ طويل";
+"ACCOUNT_CREATION_DATE_DEFAULT" = "تلقائي";
+"ACCOUNT_CREATION_DATE_NO_TIME" = "لا تعرض الوقت";
+"ACCOUNT_CREATION_DATE_24H" = "24 ساعة";
+"ACCOUNT_CREATION_DATE_12H" = "12 ساعة";
