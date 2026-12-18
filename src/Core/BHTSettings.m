@@ -249,7 +249,16 @@ static NSDictionary<NSString*, NSDictionary*>* BHTSettingsPages(void) {
                     @{
                         @"key": @"profile_date_style",
                         @"default": @0,
-                        @"type": @"toggle",
+                        @"type": @"compactButton",
+                        @"titleKey": @"ACCOUNT_CREATION_DATE_FORMAT_TITLE",
+                        @"action": @"showProfileFormatPicker:",
+                        @"parentKey": @"copy_profile_info"
+                    },
+                    @{
+                        @"key": @"profile_time_format",
+                        @"type": @"compactButton",
+                        @"titleKey": @"ACCOUNT_CREATION_DATE_TIME_FORMAT_TITLE",
+                        @"action": @"showProfileFormatPicker:",
                         @"parentKey": @"copy_profile_info"
                     },
                     @{

@@ -117,10 +117,9 @@ NSArray<BHTFeatureSwitchRule*>* BHTFeatureSwitchRules(void) {
             // read only by Grok.GrokFeatureAccess.
             BHTPatternSwitches(@"ios_button_layout_fix", @"_enabled", @"hide_grok_create", @NO, nil),
 
-            // Grok analyze: every tweet-side show decision gates on this backend switch
-            // before consulting the per-tweet flag.
             BHTSettingSwitches(@[
                 @"grok_ios_author_view_analyze_button_via_backend_enabled",
+                @"ios_ui_inline_actions_grok_replaces_view_count_enabled",
             ],
                                @"hide_grok_analyze", @NO, nil),
 

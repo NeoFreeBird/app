@@ -223,5 +223,6 @@
 
 @interface _TtC10TFNUISwift29LegacySegmentedViewController : UIViewController
 @property (nonatomic, readonly) id dataSource;
+@property (nonatomic, readonly) UIViewController* pagingViewController;
 - (void)setSelectedIndex:(long long)index animated:(BOOL)animated;
 @end
