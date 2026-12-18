@@ -23,8 +23,8 @@ NSInteger NFBProfileTimeFormatForStyle(NSInteger style) {
 void NFBSaveProfileDateFormats(NSInteger dateFormat, NSInteger timeFormat) {
     // Keep the saved values for existing date and time combinations.
     NSInteger style = dateFormat == NFBDefaultDateFormat && timeFormat == 0
-        ? 0
-        : 1 + dateFormat * NFBTimeFormats + timeFormat;
+                          ? 0
+                          : 1 + dateFormat * NFBTimeFormats + timeFormat;
     [[NSUserDefaults standardUserDefaults] setInteger:style forKey:@"profile_date_style"];
 }
 

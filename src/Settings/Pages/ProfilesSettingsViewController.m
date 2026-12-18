@@ -6,9 +6,9 @@
 //
 
 #import "Settings/Pages/ProfilesSettingsViewController.h"
+#import <objc/runtime.h>
 #import "Core/BHTBundle.h"
 #import "Hooks/Profile/AccountCreationDate.h"
-#import <objc/runtime.h>
 
 extern void applySquareAvatarsSetting(void);
 
