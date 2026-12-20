@@ -175,7 +175,10 @@
             [tableView dequeueReusableCellWithIdentifier:@"CompactButtonCell"
                                             forIndexPath:indexPath];
         NSString* title = [self localizedTitleForEntry:toggleData];
-        [cell configureWithTitle:title subtitle:[self subtitleForEntry:toggleData]];
+        NSString* detailKey = toggleData[@"detailKey"];
+        NSString* detail = detailKey ? [[BHTBundle sharedBundle] localizedStringForKey:detailKey] : @"";
+        if ([detail isEqualToString:detailKey]) detail = @"";
+        [cell configureWithTitle:title subtitle:[self subtitleForEntry:toggleData] detail:detail];
         return cell;
     } else if ([type isEqualToString:@"button"]) {
         ModernSettingsTableViewCell* cell = [tableView dequeueReusableCellWithIdentifier:@"ButtonCell"

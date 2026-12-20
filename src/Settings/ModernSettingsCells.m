@@ -241,6 +241,12 @@ static const CGFloat ListRowSpacing = 8;
 
 @end
 
+@interface ModernSettingsCompactButtonCell ()
+@property (nonatomic, strong) UILabel* detailLabel;
+@property (nonatomic, strong) NSLayoutConstraint* detailTop;
+@property (nonatomic, strong) NSLayoutConstraint* detailHeight;
+@end
+
 @implementation ModernSettingsCompactButtonCell
 
 - (instancetype)initWithStyle:(UITableViewCellStyle)style
@@ -270,6 +276,14 @@ static const CGFloat ListRowSpacing = 8;
     [self updateSubtitleColor];
     [self.contentView addSubview:self.subtitleLabel];
 
+    self.detailLabel = [[UILabel alloc] init];
+    self.detailLabel.translatesAutoresizingMaskIntoConstraints = NO;
+    self.detailLabel.font = [fontGroup performSelector:@selector(subtext2Font)];
+    self.detailLabel.numberOfLines = 0;
+    self.detailLabel.hidden = YES;
+    [self.contentView addSubview:self.detailLabel];
+    [self updateSubtitleColor];
+
     self.chevronImageView = [[UIImageView alloc] init];
     self.chevronImageView.translatesAutoresizingMaskIntoConstraints = NO;
     self.chevronImageView.contentMode = UIViewContentModeScaleAspectFit;
@@ -281,25 +295,30 @@ static const CGFloat ListRowSpacing = 8;
 }
 
 - (void)setupConstraints {
+    self.detailTop = [self.detailLabel.topAnchor constraintEqualToAnchor:self.titleLabel.bottomAnchor];
+    self.detailHeight = [self.detailLabel.heightAnchor constraintEqualToConstant:0];
     [NSLayoutConstraint activateConstraints:@[
         [self.titleLabel.leadingAnchor constraintEqualToAnchor:self.contentView.leadingAnchor
                                                       constant:20],
-        [self.titleLabel.centerYAnchor constraintEqualToAnchor:self.contentView.centerYAnchor],
         [self.titleLabel.topAnchor constraintEqualToAnchor:self.contentView.topAnchor
                                                   constant:16],
-        [self.titleLabel.bottomAnchor constraintEqualToAnchor:self.contentView.bottomAnchor
-                                                     constant:-16],
+        [self.detailLabel.leadingAnchor constraintEqualToAnchor:self.titleLabel.leadingAnchor],
+        [self.detailLabel.trailingAnchor constraintEqualToAnchor:self.chevronImageView.trailingAnchor],
+        self.detailTop,
+        self.detailHeight,
+        [self.detailLabel.bottomAnchor constraintEqualToAnchor:self.contentView.bottomAnchor
+                                                      constant:-16],
 
         [self.subtitleLabel.leadingAnchor
             constraintGreaterThanOrEqualToAnchor:self.titleLabel.trailingAnchor
                                         constant:16],
         [self.subtitleLabel.trailingAnchor constraintEqualToAnchor:self.chevronImageView.leadingAnchor
                                                           constant:-8],
-        [self.subtitleLabel.centerYAnchor constraintEqualToAnchor:self.contentView.centerYAnchor],
+        [self.subtitleLabel.centerYAnchor constraintEqualToAnchor:self.titleLabel.centerYAnchor],
 
         [self.chevronImageView.trailingAnchor constraintEqualToAnchor:self.contentView.trailingAnchor
                                                              constant:-20],
-        [self.chevronImageView.centerYAnchor constraintEqualToAnchor:self.contentView.centerYAnchor],
+        [self.chevronImageView.centerYAnchor constraintEqualToAnchor:self.titleLabel.centerYAnchor],
         [self.chevronImageView.widthAnchor constraintEqualToConstant:18],
         [self.chevronImageView.heightAnchor constraintEqualToConstant:18]
     ]];
@@ -312,8 +331,19 @@ static const CGFloat ListRowSpacing = 8;
 }
 
 - (void)configureWithTitle:(NSString*)title subtitle:(NSString*)subtitle {
+    [self configureWithTitle:title subtitle:subtitle detail:@""];
+}
+
+- (void)configureWithTitle:(NSString*)title
+                  subtitle:(NSString*)subtitle
+                    detail:(NSString*)detail {
     self.titleLabel.text = title;
     self.subtitleLabel.text = subtitle;
+    self.detailLabel.text = detail;
+    BOOL hasDetail = detail.length > 0;
+    self.detailLabel.hidden = !hasDetail;
+    self.detailTop.constant = hasDetail ? 4 : 0;
+    self.detailHeight.active = !hasDetail;
 }
 
 - (void)updateChevronColor {
@@ -334,6 +364,7 @@ static const CGFloat ListRowSpacing = 8;
     id colorPalette = [currentPalette colorPalette];
     UIColor* subtitleColor = [colorPalette performSelector:@selector(tabBarItemColor)];
     self.subtitleLabel.textColor = subtitleColor;
+    self.detailLabel.textColor = subtitleColor;
 }
 
 - (void)traitCollectionDidChange:(UITraitCollection*)previousTraitCollection {
@@ -346,6 +377,7 @@ static const CGFloat ListRowSpacing = 8;
         id fontGroup = [BHTManager sharedFontGroup];
         self.titleLabel.font = [fontGroup performSelector:@selector(bodyBoldFont)];
         self.subtitleLabel.font = [fontGroup performSelector:@selector(subtext2Font)];
+        self.detailLabel.font = [fontGroup performSelector:@selector(subtext2Font)];
     }
 }
 
