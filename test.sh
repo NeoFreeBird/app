@@ -45,3 +45,7 @@ xcrun --sdk macosx clang -fobjc-arc -fblocks -Isrc -framework Foundation \
     tests/DeferredResumeTests.m src/Hooks/WebCreateTweet/DeferredResume.m \
     -o "$TEST_DIR/DeferredResumeTests"
 "$TEST_DIR/DeferredResumeTests"
+
+xcrun --sdk macosx clang -fobjc-arc -Isrc -framework Foundation \
+    tests/RetweetHydrationTests.m -o "$TEST_DIR/RetweetHydrationTests"
+"$TEST_DIR/RetweetHydrationTests"
