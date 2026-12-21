@@ -214,12 +214,12 @@ NSArray<BHTFeatureSwitchRule*>* BHTFeatureSwitchRules(void) {
                 @"ios_ui_quote_tweet_multi_media_carousel_enabled",
             ],
                                @"disable_media_carousel", @NO, nil),
-            BHTFixedSwitches(@[
-                @"ios_liquid_glass_redesign_quick_composer_enabled",
-            ],
-                             @NO),
 
-            BHTPatternSwitches(@"ios_liquid_glass", nil, @"liquid_glass", @YES, nil),
+            BHTPatternSwitches(@"ios_liquid_glass_", @"_enabled", @"liquid_glass", @YES, @NO),
+            BHTSettingSwitches(@[
+                @"ios_jetfuel_liquid_glass_enabled",
+            ],
+                               @"liquid_glass", nil, @NO),
 
             // Vertical tab rail (X 12.46+): the glass tab bar moves into the iOS 27.1
             // vertical bar. X parses the FAB placement as "top" or "bottom".
@@ -234,7 +234,7 @@ NSArray<BHTFeatureSwitchRule*>* BHTFeatureSwitchRules(void) {
             BHTSettingSwitches(@[
                 @"xchat_liquid_glass_convo_header_enabled",
             ],
-                               @"liquid_glass", @YES, nil),
+                               @"liquid_glass", @YES, @NO),
 
             // Video captions
             BHTSettingSwitches(@[
