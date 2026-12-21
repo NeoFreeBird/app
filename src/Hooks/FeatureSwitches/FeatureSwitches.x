@@ -561,11 +561,6 @@ static __thread NSUInteger NFBLiquidGlassInstallationDepth;
 
 %hook _TtC14T1TwitterSwift27LiquidGlassRedesignFeatures
 
-- (instancetype)initWithFeatureSwitches:(id)switches
-                isSecondFactorSatisfied:(BOOL)satisfied {
-    return %orig(switches, NFBLiquidGlassEnabled());
-}
-
 - (BOOL)isRedesignEnabled {
     return NFBLiquidGlassEnabled();
 }
