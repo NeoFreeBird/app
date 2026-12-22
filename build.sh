@@ -148,8 +148,7 @@ case "$MODE" in
     dylibs=(.theos/obj/debug/libbhFLEX.dylib)
     if [[ "$NO_SIDELOAD_FIX" == 1 ]]; then
       say "Skipping zxPluginsInject."
-      # The Makefile uses ifdef SIDELOADED to include zxPluginsInject.
-      make SIDELOADED=
+      make SIDELOADED=1 NO_SIDELOAD_FIX=1
     else
       dylibs=(.theos/obj/debug/zxPluginsInject.dylib "${dylibs[@]}")
       make SIDELOADED=1
