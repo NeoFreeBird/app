@@ -30,6 +30,9 @@
 @property (nonatomic, strong) UILabel* subtitleLabel;
 @property (nonatomic, strong) UIImageView* chevronImageView;
 - (void)configureWithTitle:(NSString*)title subtitle:(NSString*)subtitle;
+- (void)configureWithTitle:(NSString*)title
+                  subtitle:(NSString*)subtitle
+                    detail:(NSString*)detail;
 @end
 
 @interface ModernSettingsToggleCell : UITableViewCell

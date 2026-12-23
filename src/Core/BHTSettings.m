@@ -251,6 +251,7 @@ static NSDictionary<NSString*, NSDictionary*>* BHTSettingsPages(void) {
                         @"default": @0,
                         @"type": @"compactButton",
                         @"titleKey": @"ACCOUNT_CREATION_DATE_FORMAT_TITLE",
+                        @"detailKey": @"ACCOUNT_CREATION_DATE_FORMAT_DETAIL",
                         @"action": @"showProfileFormatPicker:",
                         @"parentKey": @"copy_profile_info"
                     },
@@ -258,6 +259,7 @@ static NSDictionary<NSString*, NSDictionary*>* BHTSettingsPages(void) {
                         @"key": @"profile_time_format",
                         @"type": @"compactButton",
                         @"titleKey": @"ACCOUNT_CREATION_DATE_TIME_FORMAT_TITLE",
+                        @"detailKey": @"ACCOUNT_CREATION_DATE_TIME_FORMAT_DETAIL",
                         @"action": @"showProfileFormatPicker:",
                         @"parentKey": @"copy_profile_info"
                     },

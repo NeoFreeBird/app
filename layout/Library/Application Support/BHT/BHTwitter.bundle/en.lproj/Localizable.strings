@@ -411,6 +411,8 @@
 // Account creation date
 "ACCOUNT_CREATION_DATE_FORMAT_TITLE" = "Date format";
 "ACCOUNT_CREATION_DATE_TIME_FORMAT_TITLE" = "Time format";
+"ACCOUNT_CREATION_DATE_FORMAT_DETAIL" = "Customizes how the account creation date appears on the profile you’re viewing.";
+"ACCOUNT_CREATION_DATE_TIME_FORMAT_DETAIL" = "Customizes how the account creation time appears on the profile you’re viewing.";
 "ACCOUNT_CREATION_DATE_DMY" = "DD/MM/YYYY";
 "ACCOUNT_CREATION_DATE_MDY" = "MM/DD/YYYY";
 "ACCOUNT_CREATION_DATE_YMD" = "YYYY-MM-DD";
