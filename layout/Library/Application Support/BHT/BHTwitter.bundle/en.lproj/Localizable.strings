@@ -209,6 +209,8 @@
 "MODERN_SETTINGS_SEARCH_SUBTITLE" = "Change what you see in the Search tab.";
 "NO_HISTORY_TITLE" = "No search history";
 "NO_HISTORY_DETAIL" = "Twitter will no longer keep track of your searches.";
+"DEFAULT_LATEST_SEARCH_TITLE" = "Default to latest search results";
+"DEFAULT_LATEST_SEARCH_DETAIL" = "Always show the latest search results instead of the top results.";
 "HIDE_TRENDS_TITLE" = "Hide trending content";
 "HIDE_TRENDS_DETAIL" = "Show only the search bar on the Explore tab, hiding all trends, news and the page tabs.";
 "HIDE_TREND_VIDEOS_TITLE" = "No trending videos";
