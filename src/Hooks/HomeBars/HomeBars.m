@@ -1,28 +1,5 @@
 #import "HomeBars.h"
 
-// Applies a toggle without relaunching. Hiding rewrites the UNCHANGED pinned
-// list purely to republish — updatePinnedTimelines: persists server-side, so
-// anything else would unpin for real; the delegate hook below swaps in the
-// empty list on the way through.
-void applyHideCustomTimelinesSetting(void) {
-    NSObject* repository = PinnedTimelinesRepository;
-    if (!repository) {
-        return;
-    }
-
-    if ([BHTSettings boolForKey:@"hide_custom_timelines"]) {
-        NSArray* models = LastPinnedTimelineModels;
-        if (models.count > 0) {
-            PinnedTimelinesWriteBypass = YES;
-            ((void (*)(id, SEL, id))objc_msgSend)(repository, @selector(updatePinnedTimelines:), models);
-            PinnedTimelinesWriteBypass = NO;
-        }
-    } else if ([repository respondsToSelector:@selector(fetchPinnedTimelinesWithThrottleEnabled:)]) {
-        ((void (*)(id, SEL, BOOL))objc_msgSend)(
-            repository, @selector(fetchPinnedTimelinesWithThrottleEnabled:), NO);
-    }
-}
-
 // The trailing accessory is only reconfigured while the strip is showing, so a
 // button built before hiding mid-session survives; sync its visibility here. The
 // property is a Swift lazy var whose storage ivar KVC can't see, hence the fallback.

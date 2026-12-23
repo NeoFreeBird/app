@@ -52,11 +52,13 @@
 "HIDE_TIMELINE_PROMPTS_DETAIL" = "Remove banners like 'Add contacts'.";
 "DEFAULT_FOLLOWING_TITLE" = "Default to 'Following'";
 "DEFAULT_FOLLOWING_DETAIL" = "Always open the app to 'Following' instead of 'For you'.";
+"HIDE_FOR_YOU_TITLE" = "Hide 'For You'";
+"HIDE_FOR_YOU_DETAIL" = "Remove the 'For You' tab from Home. Restart the app to apply changes.";
 "HIDE_VIDEOS_FOR_YOU_TITLE" = "Hide 'Videos for you'";
 "HIDE_VIDEOS_FOR_YOU_DETAIL" = "Hides the 'Videos for you' module in your timeline.";
 "HIDE_SPACES_TITLE" = "Hide the Spaces bar";
 "HIDE_CUSTOM_TIMELINES_TITLE" = "Hide custom timelines";
-"HIDE_CUSTOM_TIMELINES_DETAIL" = "Remove the Add button from the home timeline tabs.";
+"HIDE_CUSTOM_TIMELINES_DETAIL" = "Remove the Add button from the home timeline tabs.Restart the app to apply changes.";
 "SHOW_QUOTE_NUMBERS_TITLE" = "Show quote numbers";
 "SHOW_QUOTE_NUMBERS_DETAIL" = "Show the number of quotes and retweets a Tweet has received.";
 "SHOW_UNROUNDED_QUOTE_NUMBERS_TITLE" = "Show unrounded quote numbers";
