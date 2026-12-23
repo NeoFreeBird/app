@@ -197,7 +197,7 @@ static NSString* PinID(id page) {
     [self performNativeUpdate:update];
 }
 
-// Feed the Swift pager everything it needs to know about the native tab container. 
+// Feed the Swift pager everything it needs to know about the native tab container.
 // Prevents crashes since I no longer am trying to fight against the Swift container with Objective-C.
 - (void)performNativeUpdate:(void (^)(void))update {
     id<NFBHomePager> pager = _pager;
