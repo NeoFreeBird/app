@@ -297,6 +297,9 @@
 "CUSTOM_FONTS_NAVIGATION_BUTTON_TITLE" = "Custom fonts";
 "CUSTOM_FONTS_MENU_TITLE" = "\nChoose a font";
 "CUSTOM_FONTS_TUT_ALERT_MESSAGE" = "No custom fonts yet. Install some with the iFont app from the App Store.";
+"FONT_IMPORT_ACTION_TITLE" = "Import font file...";
+"FONT_IMPORT_FAILED_TITLE" = "Font could not be imported";
+"FONT_IMPORT_INVALID_MESSAGE" = "This file does not contain a usable font. Use a .ttf or .otf file.";
 "DOWNLOAD_MENU_TITLE" = "\nChoose video quality";
 "FETCHING_PROGRESS_TITLE" = "Just a second...";
 "DOWNLOAD_AS_GIF_OPTION_TITLE" = "Download as GIF";
