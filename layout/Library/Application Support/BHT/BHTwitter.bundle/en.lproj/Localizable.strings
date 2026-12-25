@@ -50,6 +50,8 @@
 "HIDE_WHO_TO_FOLLOW_DETAIL" = "Remove follow suggestions.";
 "HIDE_TIMELINE_PROMPTS_TITLE" = "No timeline prompts";
 "HIDE_TIMELINE_PROMPTS_DETAIL" = "Remove banners like 'Add contacts'.";
+"DEFAULT_FOLLOWING_TITLE" = "Default to 'Following'";
+"DEFAULT_FOLLOWING_DETAIL" = "Always open the app to 'Following' instead of 'For you'.";
 "HIDE_VIDEOS_FOR_YOU_TITLE" = "Hide 'Videos for you'";
 "HIDE_VIDEOS_FOR_YOU_DETAIL" = "Hides the 'Videos for you' module in your timeline.";
 "HIDE_SPACES_TITLE" = "Hide the Spaces bar";
@@ -97,7 +99,7 @@
 "DOWNLOAD_VIDEOS_TITLE" = "Download media";
 "DOWNLOAD_VIDEOS_DETAIL" = "Save videos or GIFs right from the Tweet overflow menu.";
 "DOWNLOAD_HIGHEST_QUALITY_TITLE" = "Always download highest quality";
-"DOWNLOAD_HIGHEST_QUALITY_DETAIL" = "Skip the quality picker and save the best MP4 straight away.";
+"DOWNLOAD_HIGHEST_QUALITY_DETAIL" = "Skip the quality picker and choose to download the best MP4 or just its audio.";
 "DOWNLOAD_ALL_VIDEOS_TITLE" = "Download all videos";
 "DOWNLOAD_ALL_VIDEOS_DETAIL" = "Add an option to download every video in a Tweet.";
 "DIRECT_SAVE_TITLE" = "Save to Photos";
@@ -299,6 +301,8 @@
 "FETCHING_PROGRESS_TITLE" = "Just a second...";
 "DOWNLOAD_AS_GIF_OPTION_TITLE" = "Download as GIF";
 "DOWNLOAD_AS_MP4_OPTION_TITLE" = "Download as MP4";
+"DOWNLOAD_VIDEO_OPTION_TITLE" = "Download video";
+"DOWNLOAD_AUDIO_OPTION_TITLE" = "Download audio";
 "DOWNLOAD_ALL_VIDEOS_OPTION_TITLE" = "Download all videos";
 "APP_ICON_SETTINGS_MAC_ALERT_TITLE" = "Icon change failed";
 "APP_ICON_SETTINGS_MAC_ALERT_MESSAGE" = "Icons can't be changed on macOS, this is an Apple limitation.";
@@ -338,7 +342,8 @@
 "PHONE_OR_EMAIL_OR_USERNAME_LABEL" = "Phone, email, or username";
 "PASSWORD_LABEL" = "Password";
 "LOG_IN_ACTION_LABEL" = "Log in";
-"LOG_IN_TITLE" = "Log in";
+"LOG_IN_TITLE" = "Log in to X";
+"WEB_LOGIN_RETRY" = "Couldn’t add your account. Retrying…";
 "WEB_LOGIN_FINISH_ACTION" = "Finish login";
 "WEB_LOGIN_NOT_READY_TITLE" = "Couldn't finish login";
 "WEB_LOGIN_SESSION_NOT_READY_MESSAGE" = "Your login session isn't ready yet. Finish signing in on this page, then tap Finish login again.";
@@ -402,3 +407,15 @@
 "COMPOSITION_COMPLETE_SENDING_TWEET_TOAST_NOTIFICATION_MESSAGE" = "Your reply has been sent!";
 "DM_MESSAGE_ACTION_OPEN_GENERIC_TITLE" = "Open Tweet";
 "DISMISS_LABEL" = "Dismiss";
+
+// Account creation date
+"ACCOUNT_CREATION_DATE_FORMAT_TITLE" = "Date format";
+"ACCOUNT_CREATION_DATE_TIME_FORMAT_TITLE" = "Time format";
+"ACCOUNT_CREATION_DATE_DMY" = "DD/MM/YYYY";
+"ACCOUNT_CREATION_DATE_MDY" = "MM/DD/YYYY";
+"ACCOUNT_CREATION_DATE_YMD" = "YYYY-MM-DD";
+"ACCOUNT_CREATION_DATE_LONG" = "Long date";
+"ACCOUNT_CREATION_DATE_DEFAULT" = "Automatic";
+"ACCOUNT_CREATION_DATE_NO_TIME" = "Don't show time";
+"ACCOUNT_CREATION_DATE_24H" = "24-hour";
+"ACCOUNT_CREATION_DATE_12H" = "12-hour";

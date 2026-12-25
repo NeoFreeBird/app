@@ -1,5 +1,6 @@
 #import "Timeline.h"
 #import "../Ads/Ads.h"
+#import "../ReplySorting/ConversationOrder.h"
 #import "TimelineLayout.h"
 
 // MARK: - Hide "Discover more", who-to-follow and prompts
@@ -141,7 +142,7 @@
 
 @end
 
-// MARK: - Videos for you module
+// MARK: - Conversation order and Videos for you
 
 %hook TNLResponseInfo
 
@@ -150,8 +151,16 @@
                                  source:(NSInteger)source
                                    data:(NSData*)data
                      temporarySavedFile:(id)temporarySavedFile {
-    if ([BHTSettings boolForKey:@"hide_videos_for_you"] && data &&
-        IsGraphQLResponse(request.URL)) {
+    if (!data || !IsGraphQLResponse(request.URL)) {
+        return %orig;
+    }
+
+    NSString* operation = request.URL.lastPathComponent;
+    if ([operation isEqualToString:@"ConversationTimeline"] || [operation isEqualToString:@"TweetDetail"]) {
+        data = RepairLikedConversationOrder(data, GraphQLRequestVariables(request));
+    }
+
+    if ([BHTSettings boolForKey:@"hide_videos_for_you"]) {
         NSData* marker = [@"video-carousel-" dataUsingEncoding:NSUTF8StringEncoding];
         if ([data rangeOfData:marker options:0 range:NSMakeRange(0, data.length)].location !=
             NSNotFound) {

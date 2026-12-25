@@ -114,16 +114,41 @@
                         error:nil];
 }
 + (void)showSaveVC:(NSURL*)url {
-    UIActivityViewController* acVC =
+    [self showSaveVC:url fromSourceView:nil];
+}
+
++ (void)showSaveVC:(NSURL*)url fromSourceView:(UIView*)sourceView {
+    UIWindow* sourceWindow = sourceView.window;
+    UIViewController* presenter = sourceWindow
+                                      ? topMostControllerInWindow(sourceWindow)
+                                      : topMostController();
+    UIWindow* window = presenter.viewIfLoaded.window;
+    if (!window) {
+        return;
+    }
+
+    UIActivityViewController* activityController =
         [[UIActivityViewController alloc] initWithActivityItems:@[url]
                                           applicationActivities:nil];
-    if (is_iPad()) {
-        acVC.popoverPresentationController.sourceView = topMostController().view;
-        acVC.popoverPresentationController.sourceRect =
-            CGRectMake(topMostController().view.bounds.size.width / 2.0,
-                       topMostController().view.bounds.size.height / 2.0, 1.0, 1.0);
+    if (presenter.traitCollection.userInterfaceIdiom == UIUserInterfaceIdiomPad) {
+        activityController.modalPresentationStyle = UIModalPresentationPopover;
+        UIPopoverPresentationController* popover = activityController.popoverPresentationController;
+        if (sourceWindow == window && !CGRectIsEmpty(sourceView.bounds)) {
+            if (@available(iOS 16.0, *)) {
+                popover.sourceItem = sourceView;
+            } else {
+                popover.sourceView = sourceView;
+                popover.sourceRect = sourceView.bounds;
+            }
+        } else {
+            // Downloads can finish after their initiating menu has been dismissed.
+            CGRect safeArea = window.safeAreaLayoutGuide.layoutFrame;
+            popover.sourceView = window;
+            popover.sourceRect = CGRectMake(CGRectGetMidX(safeArea), CGRectGetMidY(safeArea), 1.0, 1.0);
+            popover.permittedArrowDirections = 0;
+        }
     }
-    [topMostController() presentViewController:acVC animated:true completion:nil];
+    [presenter presentViewController:activityController animated:YES completion:nil];
 }
 
 + (MediaInformation*)getM3U8Information:(NSURL*)mediaURL {

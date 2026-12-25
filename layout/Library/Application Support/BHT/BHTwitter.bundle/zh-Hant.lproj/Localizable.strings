@@ -47,11 +47,11 @@
 "MODERN_SETTINGS_TIMELINES_TITLE" = "時間軸";
 "MODERN_SETTINGS_TIMELINES_SUBTITLE" = "移除廣告、跟隨建議和時間軸上的其他多餘內容。";
 "HIDE_WHO_TO_FOLLOW_TITLE" = "不顯示「推薦跟隨」";
-"HIDE_WHO_TO_FOLLOW_DETAIL" = "移除推薦跟隨的帳號建議。";
+"HIDE_WHO_TO_FOLLOW_DETAIL" = "移除推薦跟隨的帳戶建議。";
 "HIDE_TIMELINE_PROMPTS_TITLE" = "不顯示時間軸提示";
 "HIDE_TIMELINE_PROMPTS_DETAIL" = "移除「新增聯絡人」等橫幅。";
-"CONFIRM_TIMELINE_REFRESH_TITLE" = "確認重新整理時間軸";
-"CONFIRM_TIMELINE_REFRESH_DETAIL" = "重新整理時間軸前先詢問。";
+"DEFAULT_FOLLOWING_TITLE" = "預設開啟「正在跟隨」";
+"DEFAULT_FOLLOWING_DETAIL" = "開啟應用程式時一律顯示「正在跟隨」，而不是「為你推薦」。";
 "HIDE_VIDEOS_FOR_YOU_TITLE" = "隱藏「為你推薦的影片」";
 "HIDE_VIDEOS_FOR_YOU_DETAIL" = "隱藏時間軸中的「為你推薦的影片」區塊。";
 "HIDE_SPACES_TITLE" = "隱藏音訊空間標籤列";
@@ -73,8 +73,8 @@
 "HIDE_PAID_TWEETS_DETAIL" = "隱藏時間軸中標示為「付費合作關係」的推文。";
 "HIDE_QUOTE_TWEETS_TITLE" = "隱藏引用推文";
 "HIDE_QUOTE_TWEETS_DETAIL" = "隱藏時間軸中的引用推文。";
-"HIDE_VERIFIED_TWEETS_TITLE" = "隱藏認證帳號的推文";
-"HIDE_VERIFIED_TWEETS_DETAIL" = "在時間軸和回覆中隱藏認證帳號的推文，除非作者在同一討論串中回覆了他們，或你已跟隨該帳號。";
+"HIDE_VERIFIED_TWEETS_TITLE" = "隱藏認證帳戶的推文";
+"HIDE_VERIFIED_TWEETS_DETAIL" = "在時間軸和回覆中隱藏認證帳戶的推文，除非作者在同一討論串中回覆了他們，或你已跟隨該帳戶。";
 "HIDE_VIDEO_HISTORY_TITLE" = "隱藏「紀錄」中的「影片」分頁";
 "HIDE_VIDEO_HISTORY_DETAIL" = "重新啟動應用程式後，從「紀錄」中移除「影片」分頁。";
 "HIDE_ARTICLE_HISTORY_TITLE" = "隱藏「紀錄」中的「文章」分頁";
@@ -127,13 +127,13 @@
 "COPY_PROFILE_INFO_TITLE" = "複製個人資料資訊";
 "COPY_PROFILE_INFO_DETAIL" = "一鍵複製使用者名稱、簡介等資訊。";
 "FAST_BLOCK_TITLE" = "快速封鎖/靜音";
-"FAST_BLOCK_DETAIL" = "無需確認對話框即可封鎖或靜音帳號。";
+"FAST_BLOCK_DETAIL" = "無需確認對話框即可封鎖或靜音帳戶。";
 "DISABLE_ARTICLES_TITLE" = "隱藏「文章」分頁";
 "DISABLE_ARTICLES_DETAIL" = "在個人檔案頁面隱藏「文章」分頁。";
 "DISABLE_HIGHLIGHTS_TITLE" = "隱藏「精選」分頁";
 "DISABLE_HIGHLIGHTS_DETAIL" = "在個人檔案頁面隱藏「精選」分頁。";
 "HIDE_BLUE_VERIFIED_TITLE" = "隱藏 Blue 認證徽章";
-"HIDE_BLUE_VERIFIED_DETAIL" = "在推文中隱藏付費認證徽章。不包含企業或政府機構帳號。";
+"HIDE_BLUE_VERIFIED_DETAIL" = "在推文中隱藏付費認證徽章。不包含企業或政府機構帳戶。";
 "HIDE_FOLLOW_BUTTON_TITLE" = "不顯示跟隨按鈕";
 "HIDE_FOLLOW_BUTTON_DETAIL" = "隱藏推文中的「跟隨」按鈕。";
 "HIDE_MESSAGE_BUTTON_TITLE" = "不顯示私訊按鈕";
@@ -143,7 +143,7 @@
 "RESTORE_FOLLOW_BUTTON_TITLE" = "不顯示訂閱按鈕";
 "RESTORE_FOLLOW_BUTTON_DETAIL" = "隱藏推文和個人檔案中的「訂閱」按鈕。";
 "SQUARE_AVATARS_TITLE" = "方形頭像";
-"SQUARE_AVATARS_DETAIL" = "將所有人的頭像都變成像品牌帳號一樣的方形，就像舊版 Twitter 那樣。";
+"SQUARE_AVATARS_DETAIL" = "將所有人的頭像都變成像品牌帳戶一樣的方形，就像舊版 Twitter 那樣。";
 
 /* chat */
 
@@ -184,12 +184,14 @@
 "DISABLE_SENSITIVE_TWEET_WARNINGS_TITLE" = "不顯示敏感內容警告";
 "SHOW_POLL_RESULTS_TITLE" = "投票前顯示投票結果";
 "SHOW_POLL_RESULTS_DETAIL" = "在投票前將投票結果附加到選項名稱中，讓你知道其他人的投票情況。";
-"SHOW_ACCOUNT_LOCATION_TITLE" = "顯示帳號位置";
-"SHOW_ACCOUNT_LOCATION_DETAIL" = "在推文底部顯示發布該推文帳號的所在位置。";
+"SHOW_ACCOUNT_LOCATION_TITLE" = "顯示帳戶位置";
+"SHOW_ACCOUNT_LOCATION_DETAIL" = "在推文底部顯示發布該推文帳戶的所在位置。";
 "UPLOAD_FULL_HD_VIDEOS_TITLE" = "上傳全高畫質影片";
 "UPLOAD_FULL_HD_VIDEOS_DETAIL" = "解鎖上傳 1080p 高畫質影片的功能。";
 "CUSTOM_SEND_SOUND_TITLE" = "匯入傳送音效";
 "CUSTOM_SEND_SOUND_DEFAULT" = "未選擇自訂音效";
+"CUSTOM_REFRESH_PULL_SOUND_TITLE" = "匯入重新整理下拉音效";
+"CUSTOM_REFRESH_POP_SOUND_TITLE" = "匯入重新整理彈出音效";
 "BYPASS_AGE_VERIFICATION_TITLE" = "繞過年齡驗證";
 "BYPASS_AGE_VERIFICATION_DETAIL" = "略過敏感內容的年齡驗證流程。";
 "REPLY_SORTING_TITLE" = "隱藏回覆排序";
@@ -299,6 +301,8 @@
 "FETCHING_PROGRESS_TITLE" = "請稍候…";
 "DOWNLOAD_AS_GIF_OPTION_TITLE" = "下載為 GIF";
 "DOWNLOAD_AS_MP4_OPTION_TITLE" = "下載為 MP4";
+"DOWNLOAD_VIDEO_OPTION_TITLE" = "下載影片";
+"DOWNLOAD_AUDIO_OPTION_TITLE" = "下載音訊";
 "DOWNLOAD_ALL_VIDEOS_OPTION_TITLE" = "下載所有影片";
 "APP_ICON_SETTINGS_MAC_ALERT_TITLE" = "更換圖示失敗";
 "APP_ICON_SETTINGS_MAC_ALERT_MESSAGE" = "受限於 Apple 系統限制，無法在 macOS 上變更應用程式圖示。";
@@ -329,7 +333,7 @@
 "DOWNLOAD_VIDEO_NUMBER_TITLE" = "影片 %lu";
 "UNKNOWN_ERROR" = "發生未知錯誤。";
 "INSTALL_IFONT_BUTTON_TITLE" = "iFont 應用程式";
-"LEGACY_LOGIN_INFO_LABEL" = "使用你的使用者名稱和密碼登入。\n\n不支援 Google 和 Apple 帳號登入。如果你的帳號使用上述方式登入，請先為帳號設定一組密碼。";
+"LEGACY_LOGIN_INFO_LABEL" = "使用你的使用者名稱和密碼登入。\n\n不支援 Google 和 Apple 帳戶登入。如果你的帳戶使用上述方式登入，請先為帳戶設定一組密碼。";
 "LEGACY_LOGIN_MISSING_INPUT_TITLE" = "缺少登入資訊";
 "LEGACY_LOGIN_MISSING_INPUT_MESSAGE" = "請輸入使用者名稱和密碼。";
 "LEGACY_LOGIN_VERIFYING_STATUS" = "驗證中…";
@@ -339,6 +343,12 @@
 "PASSWORD_LABEL" = "密碼";
 "LOG_IN_ACTION_LABEL" = "登入";
 "LOG_IN_TITLE" = "登入";
+"WEB_LOGIN_RETRY" = "無法新增你的帳戶。重試中…";
+"WEB_LOGIN_FINISH_ACTION" = "完成登入";
+"WEB_LOGIN_NOT_READY_TITLE" = "無法完成登入";
+"WEB_LOGIN_SESSION_NOT_READY_MESSAGE" = "你的登入工作階段尚未就緒。請先在此頁面完成登入，再點選一次「完成登入」。";
+"WEB_LOGIN_ACCOUNT_NOT_READY_MESSAGE" = "你已登入，但帳戶資料尚未就緒。請在此視窗開啟首頁時間軸，等待載入完成後，再點選一次「完成登入」。";
+"WEB_LOGIN_HANDOFF_FAILED_MESSAGE" = "已找到你的登入工作階段，但應用程式無法新增你的帳戶。請點選「完成登入」再試一次。";
 "LEGACY_LOGIN_CLASSES_MISSING_MESSAGE" = "缺少登入相關類別。";
 "LEGACY_LOGIN_BUILD_COMMAND_FAILED_MESSAGE" = "無法建立登入指令。";
 "LEGACY_LOGIN_CRASH_AVOIDED_TITLE" = "已防止閃退";
@@ -349,7 +359,7 @@
 "LEGACY_LOGIN_BUILD_CHALLENGE_FAILED_MESSAGE" = "無法建立驗證要求。";
 "LEGACY_LOGIN_NO_TOKEN_MESSAGE" = "回應中沒有權杖 (Token)。";
 "LEGACY_LOGIN_FAILED_TITLE" = "登入失敗";
-"LEGACY_LOGIN_NO_ACCOUNT_MESSAGE" = "未傳回任何帳號資料。";
+"LEGACY_LOGIN_NO_ACCOUNT_MESSAGE" = "未傳回任何帳戶資料。";
 "LEGACY_LOGIN_RATE_LIMITED_TITLE" = "可能已達頻率限制 (243)";
 "LEGACY_LOGIN_RATE_LIMITED_MESSAGE" = "嘗試次數過多。請稍後再試，或切換網路／VPN 後重試。\n\n詳細資訊：\n%@";
 "LEGACY_LOGIN_UNKNOWN_ERROR" = "未知錯誤";
@@ -368,6 +378,8 @@
 "SETTINGS_RESET_SUCCESS_MESSAGE" = "已還原所有設定。請重新啟動應用程式以使所有變更生效。";
 "CUSTOM_SEND_SOUND_FAILED_TITLE" = "傳送音效匯入失敗";
 "CUSTOM_SEND_SOUND_TOO_LONG" = "你選擇的音效太長，長度必須在 7 秒以內。";
+"CUSTOM_REFRESH_SOUND_FAILED_TITLE" = "重新整理音效匯入失敗";
+"CUSTOM_REFRESH_SOUND_TOO_LONG" = "你選擇的音效太長，長度必須在 1.5 秒以內。";
 "SETTINGS_EXPORT_FAILED_TITLE" = "匯出失敗";
 "SETTINGS_EXPORT_WRITE_FAILED" = "無法建立設定檔案。";
 "SETTINGS_IMPORT_CONFIRM_TITLE" = "匯入設定？";
@@ -395,3 +407,15 @@
 "COMPOSITION_COMPLETE_SENDING_TWEET_TOAST_NOTIFICATION_MESSAGE" = "你的回覆已送出！";
 "DM_MESSAGE_ACTION_OPEN_GENERIC_TITLE" = "開啟推文";
 "DISMISS_LABEL" = "關閉";
+
+// Account creation date
+"ACCOUNT_CREATION_DATE_FORMAT_TITLE" = "日期格式";
+"ACCOUNT_CREATION_DATE_TIME_FORMAT_TITLE" = "時間格式";
+"ACCOUNT_CREATION_DATE_DMY" = "DD/MM/YYYY";
+"ACCOUNT_CREATION_DATE_MDY" = "MM/DD/YYYY";
+"ACCOUNT_CREATION_DATE_YMD" = "YYYY-MM-DD";
+"ACCOUNT_CREATION_DATE_LONG" = "完整日期";
+"ACCOUNT_CREATION_DATE_DEFAULT" = "自動";
+"ACCOUNT_CREATION_DATE_NO_TIME" = "不顯示時間";
+"ACCOUNT_CREATION_DATE_24H" = "24 小時制";
+"ACCOUNT_CREATION_DATE_12H" = "12 小時制";

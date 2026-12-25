@@ -205,6 +205,16 @@ static __thread NSUInteger NFBLiquidGlassInstallationDepth;
 
 %end
 
+// MARK: - High quality videos
+
+%hook TAVTechnologicalPlayerInternalState
+
+- (BOOL)allowsRaisedMaximumResolution {
+    return [BHTSettings boolForKey:@"auto_highest_load"] ? YES : %orig;
+}
+
+%end
+
 // MARK: - Promoted content
 
 %hook TFNTwitterAPICommandContext
@@ -487,6 +497,22 @@ static __thread NSUInteger NFBLiquidGlassInstallationDepth;
 
 %end
 
+%hook XDSSensitiveMediaOverlay
+
+// Swift callers can bypass the ObjC property accessors, but still use UIView visibility.
+- (void)setHidden:(BOOL)hidden {
+    %orig([BHTSettings boolForKey:@"disable_sensitive_tweet_warnings"] ? YES : hidden);
+}
+
+- (void)didMoveToWindow {
+    %orig;
+    if ([BHTSettings boolForKey:@"disable_sensitive_tweet_warnings"]) {
+        [(UIView*)self setHidden:YES];
+    }
+}
+
+%end
+
 // MARK: - Video upload quality
 %hook T1VideoQualityUploadSettings
 - (BOOL)shouldAllowFullHdVideoUpload:(long long)upload {
@@ -534,11 +560,6 @@ static __thread NSUInteger NFBLiquidGlassInstallationDepth;
 %end
 
 %hook _TtC14T1TwitterSwift27LiquidGlassRedesignFeatures
-
-- (instancetype)initWithFeatureSwitches:(id)switches
-                isSecondFactorSatisfied:(BOOL)satisfied {
-    return %orig(switches, NFBLiquidGlassEnabled());
-}
 
 - (BOOL)isRedesignEnabled {
     return NFBLiquidGlassEnabled();

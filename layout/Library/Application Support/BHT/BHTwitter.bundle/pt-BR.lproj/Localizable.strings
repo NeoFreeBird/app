@@ -50,6 +50,8 @@
 "HIDE_WHO_TO_FOLLOW_DETAIL" = "Remove sugestões de perfis para seguir.";
 "HIDE_TIMELINE_PROMPTS_TITLE" = "Sem avisos na timeline";
 "HIDE_TIMELINE_PROMPTS_DETAIL" = "Remove banners como 'Adicionar contatos'.";
+"DEFAULT_FOLLOWING_TITLE" = "Abrir em 'Seguindo' por padrão";
+"DEFAULT_FOLLOWING_DETAIL" = "Sempre abre o aplicativo na aba 'Seguindo' em vez de 'Para você'.";
 "HIDE_VIDEOS_FOR_YOU_TITLE" = "Ocultar 'Vídeos para você'";
 "HIDE_VIDEOS_FOR_YOU_DETAIL" = "Oculta o módulo 'Vídeos para você' da timeline.";
 "HIDE_SPACES_TITLE" = "Ocultar barra do Spaces";
@@ -97,7 +99,7 @@
 "DOWNLOAD_VIDEOS_TITLE" = "Baixar mídia";
 "DOWNLOAD_VIDEOS_DETAIL" = "Salva vídeos ou GIFs pelo menu do Tweet.";
 "DOWNLOAD_HIGHEST_QUALITY_TITLE" = "Sempre baixar na maior qualidade";
-"DOWNLOAD_HIGHEST_QUALITY_DETAIL" = "Ignora a seleção de qualidade e salva o melhor MP4 disponível.";
+"DOWNLOAD_HIGHEST_QUALITY_DETAIL" = "Ignora a seleção de qualidade e permite baixar o MP4 de maior qualidade ou apenas o áudio.";
 "DOWNLOAD_ALL_VIDEOS_TITLE" = "Baixar todos os vídeos";
 "DOWNLOAD_ALL_VIDEOS_DETAIL" = "Adiciona uma opção para baixar todos os vídeos de um Tweet.";
 "DIRECT_SAVE_TITLE" = "Salvar em Fotos";
@@ -188,6 +190,8 @@
 "UPLOAD_FULL_HD_VIDEOS_DETAIL" = "Desbloqueia o envio de vídeos em 1080p.";
 "CUSTOM_SEND_SOUND_TITLE" = "Importar som de envio";
 "CUSTOM_SEND_SOUND_DEFAULT" = "Nenhum som personalizado";
+"CUSTOM_REFRESH_PULL_SOUND_TITLE" = "Importar som ao puxar para atualizar";
+"CUSTOM_REFRESH_POP_SOUND_TITLE" = "Importar som ao soltar para atualizar";
 "BYPASS_AGE_VERIFICATION_TITLE" = "Ignorar verificação de idade";
 "BYPASS_AGE_VERIFICATION_DETAIL" = "Ignora a verificação de idade para conteúdo sensível.";
 "REPLY_SORTING_TITLE" = "Sem ordenação de respostas";
@@ -297,6 +301,8 @@
 "FETCHING_PROGRESS_TITLE" = "Só um instante...";
 "DOWNLOAD_AS_GIF_OPTION_TITLE" = "Baixar como GIF";
 "DOWNLOAD_AS_MP4_OPTION_TITLE" = "Baixar como MP4";
+"DOWNLOAD_VIDEO_OPTION_TITLE" = "Baixar vídeo";
+"DOWNLOAD_AUDIO_OPTION_TITLE" = "Baixar áudio";
 "DOWNLOAD_ALL_VIDEOS_OPTION_TITLE" = "Baixar todos os vídeos";
 "APP_ICON_SETTINGS_MAC_ALERT_TITLE" = "Falha ao alterar ícone";
 "APP_ICON_SETTINGS_MAC_ALERT_MESSAGE" = "Não é possível alterar ícones no macOS devido a uma limitação da Apple.";
@@ -336,7 +342,8 @@
 "PHONE_OR_EMAIL_OR_USERNAME_LABEL" = "Telefone, e-mail ou nome de usuário";
 "PASSWORD_LABEL" = "Senha";
 "LOG_IN_ACTION_LABEL" = "Entrar";
-"LOG_IN_TITLE" = "Entrar";
+"LOG_IN_TITLE" = "Entrar no X";
+"WEB_LOGIN_RETRY" = "Não foi possível adicionar sua conta. Tentando novamente…";
 "WEB_LOGIN_FINISH_ACTION" = "Concluir login";
 "WEB_LOGIN_NOT_READY_TITLE" = "Não foi possível concluir o login";
 "WEB_LOGIN_SESSION_NOT_READY_MESSAGE" = "Sua sessão de login ainda não está pronta. Conclua o login nesta página e toque novamente em \"Concluir login\".";
@@ -371,6 +378,8 @@
 "SETTINGS_RESET_SUCCESS_MESSAGE" = "Todos os ajustes foram restaurados. Reinicie o app para aplicar todas as alterações.";
 "CUSTOM_SEND_SOUND_FAILED_TITLE" = "Falha ao importar som";
 "CUSTOM_SEND_SOUND_TOO_LONG" = "O som selecionado é muito longo. Ele deve ter no máximo 7 segundos.";
+"CUSTOM_REFRESH_SOUND_FAILED_TITLE" = "Falha ao importar som de atualização";
+"CUSTOM_REFRESH_SOUND_TOO_LONG" = "O som selecionado é muito longo. Ele deve ter no máximo 1,5 segundo.";
 "SETTINGS_EXPORT_FAILED_TITLE" = "Falha na exportação";
 "SETTINGS_EXPORT_WRITE_FAILED" = "Não foi possível criar o arquivo de ajustes.";
 "SETTINGS_IMPORT_CONFIRM_TITLE" = "Importar ajustes?";
@@ -398,3 +407,15 @@
 "COMPOSITION_COMPLETE_SENDING_TWEET_TOAST_NOTIFICATION_MESSAGE" = "Sua resposta foi enviada!";
 "DM_MESSAGE_ACTION_OPEN_GENERIC_TITLE" = "Abrir Tweet";
 "DISMISS_LABEL" = "Dispensar";
+
+// Account creation date
+"ACCOUNT_CREATION_DATE_FORMAT_TITLE" = "Formato da data";
+"ACCOUNT_CREATION_DATE_TIME_FORMAT_TITLE" = "Formato do horário";
+"ACCOUNT_CREATION_DATE_DMY" = "DD/MM/AAAA";
+"ACCOUNT_CREATION_DATE_MDY" = "MM/DD/AAAA";
+"ACCOUNT_CREATION_DATE_YMD" = "AAAA-MM-DD";
+"ACCOUNT_CREATION_DATE_LONG" = "Por extenso";
+"ACCOUNT_CREATION_DATE_DEFAULT" = "Automático";
+"ACCOUNT_CREATION_DATE_NO_TIME" = "Não exibir horário";
+"ACCOUNT_CREATION_DATE_24H" = "24 horas";
+"ACCOUNT_CREATION_DATE_12H" = "12 horas";

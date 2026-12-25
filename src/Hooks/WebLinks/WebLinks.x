@@ -211,6 +211,21 @@
 
 // MARK: - Strip tracking params from shared links
 
+// iOS Share Sheet
+%hook T1ActivityItemProvider
+
+- (NSString*)_tfn_statusURLStringForActivityType:(UIActivityType)activityType
+                                          sParam:(unsigned long long)sParam
+                                        fallback:(NSString*)fallback {
+    NSString* url = CleanedShareURLString(%orig);
+    if (url != nil && [BHTSettings boolForKey:@"strip_tracking_params"]) {
+        return URLByStrippingTrackingParameters([NSURL URLWithString:url]).absoluteString ?: url;
+    }
+    return url;
+}
+
+%end
+
 // Profile links
 %hook TFSTwitterUserReference
 

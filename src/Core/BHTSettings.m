@@ -91,6 +91,8 @@ static NSDictionary<NSString*, NSDictionary*>* BHTSettingsPages(void) {
                       @"default": @YES},
                     @{@"key": @"hide_timeline_prompts",
                       @"default": @YES},
+                    @{@"key": @"default_following",
+                      @"default": @YES},
                     @{@"key": @"hide_videos_for_you",
                       @"default": @NO},
                     @{@"key": @"hide_spaces",
@@ -243,6 +245,21 @@ static NSDictionary<NSString*, NSDictionary*>* BHTSettingsPages(void) {
                         @"key": @"copy_profile_info",
                         @"default": @NO,
                         @"type": @"toggle"
+                    },
+                    @{
+                        @"key": @"profile_date_style",
+                        @"default": @0,
+                        @"type": @"compactButton",
+                        @"titleKey": @"ACCOUNT_CREATION_DATE_FORMAT_TITLE",
+                        @"action": @"showProfileFormatPicker:",
+                        @"parentKey": @"copy_profile_info"
+                    },
+                    @{
+                        @"key": @"profile_time_format",
+                        @"type": @"compactButton",
+                        @"titleKey": @"ACCOUNT_CREATION_DATE_TIME_FORMAT_TITLE",
+                        @"action": @"showProfileFormatPicker:",
+                        @"parentKey": @"copy_profile_info"
                     },
                     @{
                         @"key": @"fast_block",

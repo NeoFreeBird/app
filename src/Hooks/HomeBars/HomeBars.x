@@ -1,4 +1,36 @@
 #import "HomeBars.h"
+#import <stdatomic.h>
+
+static NSString* const kLastSelectedHomeTabKey =
+    @"THFHomeTimelineContainerViewController.lastSelectedTimelineTabIdentifier";
+static atomic_bool homeHasAppeared = false;
+
+%hook _TtC10TFNUISwift29LegacySegmentedViewController
+
+- (void)loadView {
+    if (!atomic_load_explicit(&homeHasAppeared, memory_order_relaxed) &&
+        [self.dataSource isKindOfClass:%c(_TtC32TwitterHomeFeatureImplementation35HomeTimelineContainerViewController)] &&
+        [BHTSettings boolForKey:@"default_following"] &&
+        [self respondsToSelector:@selector(setSelectedIndex:animated:)]) {
+        [self setSelectedIndex:1 animated:NO];
+    }
+    %orig;
+}
+
+%end
+
+%hook TFSAccountUserDefaults
+
+- (id)objectForKey:(id)key {
+    if ([kLastSelectedHomeTabKey isEqual:key] &&
+        !atomic_load_explicit(&homeHasAppeared, memory_order_relaxed) &&
+        [BHTSettings boolForKey:@"default_following"]) {
+        return @"latest";
+    }
+    return %orig;
+}
+
+%end
 
 // MARK: - Hide custom timelines
 
@@ -26,6 +58,7 @@
 
 - (void)viewDidAppear:(BOOL)animated {
     %orig;
+    atomic_store_explicit(&homeHasAppeared, true, memory_order_relaxed);
     SyncHomeAddTabButton(self, [BHTSettings boolForKey:@"hide_custom_timelines"]);
     attachNeoFreeBirdSettingsGesture((UIViewController*)self);
 }
