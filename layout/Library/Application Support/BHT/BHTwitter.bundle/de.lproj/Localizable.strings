@@ -36,6 +36,8 @@
 "RESTORE_TAB_LABELS_DETAIL" = "Zeigt Beschriftungen unter Symbolen wie im alten Twitter an.";
 "ENABLE_DIM_THEME_TITLE" = "Gedimmtes Design aktivieren";
 "ENABLE_DIM_THEME_DETAIL" = "Verwendet im Dunkelmodus das entfernte gedimmte Design von Twitter statt des schwarzen Designs.";
+"KEEP_BLUE_VERIFIED_TITLE" = "Verifizierungshaken blau lassen";
+"KEEP_BLUE_VERIFIED_DETAIL" = "Der Verifizierungshaken bleibt im Blau von X, wenn du eine eigene Designfarbe verwendest. Öffne die App neu, um die Änderung anzuwenden.";
 "CUSTOM_FONTS_TITLE" = "Benutzerdefinierte Schriftarten";
 "CUSTOM_FONTS_DETAIL" = "Wähle eine benutzerdefinierte Schriftart für Twitter.";
 "REGULAR_FONTS_PICKER_OPTION_TITLE" = "Eine Schriftart wählen";
