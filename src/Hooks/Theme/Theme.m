@@ -1,4 +1,5 @@
 #import "Theme.h"
+#import "../Fonts/Fonts.h"
 #import "../HookHelpers.h"
 
 @interface UIColor (BHTDynamicColorIdentifier)
@@ -113,7 +114,8 @@ static UIColor* BHTReplaceKnownAccent(UIColor* color, UIColor* currentNative) {
 
 static UILabel* BHTCreateLegacyTabLabel(void) {
     UILabel* label = [[UILabel alloc] initWithFrame:CGRectZero];
-    label.font = [UIFont systemFontOfSize:9.0 weight:UIFontWeightMedium];
+    label.font =
+        BHTReplaceFont([UIFont systemFontOfSize:9.0 weight:UIFontWeightMedium], NO);
     label.textAlignment = NSTextAlignmentCenter;
     label.adjustsFontSizeToFitWidth = YES;
     label.minimumScaleFactor = 0.7;

@@ -1,5 +1,6 @@
 #import "LiquidGlass.h"
 #import <objc/runtime.h>
+#import "../Fonts/Fonts.h"
 #import "../HookHelpers.h"
 #import "ThemeColor/Palette.h"
 
@@ -118,7 +119,8 @@ void BHTUpdateDimGlass(UIView* glass) {
 
 static UILabel* BHTCreateGlassTabLabel(void) {
     UILabel* label = [[UILabel alloc] initWithFrame:CGRectZero];
-    label.font = [UIFont systemFontOfSize:9.0 weight:UIFontWeightMedium];
+    label.font =
+        BHTReplaceFont([UIFont systemFontOfSize:9.0 weight:UIFontWeightMedium], NO);
     label.textAlignment = NSTextAlignmentCenter;
     label.adjustsFontSizeToFitWidth = YES;
     label.minimumScaleFactor = 0.7;
