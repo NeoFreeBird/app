@@ -50,6 +50,10 @@
 "HIDE_WHO_TO_FOLLOW_DETAIL" = "Remove follow suggestions.";
 "HIDE_TIMELINE_PROMPTS_TITLE" = "No timeline prompts";
 "HIDE_TIMELINE_PROMPTS_DETAIL" = "Remove banners like 'Add contacts'.";
+"HIDE_TIMELINE_COMPOSER_TITLE" = "Hide Home composer";
+"HIDE_TIMELINE_COMPOSER_DETAIL" = "Hides the “What’s happening?” box on Home.";
+"KEEP_HOME_TAB_BAR_COMPACT_TITLE" = "Keep Home tab bar compact";
+"KEEP_HOME_TAB_BAR_COMPACT_DETAIL" = "Collapses the bottom bar when scrolling in either direction. Tap the compact Home button to expand it.";
 "DEFAULT_FOLLOWING_TITLE" = "Default to 'Following'";
 "DEFAULT_FOLLOWING_DETAIL" = "Always open the app to 'Following' instead of 'For you'.";
 "HIDE_VIDEOS_FOR_YOU_TITLE" = "Hide 'Videos for you'";
