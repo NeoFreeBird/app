@@ -2,10 +2,14 @@
 
 // MARK: - Hide typing indicator
 
-%hook Subsystem_ios_iosArm64_mainXChatConnectionManagerImpl
-- (void)onMeTypingConversationId:(id)conversationID {
-    if ([BHTSettings boolForKey:@"hide_typing_indicator"]) return;
-    %orig(conversationID);
+// The class that reports typing belongs to XChat's Kotlin code. It is made the
+// first time Chat opens, and its name ends in a number that changes from run to
+// run, so it can't be hooked by name. Every class made that way inherits this
+// +initialize, which runs before the class is used.
+%hook Subsystem_ios_iosArm64_mainBase
++ (void)initialize {
+    %orig;
+    HoldBackTyping((Class)self);
 }
 %end
 
