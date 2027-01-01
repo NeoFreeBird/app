@@ -93,6 +93,8 @@
 "HIDE_GROK_SIDEBAR_TITLE" = "Hide Grok in sidebar";
 "HIDE_GROK_CREATE_TITLE" = "Hide Grok creation buttons";
 "HIDE_GROK_CREATE_DETAIL" = "Removes the options to create or edit images and videos with Grok.";
+"HIDE_GROK_BOT_TITLE" = "Hide Grok Bot";
+"HIDE_GROK_BOT_DETAIL" = "Removes Grok Bot ads and buttons throughout the app.";
 "DISABLE_AUTO_TRANSLATE_TITLE" = "Disable auto translate";
 "DISABLE_AUTO_TRANSLATE_DETAIL" = "Never translate posts or bios automatically.";
 

@@ -46,7 +46,6 @@ NSArray<BHTFeatureSwitchRule*>* BHTFeatureSwitchRules(void) {
                 @"ios_home_timeline_undo_enabled",
                 @"ios_home_timeline_undo_redo_enabled",
                 @"ios_home_timeline_for_you_rewrite_enabled",
-                @"ios_home_timeline_visible_first_boot_refresh_enabled",
                 @"ios_native_articles_enabled",
                 @"ios_native_article_composer_enabled",
                 @"ios_client_performance_background_task_fixes_enabled",
@@ -138,6 +137,11 @@ NSArray<BHTFeatureSwitchRule*>* BHTFeatureSwitchRules(void) {
                 @"grok_ios_grok_bot_tab_icon_enabled",
             ],
                              @NO),
+            BHTSettingSwitches(@[
+                @"xchat_grok_bots",
+                @"xchat_grok_bots_connect_on_start",
+            ],
+                               @"hide_grok_bot", @NO, nil),
 
             // Session token appended to shared/copied links (&t=)
             BHTFixedSwitches(@[
@@ -306,6 +310,21 @@ NSArray<BHTFeatureSwitchRule*>* BHTFeatureSwitchRules(void) {
                 @"immersive_video_auto_advance_duration_threshold",
             ],
                                @"disable_immersive_scroll", @(-1), nil),
+            
+            BHTSettingSwitches(@[
+                @"ios_tav_start_bitrate_cap_inline_enabled",
+                @"ios_tav_start_bitrate_cap_immersive_enabled",
+            ],
+                               @"auto_highest_load", @NO, nil),
+            BHTSettingSwitches(@[
+                @"ios_tav_immersive_vod_raised_max_resolution_enabled",
+            ],
+                               @"auto_highest_load", @YES, nil),
+            BHTSettingSwitches(@[
+                @"ios_tav_autoplay_bitrate_for_high_quality",
+                @"ios_tav_autoplay_bitrate_for_high_quality_on_wifi",
+            ],
+                               @"auto_highest_load", @(50000000.0), nil),
 
             // Reply downvote (dislike) button
             BHTSettingSwitches(@[
