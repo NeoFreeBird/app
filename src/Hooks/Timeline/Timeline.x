@@ -244,3 +244,14 @@
 }
 
 %end
+
+// MARK: - Following stuck loading
+
+%hook THFHomeTimelineItemsViewController
+
+- (void)viewDidAppear:(BOOL)animated {
+    %orig;
+    LoadHomeTimelineIfStuck((UIViewController*)self);
+}
+
+%end
