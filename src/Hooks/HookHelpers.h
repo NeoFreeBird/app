@@ -18,6 +18,7 @@
 #import "CustomTabBar/CustomTabBarUtility.h"
 #import "Headers/BHHeaders.h"
 #import "Headers/TFNHeaders.h"
+#import "Headers/TTSHeaders.h"
 #import "Headers/TWHeaders.h"
 #import "Headers/UIHeaders.h"
 #import "Headers/XHeaders.h"
