@@ -49,6 +49,10 @@
 "HIDE_WHO_TO_FOLLOW_TITLE" = "不顯示「推薦跟隨」";
 "HIDE_WHO_TO_FOLLOW_DETAIL" = "移除推薦跟隨的帳戶建議。";
 "HIDE_TIMELINE_PROMPTS_TITLE" = "不顯示時間軸提示";
+"HIDE_TIMELINE_COMPOSER_TITLE" = "隱藏主頁發文框";
+"HIDE_TIMELINE_COMPOSER_DETAIL" = "隱藏主頁上的「有什麼新鮮事？」發文框。";
+"KEEP_HOME_TAB_BAR_COMPACT_TITLE" = "保持主頁底部列收合";
+"KEEP_HOME_TAB_BAR_COMPACT_DETAIL" = "向上或向下捲動時收合底部列。點一下收合後的主頁按鈕即可展開。";
 "HIDE_TIMELINE_PROMPTS_DETAIL" = "移除「新增聯絡人」等橫幅。";
 "DEFAULT_FOLLOWING_TITLE" = "預設開啟「正在跟隨」";
 "DEFAULT_FOLLOWING_DETAIL" = "開啟應用程式時一律顯示「正在跟隨」，而不是「為你推薦」。";

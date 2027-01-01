@@ -49,6 +49,10 @@
 "HIDE_WHO_TO_FOLLOW_TITLE" = "不显示“推荐关注”";
 "HIDE_WHO_TO_FOLLOW_DETAIL" = "在个人资料中移除关注推荐。";
 "HIDE_TIMELINE_PROMPTS_TITLE" = "不显示时间线提示";
+"HIDE_TIMELINE_COMPOSER_TITLE" = "隐藏主页发帖框";
+"HIDE_TIMELINE_COMPOSER_DETAIL" = "隐藏主页上的“有什么新鲜事？”发帖框。";
+"KEEP_HOME_TAB_BAR_COMPACT_TITLE" = "保持主页底栏收起";
+"KEEP_HOME_TAB_BAR_COMPACT_DETAIL" = "向上或向下滚动时收起底栏。轻点收起后的主页按钮可展开底栏。";
 "HIDE_TIMELINE_PROMPTS_DETAIL" = "移除“添加通讯录”等横幅。";
 "DEFAULT_FOLLOWING_TITLE" = "默认显示“正在关注”";
 "DEFAULT_FOLLOWING_DETAIL" = "打开应用时始终显示“正在关注”而不是“为你推荐”。";
