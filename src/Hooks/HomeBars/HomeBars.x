@@ -6,6 +6,7 @@
 static NSString* const kLastSelectedHomeTabKey =
     @"THFHomeTimelineContainerViewController.lastSelectedTimelineTabIdentifier";
 static atomic_bool homeHasAppeared = false;
+static atomic_bool savedTabIsFromLastTime = true;
 static BOOL hideForYou;
 static __weak UIViewController* activeHome;
 static char repositoryKey;
@@ -200,15 +201,23 @@ static void SetHomeComposerSuppressed(UIWindow* window, BOOL suppressed) {
 
 %end
 
+// X goes back to the tab it saved, but only once Home has appeared. Save Following
+// in its place the first time X asks. A tap on a tab is saved too, and counts more.
 %hook TFSAccountUserDefaults
 
 - (id)objectForKey:(id)key {
-    if ([kLastSelectedHomeTabKey isEqual:key] &&
-        !atomic_load_explicit(&homeHasAppeared, memory_order_relaxed) &&
+    if ([kLastSelectedHomeTabKey isEqual:key] && atomic_exchange(&savedTabIsFromLastTime, false) &&
         [BHTSettings boolForKey:@"default_following"]) {
-        return @"latest";
+        [(id)self setObject:@"latest" forKey:key];
     }
     return %orig;
+}
+
+- (void)setObject:(id)object forKey:(id)key {
+    if ([kLastSelectedHomeTabKey isEqual:key]) {
+        atomic_store(&savedTabIsFromLastTime, false);
+    }
+    %orig;
 }
 
 %end
