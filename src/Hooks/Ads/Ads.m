@@ -136,41 +136,10 @@ NSArray* FilteredSections(TFNItemsDataViewController* dataViewController,
     return modified ? filteredSections : sections;
 }
 
-BOOL IsImmersiveTimelineURL(NSURL* url) {
-    NSArray* parts = url.path.pathComponents;
-    return [parts containsObject:@"graphql"] &&
-           [@[@"ImmersiveViewerExploreMixerTimeline", @"ImmersiveProfileViewer"]
-               containsObject:parts.lastObject];
-}
-
-id RemovePromotedEntries(id node, BOOL* removed) {
-    if ([node isKindOfClass:[NSArray class]]) {
-        NSMutableArray* kept = [NSMutableArray array];
-        for (id value in node) {
-            id entryID = [value isKindOfClass:[NSDictionary class]]
-                             ? value[@"entry_id"]
-                             : nil;
-            if ([entryID isKindOfClass:[NSString class]] &&
-                [entryID hasPrefix:@"promoted-tweet-"]) {
-                *removed = YES;
-                continue;
-            }
-
-            [kept addObject:RemovePromotedEntries(value, removed)];
-        }
-        return kept;
-    }
-
-    if ([node isKindOfClass:[NSDictionary class]]) {
-        NSMutableDictionary* copy = [node mutableCopy];
-        for (NSString* key in node) {
-            copy[key] = RemovePromotedEntries(node[key], removed);
-        }
-        return copy;
-    }
-
-    return node;
-}
+@protocol ImmersiveAdItem
+- (BOOL)isAdsVideoCard;
+- (id)promotedContent;
+@end
 
 BOOL ImmersiveCardIsPromoted(id card) {
     if ([card isKindOfClass:objc_getClass("_TtC14T1TwitterSwift36ImmersiveGoogleNativeAdCardViewModel")]) {
@@ -179,67 +148,24 @@ BOOL ImmersiveCardIsPromoted(id card) {
 
     Ivar itemIvar =
         class_getInstanceVariable([card class], "statusItemViewModel");
-    return itemIvar && StatusItemIsPromoted(object_getIvar(card, itemIvar));
+    id item = itemIvar ? object_getIvar(card, itemIvar) : nil;
+    if (!item) return NO;
+    return StatusItemIsPromoted(item) || ScribeItemIsPromoted(item) ||
+           ([item respondsToSelector:@selector(promotedContent)] &&
+            [item promotedContent] != nil) ||
+           ([item respondsToSelector:@selector(isAdsVideoCard)] &&
+            [item isAdsVideoCard]);
 }
 
-// The coordinator's `items` is a Swift [ImmersiveCardViewModelProtocol]. Its
-// buffer has the count at +16 and the elements from +32, two words each: the
-// card and its protocol witness table.
 void RemovePromotedImmersiveCards(id viewController) {
-    if (!viewController || ![BHTSettings boolForKey:@"hide_promoted"]) {
-        return;
-    }
+    if (![BHTSettings boolForKey:@"hide_promoted"]) return;
 
     Ivar coordinatorIvar =
         class_getInstanceVariable([viewController class], "timelineCoordinator");
     id coordinator =
         coordinatorIvar ? object_getIvar(viewController, coordinatorIvar) : nil;
-    Ivar itemsIvar = class_getInstanceVariable([coordinator class], "items");
-    if (!itemsIvar) {
-        return;
-    }
+    if (!coordinator) return;
 
-    uint8_t* buffer = *(uint8_t**)((uint8_t*)(__bridge void*)coordinator +
-                                   ivar_getOffset(itemsIvar));
-    int64_t* count = (int64_t*)(buffer + 16);
-    void** elements = (void**)(buffer + 32);
-
-    int64_t first = 0;
-    while (first < *count &&
-           !ImmersiveCardIsPromoted((__bridge id)elements[first * 2])) {
-        first++;
-    }
-    if (first == *count) {
-        return;
-    }
-
-    static bool (*isUniquelyReferenced)(const void*);
-    static void (*unknownObjectRelease)(void*);
-    static dispatch_once_t once;
-    dispatch_once(&once, ^{
-        isUniquelyReferenced =
-            dlsym(RTLD_DEFAULT, "swift_isUniquelyReferenced_nonNull_native");
-        unknownObjectRelease = dlsym(RTLD_DEFAULT, "swift_unknownObjectRelease");
-    });
-
-    // Editing a buffer that another array still shares would change that
-    // array too.
-    if (!isUniquelyReferenced || !unknownObjectRelease ||
-        !isUniquelyReferenced(buffer)) {
-        return;
-    }
-
-    int64_t kept = first;
-    for (int64_t i = first; i < *count; i++) {
-        void* card = elements[i * 2];
-        if (ImmersiveCardIsPromoted((__bridge id)card)) {
-            unknownObjectRelease(card);
-            continue;
-        }
-
-        elements[kept * 2] = card;
-        elements[kept * 2 + 1] = elements[i * 2 + 1];
-        kept++;
-    }
-    *count = kept;
+    FilterImmersiveArray(coordinator, "feedItems", ImmersiveCardIsPromoted);
+    FilterImmersiveArray(coordinator, "items", ImmersiveCardIsPromoted);
 }

@@ -23,6 +23,23 @@
     %orig;
 }
 
+- (BOOL)gestureRecognizerShouldBegin:(UIGestureRecognizer*)gesture {
+    if ([gesture isKindOfClass:UIPanGestureRecognizer.class]) {
+        RemovePromotedImmersiveCards(self);
+    }
+    return %orig;
+}
+
+%end
+
+%hook _TtC14T1TwitterSwift28ImmersiveTimelineCoordinator
+
+- (void)googleAdManagerDidCacheAdWithNotification:(NSNotification*)notification {
+    if (![BHTSettings boolForKey:@"hide_promoted"]) {
+        %orig;
+    }
+}
+
 %end
 
 %hook TNLResponseInfo
