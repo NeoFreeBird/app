@@ -429,3 +429,6 @@
 @property (nonatomic, retain) NSNumber* viewCount;
 @property (nonatomic, copy) NSString* timeAgo;
 @end
+
+@interface _TtC22TwitterHomeRefreshLogo19HomeRefreshLogoView : UIView
+@end
