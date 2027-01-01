@@ -85,6 +85,8 @@ NSURL* DestinationForLink(NSURL* url, NSURL* expandedURL) {
     if (BlocksLinkTracking() && IsTalonURL(url)) {
         if (IsWebURL(expandedURL) && !IsTalonURL(expandedURL)) {
             destination = expandedURL;
+            // For the browser, which can be made from the t.co link alone.
+            RememberDestination(url.absoluteString, expandedURL.absoluteString);
         } else {
             destination = [KnownDestinations() objectForKey:TalonCacheKey(url)] ?: url;
         }
