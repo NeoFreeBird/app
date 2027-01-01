@@ -52,6 +52,8 @@
 "HIDE_TIMELINE_PROMPTS_DETAIL" = "إزالة لافتات مثل «إضافة جهات الاتصال».";
 "DEFAULT_FOLLOWING_TITLE" = "«أتابعهم» افتراضيًا";
 "DEFAULT_FOLLOWING_DETAIL" = "فتح التطبيق دائمًا على «أتابعهم» بدل «لك».";
+"HIDE_FOR_YOU_TITLE" = "إخفاء «لك»";
+"HIDE_FOR_YOU_DETAIL" = "إزالة تبويب «لك» من الصفحة الرئيسية. أعد تشغيل التطبيق لتطبيق التغييرات.";
 "HIDE_VIDEOS_FOR_YOU_TITLE" = "إخفاء «فيديوهات لك»";
 "HIDE_VIDEOS_FOR_YOU_DETAIL" = "إخفاء قسم «فيديوهات لك» من خطك الزمني.";
 "HIDE_SPACES_TITLE" = "إخفاء شريط المساحات";
@@ -89,6 +91,8 @@
 "HIDE_GROK_SIDEBAR_TITLE" = "إخفاء Grok من الشريط الجانبي";
 "HIDE_GROK_CREATE_TITLE" = "إخفاء أزرار الإنشاء بـ Grok";
 "HIDE_GROK_CREATE_DETAIL" = "إزالة خيارات إنشاء الصور والفيديوهات أو تعديلها بـ Grok.";
+"HIDE_GROK_BOT_TITLE" = "إخفاء Grok Bot";
+"HIDE_GROK_BOT_DETAIL" = "إزالة إعلانات Grok Bot وأزراره من التطبيق كامل.";
 "DISABLE_AUTO_TRANSLATE_TITLE" = "تعطيل الترجمة التلقائية";
 "DISABLE_AUTO_TRANSLATE_DETAIL" = "منع الترجمة التلقائية للتغريدات والنبذات التعريفية.";
 
@@ -207,6 +211,8 @@
 "MODERN_SETTINGS_SEARCH_SUBTITLE" = "غيّر ما تراه في تبويب البحث.";
 "NO_HISTORY_TITLE" = "تعطيل سجل البحث";
 "NO_HISTORY_DETAIL" = "منع تويتر من الاحتفاظ بسجل بحثك.";
+"DEFAULT_LATEST_SEARCH_TITLE" = "نتائج البحث الأحدث افتراضيًا";
+"DEFAULT_LATEST_SEARCH_DETAIL" = "عرض أحدث نتائج البحث دائمًا بدل الأبرز.";
 "HIDE_TRENDS_TITLE" = "إخفاء المحتوى الرائج";
 "HIDE_TRENDS_DETAIL" = "عرض شريط البحث فقط في تبويب الاستكشاف، وإخفاء المواضيع الرائجة والأخبار وتبويبات الصفحة.";
 "HIDE_TREND_VIDEOS_TITLE" = "إخفاء الفيديوهات الرائجة";
