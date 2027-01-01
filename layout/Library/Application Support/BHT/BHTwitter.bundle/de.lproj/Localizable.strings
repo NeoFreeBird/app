@@ -301,6 +301,8 @@
 "FETCHING_PROGRESS_TITLE" = "Einen Moment...";
 "DOWNLOAD_AS_GIF_OPTION_TITLE" = "Als GIF herunterladen";
 "DOWNLOAD_AS_MP4_OPTION_TITLE" = "Als MP4 herunterladen";
+"DOWNLOAD_VIDEO_OPTION_TITLE" = "Video herunterladen";
+"DOWNLOAD_AUDIO_OPTION_TITLE" = "Audio herunterladen";
 "DOWNLOAD_ALL_VIDEOS_OPTION_TITLE" = "Alle Videos herunterladen";
 "APP_ICON_SETTINGS_MAC_ALERT_TITLE" = "Symbol konnte nicht geändert werden";
 "APP_ICON_SETTINGS_MAC_ALERT_MESSAGE" = "Unter macOS lassen sich App-Symbole nicht ändern – das ist eine Einschränkung von Apple.";
@@ -405,3 +407,14 @@
 "COMPOSITION_COMPLETE_SENDING_TWEET_TOAST_NOTIFICATION_MESSAGE" = "Deine Antwort wurde gesendet!";
 "DM_MESSAGE_ACTION_OPEN_GENERIC_TITLE" = "Tweet öffnen";
 "DISMISS_LABEL" = "Schließen";
+
+"ACCOUNT_CREATION_DATE_FORMAT_TITLE" = "Datumsformat";
+"ACCOUNT_CREATION_DATE_TIME_FORMAT_TITLE" = "Zeitformat";
+"ACCOUNT_CREATION_DATE_DMY" = "TT/MM/JJJJ";
+"ACCOUNT_CREATION_DATE_MDY" = "MM/TT/JJJJ";
+"ACCOUNT_CREATION_DATE_YMD" = "JJJJ-MM-TT";
+"ACCOUNT_CREATION_DATE_LONG" = "Ausführliches Datum";
+"ACCOUNT_CREATION_DATE_DEFAULT" = "Automatisch";
+"ACCOUNT_CREATION_DATE_NO_TIME" = "Uhrzeit nicht anzeigen";
+"ACCOUNT_CREATION_DATE_24H" = "24 Stunden";
+"ACCOUNT_CREATION_DATE_12H" = "12 Stunden";
