@@ -69,6 +69,8 @@ NSArray<BHTFeatureSwitchRule*>* BHTFeatureSwitchRules(void) {
             ],
                              @YES),
 
+            BHTPatternSwitches(@"grok_ios_top_search", nil, @"hide_grok_analyze", @NO, nil),
+
             // Checked before the per-language preference, so turning these off stops all
             // auto translation while manual translate stays.
             BHTSettingSwitches(@[
