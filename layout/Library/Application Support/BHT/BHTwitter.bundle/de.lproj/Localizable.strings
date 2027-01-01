@@ -418,3 +418,10 @@
 "ACCOUNT_CREATION_DATE_NO_TIME" = "Uhrzeit nicht anzeigen";
 "ACCOUNT_CREATION_DATE_24H" = "24 Stunden";
 "ACCOUNT_CREATION_DATE_12H" = "12 Stunden";
+
+"HIDE_FOR_YOU_TITLE" = "„Für dich“ ausblenden";
+"HIDE_FOR_YOU_DETAIL" = "Entfernt den Tab „Für dich“ von der Startseite. Starte die App neu, um die Änderungen anzuwenden.";
+"HIDE_GROK_BOT_TITLE" = "Grok-Bot ausblenden";
+"HIDE_GROK_BOT_DETAIL" = "Entfernt Werbung und Buttons des Grok-Bots in der gesamten App.";
+"DEFAULT_LATEST_SEARCH_TITLE" = "Standardmäßig neueste Suchergebnisse";
+"DEFAULT_LATEST_SEARCH_DETAIL" = "Zeigt immer die neuesten statt der Top-Suchergebnisse an.";
