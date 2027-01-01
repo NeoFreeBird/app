@@ -185,6 +185,10 @@
 @property (retain, nonatomic) UIPanGestureRecognizer* dismissGesture;
 @end
 
+@interface T1ImmersiveFullscreenHandler : NSObject
+- (void)setInitiallyMuted:(BOOL)muted;
+@end
+
 @interface T1ImmersiveViewController : UIViewController
 @end
 

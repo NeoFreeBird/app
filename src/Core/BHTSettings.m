@@ -226,6 +226,11 @@ static NSDictionary<NSString*, NSDictionary*>* BHTSettingsPages(void) {
                         @"type": @"toggle"
                     },
                     @{
+                        @"key": @"mute_fullscreen_videos",
+                        @"default": @NO,
+                        @"type": @"toggle"
+                    },
+                    @{
                         @"key": @"disable_double_tap_like",
                         @"default": @NO,
                         @"type": @"toggle"

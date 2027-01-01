@@ -120,6 +120,8 @@
 "FORCE_TWEET_FULL_FRAME_TITLE" = "Large images";
 "RESTORE_VIDEO_TIMESTAMP_TITLE" = "Video timestamp";
 "RESTORE_VIDEO_TIMESTAMP_DETAIL" = "Shows timestamp on immersive player.";
+"MUTE_FULLSCREEN_VIDEOS_TITLE" = "Start full-screen videos muted";
+"MUTE_FULLSCREEN_VIDEOS_DETAIL" = "Videos open without sound until you tap the speaker button.";
 "DISABLE_DOUBLE_TAP_LIKE_TITLE" = "Disable double-tap to like";
 "DISABLE_DOUBLE_TAP_LIKE_DETAIL" = "Prevents double-tapping a video to like it.";
 "DISABLE_IMMERSIVE_SCROLL_TITLE" = "No video feed scrolling";

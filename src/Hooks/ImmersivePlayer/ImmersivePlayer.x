@@ -58,6 +58,30 @@
 
 %end
 
+// MARK: - Start Muted
+
+static char soundDecidedKey;
+
+%hook T1ImmersiveFullscreenHandler
+
+// X calls this only for a video that comes back from picture in picture, which
+// should go on with or without sound as it did there.
+- (void)setInitiallyMuted:(BOOL)muted {
+    %orig;
+    objc_setAssociatedObject(self, &soundDecidedKey, @YES, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+}
+
+- (id)makeImmersiveViewController {
+    if ([BHTSettings boolForKey:@"mute_fullscreen_videos"] &&
+        !objc_getAssociatedObject(self, &soundDecidedKey) && !timelineVideosHaveSound()) {
+        [self setInitiallyMuted:YES];
+    }
+
+    return %orig;
+}
+
+%end
+
 // MARK: - Disable Immersive Feed Scrolling
 
 %hook T1ImmersiveViewController
