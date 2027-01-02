@@ -425,3 +425,10 @@
 "HIDE_GROK_BOT_DETAIL" = "Entfernt Werbung und Buttons des Grok-Bots in der gesamten App.";
 "DEFAULT_LATEST_SEARCH_TITLE" = "Standardmäßig neueste Suchergebnisse";
 "DEFAULT_LATEST_SEARCH_DETAIL" = "Zeigt immer die neuesten statt der Top-Suchergebnisse an.";
+
+"HIDE_TIMELINE_COMPOSER_TITLE" = "Eingabefeld auf der Startseite ausblenden";
+"HIDE_TIMELINE_COMPOSER_DETAIL" = "Blendet das Feld „Was gibt’s Neues?“ auf der Startseite aus.";
+"KEEP_HOME_TAB_BAR_COMPACT_TITLE" = "Tableiste der Startseite kompakt halten";
+"KEEP_HOME_TAB_BAR_COMPACT_DETAIL" = "Klappt die untere Leiste beim Scrollen in beide Richtungen ein. Tippe auf den kompakten Startseiten-Button, um sie auszuklappen.";
+"MUTE_FULLSCREEN_VIDEOS_TITLE" = "Vollbildvideos stumm starten";
+"MUTE_FULLSCREEN_VIDEOS_DETAIL" = "Videos öffnen sich ohne Ton, bis du auf den Lautsprecher-Button tippst.";
