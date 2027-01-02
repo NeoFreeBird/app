@@ -312,7 +312,7 @@ NSArray<BHTFeatureSwitchRule*>* BHTFeatureSwitchRules(void) {
                 @"immersive_video_auto_advance_duration_threshold",
             ],
                                @"disable_immersive_scroll", @(-1), nil),
-            
+
             BHTSettingSwitches(@[
                 @"ios_tav_start_bitrate_cap_inline_enabled",
                 @"ios_tav_start_bitrate_cap_immersive_enabled",

@@ -181,16 +181,6 @@ static char blockConfirmationKey;
     }
 }
 
-- (void)_showBlockMessageForContext:(id)context source:(long long)source {
-    BOOL saved = awaitingBlockAlert;
-    awaitingBlockAlert = FastBlockEnabled();
-    @try {
-        %orig;
-    } @finally {
-        awaitingBlockAlert = saved;
-    }
-}
-
 %end
 
 %hook UIAlertController
@@ -224,16 +214,14 @@ static char blockConfirmationKey;
 
 %end
 
-// Block from the follow control on profiles and user rows, which shows a menu
-// sheet rather than an alert. Its action calls -_doBlockUser:event:, so the
-// sheet can be skipped by going there directly.
+// The follow control on profiles and user rows blocks without asking, but shows a
+// menu before it unblocks. The button asks -confirmBlock whether to open that menu,
+// while the action reads the ivar and goes to -_unblockUser:event:, so both have to
+// be answered.
 %hook TUIFollowControl
 
-- (void)_blockUser:(id)user event:(id)event {
-    if (!FastBlockEnabled()) {
-        return %orig;
-    }
-    [self _doBlockUser:user event:event];
+- (BOOL)confirmBlock {
+    return FastBlockEnabled() ? NO : %orig;
 }
 
 - (void)_unblockUser:(id)user event:(id)event {
@@ -241,20 +229,6 @@ static char blockConfirmationKey;
         return %orig;
     }
     [self _doUnblockUser:user event:event];
-}
-
-- (void)_blockMessageUser:(id)user event:(id)event {
-    if (!FastBlockEnabled()) {
-        return %orig;
-    }
-    [self _doBlockMessageUser:user event:event];
-}
-
-- (void)_unblockMessageUser:(id)user event:(id)event {
-    if (!FastBlockEnabled()) {
-        return %orig;
-    }
-    [self _doUnblockMessageUser:user event:event];
 }
 
 %end

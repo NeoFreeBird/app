@@ -38,7 +38,7 @@
 
 Hold down the Twitter/X icon at the top of the main feed (the home timeline). The NeoFreeBird settings page opens.
 
-There is no NeoFreeBird entry in Twitter's own Settings and privacy menu, in Privacy and safety, or in the iOS Settings app. If you cannot find the settings, you are most likely looking in the wrong place.
+You can also open Twitter's own settings from the side menu and tap NeoFreeBird at the top of the list. There is no entry in the iOS Settings app.
 
 # Which build do I need?
 

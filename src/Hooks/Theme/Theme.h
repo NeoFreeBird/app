@@ -20,3 +20,4 @@ void BHTFinishLegacyTabLayout(T1TabView* tabView, UIView* glyph);
 void BHTUpdateLegacyTabLabelColor(T1TabView* tabView, BOOL selected);
 void BHTApplySidebarIconTheme(UIViewController* sidebar);
 UIColor* BHTTabItemColor(BOOL selected);
+void BHTApplyLogoTint(UIView* logo);

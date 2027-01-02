@@ -50,6 +50,10 @@
 "HIDE_WHO_TO_FOLLOW_DETAIL" = "Remove follow suggestions.";
 "HIDE_TIMELINE_PROMPTS_TITLE" = "No timeline prompts";
 "HIDE_TIMELINE_PROMPTS_DETAIL" = "Remove banners like 'Add contacts'.";
+"HIDE_TIMELINE_COMPOSER_TITLE" = "Hide Home composer";
+"HIDE_TIMELINE_COMPOSER_DETAIL" = "Hides the “What’s happening?” box on Home.";
+"KEEP_HOME_TAB_BAR_COMPACT_TITLE" = "Keep Home tab bar compact";
+"KEEP_HOME_TAB_BAR_COMPACT_DETAIL" = "Collapses the bottom bar when scrolling in either direction. Tap the compact Home button to expand it.";
 "DEFAULT_FOLLOWING_TITLE" = "Default to 'Following'";
 "DEFAULT_FOLLOWING_DETAIL" = "Always open the app to 'Following' instead of 'For you'.";
 "HIDE_FOR_YOU_TITLE" = "Hide 'For You'";
@@ -116,6 +120,8 @@
 "FORCE_TWEET_FULL_FRAME_TITLE" = "Large images";
 "RESTORE_VIDEO_TIMESTAMP_TITLE" = "Video timestamp";
 "RESTORE_VIDEO_TIMESTAMP_DETAIL" = "Shows timestamp on immersive player.";
+"MUTE_FULLSCREEN_VIDEOS_TITLE" = "Start full-screen videos muted";
+"MUTE_FULLSCREEN_VIDEOS_DETAIL" = "Videos open without sound until you tap the speaker button.";
 "DISABLE_DOUBLE_TAP_LIKE_TITLE" = "Disable double-tap to like";
 "DISABLE_DOUBLE_TAP_LIKE_DETAIL" = "Prevents double-tapping a video to like it.";
 "DISABLE_IMMERSIVE_SCROLL_TITLE" = "No video feed scrolling";

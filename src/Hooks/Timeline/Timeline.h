@@ -19,5 +19,6 @@ BOOL IsInProfileOriginConversation(UIViewController* viewController);
 long long ConversationRootUserID(NSArray* sections);
 NSSet<NSNumber*>* ConversationAuthorRepliedToUserIDs(NSArray* sections,
                                                      long long rootUserID);
+void LoadHomeTimelineIfStuck(UIViewController* viewController);
 NSArray* FilteredTimelineSections(TFNItemsDataViewController* dataViewController,
                                   NSArray* sections);

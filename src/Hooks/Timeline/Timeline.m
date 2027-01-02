@@ -637,3 +637,26 @@ NSArray* FilteredTimelineSections(TFNItemsDataViewController* dataViewController
 
     return modified ? [filteredSections copy] : sections;
 }
+
+static BOOL HomeTimelineIsStuck(UIViewController* viewController) {
+    return viewController.viewIfLoaded.window &&
+           ItemRespondsAndInvokesBOOL(viewController, @selector(_isShowingShimmer)) &&
+           !ItemRespondsAndInvokesBOOL(viewController, @selector(_isActivelyFetchingFromAPI));
+}
+
+// X loads only For You at launch and after signing in, and opening an empty
+// Following just shows loading rows. Ask for posts once if X hasn't by then.
+void LoadHomeTimelineIfStuck(UIViewController* viewController) {
+    if (![viewController respondsToSelector:@selector(_loadTopWithSource:)]) {
+        return;
+    }
+
+    __weak UIViewController* weakViewController = viewController;
+    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, 3 * NSEC_PER_SEC), dispatch_get_main_queue(), ^{
+        UIViewController* visible = weakViewController;
+        if (HomeTimelineIsStuck(visible)) {
+            // 200 is a pull to refresh.
+            ((void (*)(id, SEL, NSInteger))objc_msgSend)(visible, @selector(_loadTopWithSource:), 200);
+        }
+    });
+}

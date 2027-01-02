@@ -378,6 +378,27 @@
 
 %end
 
+// MARK: - Lottie top-bar logo
+
+%hook _TtC22TwitterHomeRefreshLogo19HomeRefreshLogoView
+
+- (void)didMoveToWindow {
+    %orig;
+    if (self.window) BHTApplyLogoTint(self);
+}
+
+- (void)layoutSubviews {
+    %orig;
+    BHTApplyLogoTint(self);
+}
+
+- (void)traitCollectionDidChange:(UITraitCollection*)previousTraitCollection {
+    %orig;
+    BHTApplyLogoTint(self);
+}
+
+%end
+
 %ctor {
     %init;
 }

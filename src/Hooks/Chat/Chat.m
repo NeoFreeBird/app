@@ -1,5 +1,28 @@
 #import "Chat.h"
 
+static void (*OriginalTyping)(id, SEL, id);
+
+static void TypingUnlessHidden(id self, SEL selector, id conversationID) {
+    if ([BHTSettings boolForKey:@"hide_typing_indicator"]) {
+        return;
+    }
+    OriginalTyping(self, selector, conversationID);
+}
+
+// Runs inside +initialize, possibly on several threads, so it takes no locks and
+// calls nothing of X's.
+void HoldBackTyping(Class kotlinClass) {
+    unsigned int count = 0;
+    Method* methods = class_copyMethodList(kotlinClass, &count);
+    for (unsigned int i = 0; i < count; i++) {
+        if (method_getName(methods[i]) == @selector(onMeTypingConversationId:)) {
+            OriginalTyping = (void (*)(id, SEL, id))method_getImplementation(methods[i]);
+            method_setImplementation(methods[i], (IMP)TypingUnlessHidden);
+        }
+    }
+    free(methods);
+}
+
 void applyChatScreenTint(UIView* view) {
     if ([BHTSettings boolForKey:@"tab_bar_theming"]) {
         view.tintColor = CurrentAccentColor();

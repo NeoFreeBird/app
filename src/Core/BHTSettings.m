@@ -91,6 +91,10 @@ static NSDictionary<NSString*, NSDictionary*>* BHTSettingsPages(void) {
                       @"default": @YES},
                     @{@"key": @"hide_timeline_prompts",
                       @"default": @YES},
+                    @{@"key": @"hide_timeline_composer",
+                      @"default": @YES},
+                    @{@"key": @"keep_home_tab_bar_compact",
+                      @"default": @YES},
                     @{@"key": @"default_following",
                       @"default": @NO},
                     @{@"key": @"hide_for_you",
@@ -218,6 +222,11 @@ static NSDictionary<NSString*, NSDictionary*>* BHTSettingsPages(void) {
                     },
                     @{
                         @"key": @"restore_video_timestamp",
+                        @"default": @NO,
+                        @"type": @"toggle"
+                    },
+                    @{
+                        @"key": @"mute_fullscreen_videos",
                         @"default": @NO,
                         @"type": @"toggle"
                     },
