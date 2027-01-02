@@ -106,16 +106,6 @@
 - (void)hide;
 @end
 
-@interface TFNSettingsNavigationItem : NSObject
-- (instancetype)initWithTitle:(NSString*)arg1
-                       detail:(NSString*)arg2
-                     iconName:(NSString*)arg3
-            controllerFactory:(UIViewController* (^)(void))arg4;
-- (instancetype)initWithTitle:(NSString*)arg1
-                       detail:(NSString*)arg2
-            controllerFactory:(UIViewController* (^)(void))arg4;
-@end
-
 @interface TFNButton : UIButton
 @property (nonatomic, assign) NSString* _mapsui_title;
 + (id)buttonWithImage:(id)arg1 style:(long long)arg2 sizeClass:(long long)arg3;
