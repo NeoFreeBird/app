@@ -32,6 +32,80 @@ static UIViewController* TopMostController(void) {
     return top;
 }
 
+static NSArray<NSString*>* HLSPlaylistResolutions(NSString* playlist) {
+    static NSRegularExpression* resolutionAttribute;
+    static dispatch_once_t onceToken;
+    dispatch_once(&onceToken, ^{
+        resolutionAttribute = [NSRegularExpression
+            regularExpressionWithPattern:@"^#EXT-X-STREAM-INF:(?:[A-Z0-9-]+=(?:\"[^\"]*\"|[^\",]+),)*"
+                                         @"RESOLUTION=([1-9][0-9]*x[1-9][0-9]*)(?:,|$)"
+                                 options:0
+                                   error:NULL];
+    });
+
+    NSMutableArray<NSString*>* resolutions = [NSMutableArray new];
+    NSArray<NSString*>* lines =
+        [playlist componentsSeparatedByCharactersInSet:NSCharacterSet.newlineCharacterSet];
+    for (NSString* line in lines) {
+        if (![line hasPrefix:@"#EXT-X-STREAM-INF:"])
+            continue;
+
+        NSTextCheckingResult* match = [resolutionAttribute firstMatchInString:line
+                                                                      options:0
+                                                                        range:NSMakeRange(0, line.length)];
+        if (!match)
+            return nil;
+
+        [resolutions addObject:[line substringWithRange:[match rangeAtIndex:1]]];
+    }
+    return resolutions.count ? resolutions : nil;
+}
+
+static void LookupHLSResolutions(NSURL* url, BOOL hasMP4,
+                                 void (^completion)(NSArray<NSString*>*, double)) {
+    static NSURLSession* session;
+    static dispatch_once_t onceToken;
+    dispatch_once(&onceToken, ^{
+        NSURLSessionConfiguration* configuration =
+            NSURLSessionConfiguration.ephemeralSessionConfiguration;
+        configuration.timeoutIntervalForRequest = 5;
+        configuration.timeoutIntervalForResource = 5;
+        session = [NSURLSession sessionWithConfiguration:configuration];
+    });
+
+    void (^didLoadPlaylist)(NSData*, NSURLResponse*, NSError*) = ^(
+        NSData* data, NSURLResponse* response, NSError* error) {
+        NSString* playlist = nil;
+        if (!error && [response isKindOfClass:NSHTTPURLResponse.class] &&
+            ((NSHTTPURLResponse*)response).statusCode / 100 == 2 && data.length > 0) {
+            playlist = [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding];
+        }
+
+        BOOL receivedPlaylist = [playlist hasPrefix:@"#EXTM3U"];
+        NSArray<NSString*>* resolutions =
+            receivedPlaylist ? HLSPlaylistResolutions(playlist) : nil;
+        if (resolutions || (!receivedPlaylist && hasMP4)) {
+            completion(resolutions ?: @[], 0);
+            return;
+        }
+
+        // Media playlists and masters without RESOLUTION still need a probe.
+        dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0), ^{
+            MediaInformation* info = [BHTManager getM3U8Information:url];
+            NSMutableArray<NSString*>* probedResolutions = [NSMutableArray new];
+            for (StreamInformation* stream in [info getStreams]) {
+                NSNumber* width = [stream getWidth];
+                NSNumber* height = [stream getHeight];
+                if (width != nil && height != nil)
+                    [probedResolutions addObject:
+                                           [NSString stringWithFormat:@"%@x%@", width, height]];
+            }
+            completion(probedResolutions, [info getDuration].doubleValue * 1000.0);
+        });
+    };
+    [[session dataTaskWithURL:url completionHandler:didLoadPlaylist] resume];
+}
+
 #pragma mark - DownloadInlineButton
 @interface DownloadInlineButton ()
 @property (nonatomic, strong) TFNHUD* hud;
@@ -42,17 +116,15 @@ static UIViewController* TopMostController(void) {
 #pragma mark - Download handler
 - (void)presentDownloadOptionsForMediaEntities:(NSArray*)mediaEntities {
     @try {
-        NSAttributedString* titleString = [[NSAttributedString alloc]
-            initWithString:[[BHTBundle sharedBundle]
-                               localizedStringForKey:@"DOWNLOAD_MENU_TITLE"]
-                attributes:@{
-                    NSFontAttributeName: [BHTManager menuTitleFont],
-                    NSForegroundColorAttributeName: UIColor.labelColor
-                }];
-        TFNActiveTextItem* title = [[objc_getClass("TFNActiveTextItem") alloc]
-            initWithTextModel:[[objc_getClass("TFNAttributedTextModel") alloc]
-                                  initWithAttributedString:titleString]
-                 activeRanges:nil];
+        NSString* fallbackTitle = [[BHTBundle sharedBundle]
+            localizedStringForKey:@"DOWNLOAD_VIDEOS_TITLE"];
+        NSString* stringsPath = [NSBundle.mainBundle pathForResource:@"T1Strings_T1Strings"
+                                                              ofType:@"bundle"];
+        NSBundle* strings = stringsPath ? [NSBundle bundleWithPath:stringsPath] : nil;
+        NSString* downloadTitle = [strings localizedStringForKey:@"DOWNLOAD_ACTIVITY_VIEW_LABEL"
+                                                           value:fallbackTitle
+                                                           table:nil]
+                                      ?: fallbackTitle;
 
         void (^showHUD)(NSString*) = ^(NSString* text) {
             self.hud = [[objc_getClass("TFNHUD") alloc] initWithText:text];
@@ -65,7 +137,7 @@ static UIViewController* TopMostController(void) {
         // Every download runs through FFmpeg: plain mp4s are stream-copied,
         // GIFs are palette-encoded, HLS-only resolutions are re-encoded with
         // VideoToolbox. The output path is appended to args; progress comes
-        // from the processed time measured against the probed duration.
+        // from the processed time measured against the video duration.
         NSString* downloadingText = [[BHTBundle sharedBundle]
             localizedStringForKey:@"DOWNLOAD_LIVE_ACTIVITY_DOWNLOADING"];
         void (^ffmpegDownload)(NSString*, NSString*, double, void (^)(void)) = ^(
@@ -88,7 +160,9 @@ static UIViewController* TopMostController(void) {
                         [feedback prepare];
 
                         if ([ReturnCode isSuccess:returnCode]) {
-                            if (![BHTSettings boolForKey:@"direct_save"]) {
+                            // Audio files can't save to Photos directly
+                            if ([ext isEqualToString:@"m4a"] ||
+                                ![BHTSettings boolForKey:@"direct_save"]) {
                                 [BHTManager showSaveVC:outFile];
                             } else {
                                 [feedback
@@ -159,6 +233,22 @@ static UIViewController* TopMostController(void) {
                                  }];
             };
 
+        TFNActionItem* (^makeAudioItem)(NSURL*, double) = ^TFNActionItem*(
+            NSURL* url, double durationMs) {
+            return [objc_getClass("TFNActionItem")
+                actionItemWithTitle:
+                    [[BHTBundle sharedBundle]
+                        localizedStringForKey:@"DOWNLOAD_AUDIO_OPTION_TITLE"]
+                          imageName:@"arrow_down_circle_stroke"
+                             action:^{
+                                 ffmpegDownload(
+                                     [NSString stringWithFormat:
+                                                   @"-i \"%@\" -map 0:a:0 -vn -c:a copy -f mp4",
+                                                   url.absoluteString],
+                                     @"m4a", durationMs, nil);
+                             }];
+        };
+
         TFNActionItem* (^makeGIFItem)(NSURL*, double) = ^TFNActionItem*(
             NSURL* url, double durationMs) {
             return [objc_getClass("TFNActionItem")
@@ -218,17 +308,17 @@ static UIViewController* TopMostController(void) {
             return bestURL;
         };
 
-        // videoInfo.variants backs both video (mediaType 3) and GIF (mediaType 2);
-        // photos carry no videoInfo. Probing the playlist supplies the duration
-        // for progress and any HLS-only resolutions, so every quality is offered
-        // in a single sheet. mp4 variants win when both carry the same
-        // resolution; media without a playlist (GIFs) skips the probe entirely.
+        // MP4 resolutions come from the tweet. The HLS master playlist can
+        // supply the remaining resolutions without opening any media segments.
         void (^buildVariantItems)(TFSTwitterEntityMedia*, void (^)(NSArray*)) = ^(
             TFSTwitterEntityMedia* media, void (^done)(NSArray*)) {
+            TFSTwitterEntityMediaVideoInfo* videoInfo = media.videoInfo;
+            double durationMs = [videoInfo respondsToSelector:@selector(duration)]
+                                    ? videoInfo.duration * 1000.0
+                                    : 0.0;
             NSMutableArray<NSURL*>* mp4URLs = [NSMutableArray new];
             NSURL* m3u8URL = nil;
-            for (TFSTwitterEntityMediaVideoVariant* variant in media.videoInfo
-                     .variants) {
+            for (TFSTwitterEntityMediaVideoVariant* variant in videoInfo.variants) {
                 NSURL* url =
                     variant.url.length ? [NSURL URLWithString:variant.url] : nil;
                 if (!url)
@@ -244,61 +334,63 @@ static UIViewController* TopMostController(void) {
 
             if ([BHTSettings boolForKey:@"download_highest_quality"] &&
                 media.mediaType == 3 && mp4URLs.count > 0) {
-                ffmpegDownload(
-                    [NSString stringWithFormat:@"-i %@ -c copy",
-                                               bestMP4URL(media).absoluteString],
-                    @"mp4", 0, nil);
+                NSURL* url = bestMP4URL(media);
+                done(@[
+                    makeMP4Item(url, durationMs,
+                                [[BHTBundle sharedBundle]
+                                    localizedStringForKey:@"DOWNLOAD_VIDEO_OPTION_TITLE"]),
+                    makeAudioItem(url, durationMs)
+                ]);
                 return;
             }
 
-            NSMutableArray* items = [NSMutableArray new];
-            NSMutableSet<NSString*>* offered = [NSMutableSet new];
-            void (^appendMP4Items)(double) = ^(double durationMs) {
+            void (^presentVariants)(NSArray<NSString*>*, double) = ^(
+                NSArray<NSString*>* hlsResolutions, double videoDurationMs) {
+                NSMutableArray* items = [NSMutableArray new];
+                NSMutableSet<NSString*>* offered = [NSMutableSet new];
                 BOOL isGIF = media.mediaType == 2;
                 for (NSURL* url in mp4URLs) {
+                    NSString* quality = [BHTManager getVideoQuality:url.absoluteString];
                     NSString* itemTitle =
                         isGIF ? [[BHTBundle sharedBundle]
                                     localizedStringForKey:@"DOWNLOAD_AS_MP4_OPTION_TITLE"]
-                              : [BHTManager getVideoQuality:url.absoluteString];
-                    [offered addObject:[BHTManager getVideoQuality:url.absoluteString]];
-                    [items addObject:makeMP4Item(url, durationMs, itemTitle)];
+                              : quality;
+                    [offered addObject:quality];
+                    [items addObject:makeMP4Item(url, videoDurationMs, itemTitle)];
                     if (isGIF)
-                        [items addObject:makeGIFItem(url, durationMs)];
+                        [items addObject:makeGIFItem(url, videoDurationMs)];
                 }
+                // GIFs are also delivered as MP4, but have no audio track.
+                if (!isGIF && mp4URLs.count > 0)
+                    [items addObject:makeAudioItem(bestMP4URL(media), videoDurationMs)];
+                for (NSString* resolution in hlsResolutions) {
+                    if ([offered containsObject:resolution])
+                        continue;
+
+                    [offered addObject:resolution];
+                    [items addObject:makeHLSItem(m3u8URL, resolution, videoDurationMs)];
+                }
+                done(items);
             };
 
             if (!m3u8URL) {
-                appendMP4Items(0);
-                done(items);
+                presentVariants(@[], durationMs);
                 return;
             }
 
             showHUD([[BHTBundle sharedBundle]
                 localizedStringForKey:@"FETCHING_PROGRESS_TITLE"]);
-            dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0), ^{
-                MediaInformation* info = [BHTManager getM3U8Information:m3u8URL];
-                double durationMs = [info getDuration].doubleValue * 1000.0;
-
+            TFNHUD* fetchingHUD = self.hud;
+            void (^finishLookup)(NSArray<NSString*>*, double) = ^(
+                NSArray<NSString*>* resolutions, double probedDurationMs) {
                 dispatch_async(dispatch_get_main_queue(), ^{
-                    dismissHUD();
-                    appendMP4Items(durationMs);
-                    for (StreamInformation* stream in [info getStreams]) {
-                        NSNumber* width = [stream getWidth];
-                        NSNumber* height = [stream getHeight];
-                        if (width == nil || height == nil)
-                            continue;
-
-                        NSString* resolution =
-                            [NSString stringWithFormat:@"%@x%@", width, height];
-                        if ([offered containsObject:resolution])
-                            continue;
-
-                        [offered addObject:resolution];
-                        [items addObject:makeHLSItem(m3u8URL, resolution, durationMs)];
-                    }
-                    done(items);
+                    [fetchingHUD hide];
+                    if (self.hud == fetchingHUD)
+                        presentVariants(resolutions,
+                                        probedDurationMs > 0 ? probedDurationMs : durationMs);
                 });
-            });
+            };
+            LookupHLSResolutions(m3u8URL, mp4URLs.count > 0, finishLookup);
         };
 
         // Filter to video/GIF so grouping keys off the real video count, not the
@@ -312,16 +404,18 @@ static UIViewController* TopMostController(void) {
             }
         }
 
-        void (^presentSheet)(NSArray*) = ^(NSArray* items) {
-            NSMutableArray* actions = [NSMutableArray arrayWithObject:title];
-            [actions addObjectsFromArray:items];
-
+        void (^presentSheet)(NSString*, NSArray*) = ^(NSString* title, NSArray* items) {
             TFNMenuSheetViewController* sheet =
                 [[objc_getClass("TFNMenuSheetViewController") alloc]
-                    initWithActionItems:actions.copy];
-            [sheet tfnPresentedCustomPresentFromViewController:TopMostController()
-                                                      animated:YES
-                                                    completion:nil];
+                    initWithTitle:title
+                      actionItems:items];
+            [sheet tfn_presentFromViewController:TopMostController() animated:YES];
+        };
+        NSString* qualityTitle = [[[BHTBundle sharedBundle]
+            localizedStringForKey:@"DOWNLOAD_MENU_TITLE"]
+            stringByTrimmingCharactersInSet:NSCharacterSet.whitespaceAndNewlineCharacterSet];
+        void (^presentQualitySheet)(NSArray*) = ^(NSArray* items) {
+            presentSheet(qualityTitle, items);
         };
 
         if (videoEntities.count > 1) {
@@ -339,7 +433,7 @@ static UIViewController* TopMostController(void) {
                                               (unsigned long)idx + 1]
                                             imageName:@"arrow_down_circle_stroke"
                                                action:^{
-                                                   buildVariantItems(media, presentSheet);
+                                                   buildVariantItems(media, presentQualitySheet);
                                                }]];
             }];
             // Offer a single item that grabs the best mp4 of every video. Downloads
@@ -384,9 +478,9 @@ static UIViewController* TopMostController(void) {
                                                   }]
                          atIndex:0];
             }
-            presentSheet(groups);
+            presentSheet(downloadTitle, groups);
         } else {
-            buildVariantItems(videoEntities.firstObject, presentSheet);
+            buildVariantItems(videoEntities.firstObject, presentQualitySheet);
         }
     } @catch (__unused NSException* ex) {
         UIAlertController* alert = [UIAlertController

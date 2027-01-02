@@ -18,6 +18,7 @@
 #import "CustomTabBar/CustomTabBarUtility.h"
 #import "Headers/BHHeaders.h"
 #import "Headers/TFNHeaders.h"
+#import "Headers/TTSHeaders.h"
 #import "Headers/TWHeaders.h"
 #import "Headers/UIHeaders.h"
 #import "Headers/XHeaders.h"
@@ -54,6 +55,8 @@ void applySquareAvatarsSetting(void);
 NSString* formatNumberWithSuffix(long long number);
 
 bool NFBLiquidGlassEnabled(void);
+
+NSDictionary* GraphQLRequestVariables(NSURLRequest* request);
 
 // Long press on the home navigation bar opens NeoFreeBird settings (Settings.x)
 void attachNeoFreeBirdSettingsGesture(UIViewController* home);

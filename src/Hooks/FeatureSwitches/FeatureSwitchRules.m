@@ -44,15 +44,17 @@ NSArray<BHTFeatureSwitchRule*>* BHTFeatureSwitchRules(void) {
 
             BHTFixedSwitches(@[
                 @"ios_home_timeline_undo_enabled",
+                @"ios_home_timeline_undo_redo_enabled",
                 @"ios_home_timeline_for_you_rewrite_enabled",
-                @"ios_home_timeline_visible_first_boot_refresh_enabled",
                 @"ios_native_articles_enabled",
+                @"ios_native_article_composer_enabled",
                 @"ios_client_performance_background_task_fixes_enabled",
             ],
                              @YES),
 
             BHTFixedSwitches(@[
                 @"ios_home_timeline_visible_first_boot_refresh_enabled",
+                @"ios_liquid_glass_tab_bar_no_highlights_enabled",
             ],
                              @NO),
 
@@ -66,6 +68,8 @@ NSArray<BHTFeatureSwitchRule*>* BHTFeatureSwitchRules(void) {
                 @"grok_translations_poll_translation_is_enabled",
             ],
                              @YES),
+
+            BHTPatternSwitches(@"grok_ios_top_search", nil, @"hide_grok_analyze", @NO, nil),
 
             // Checked before the per-language preference, so turning these off stops all
             // auto translation while manual translate stays.
@@ -114,10 +118,9 @@ NSArray<BHTFeatureSwitchRule*>* BHTFeatureSwitchRules(void) {
             // read only by Grok.GrokFeatureAccess.
             BHTPatternSwitches(@"ios_button_layout_fix", @"_enabled", @"hide_grok_create", @NO, nil),
 
-            // Grok analyze: every tweet-side show decision gates on this backend switch
-            // before consulting the per-tweet flag.
             BHTSettingSwitches(@[
                 @"grok_ios_author_view_analyze_button_via_backend_enabled",
+                @"ios_ui_inline_actions_grok_replaces_view_count_enabled",
             ],
                                @"hide_grok_analyze", @NO, nil),
 
@@ -136,6 +139,11 @@ NSArray<BHTFeatureSwitchRule*>* BHTFeatureSwitchRules(void) {
                 @"grok_ios_grok_bot_tab_icon_enabled",
             ],
                              @NO),
+            BHTSettingSwitches(@[
+                @"xchat_grok_bots",
+                @"xchat_grok_bots_connect_on_start",
+            ],
+                               @"hide_grok_bot", @NO, nil),
 
             // Session token appended to shared/copied links (&t=)
             BHTFixedSwitches(@[
@@ -168,6 +176,7 @@ NSArray<BHTFeatureSwitchRule*>* BHTFeatureSwitchRules(void) {
                                @"hide_grok_analyze", @YES, @NO),
             BHTFixedSwitches(@[
                 @"ios_settings_redesign_enabled",
+                @"post_about_tray_enabled",
             ],
                              @YES),
 
@@ -211,12 +220,12 @@ NSArray<BHTFeatureSwitchRule*>* BHTFeatureSwitchRules(void) {
                 @"ios_ui_quote_tweet_multi_media_carousel_enabled",
             ],
                                @"disable_media_carousel", @NO, nil),
-            BHTFixedSwitches(@[
-                @"ios_liquid_glass_redesign_quick_composer_enabled",
-            ],
-                             @NO),
 
-            BHTPatternSwitches(@"ios_liquid_glass", nil, @"liquid_glass", @YES, nil),
+            BHTPatternSwitches(@"ios_liquid_glass_", @"_enabled", @"liquid_glass", @YES, @NO),
+            BHTSettingSwitches(@[
+                @"ios_jetfuel_liquid_glass_enabled",
+            ],
+                               @"liquid_glass", nil, @NO),
 
             // Vertical tab rail (X 12.46+): the glass tab bar moves into the iOS 27.1
             // vertical bar. X parses the FAB placement as "top" or "bottom".
@@ -231,7 +240,7 @@ NSArray<BHTFeatureSwitchRule*>* BHTFeatureSwitchRules(void) {
             BHTSettingSwitches(@[
                 @"xchat_liquid_glass_convo_header_enabled",
             ],
-                               @"liquid_glass", @YES, nil),
+                               @"liquid_glass", @YES, @NO),
 
             // Video captions
             BHTSettingSwitches(@[
@@ -304,6 +313,21 @@ NSArray<BHTFeatureSwitchRule*>* BHTFeatureSwitchRules(void) {
             ],
                                @"disable_immersive_scroll", @(-1), nil),
 
+            BHTSettingSwitches(@[
+                @"ios_tav_start_bitrate_cap_inline_enabled",
+                @"ios_tav_start_bitrate_cap_immersive_enabled",
+            ],
+                               @"auto_highest_load", @NO, nil),
+            BHTSettingSwitches(@[
+                @"ios_tav_immersive_vod_raised_max_resolution_enabled",
+            ],
+                               @"auto_highest_load", @YES, nil),
+            BHTSettingSwitches(@[
+                @"ios_tav_autoplay_bitrate_for_high_quality",
+                @"ios_tav_autoplay_bitrate_for_high_quality_on_wifi",
+            ],
+                               @"auto_highest_load", @(50000000.0), nil),
+
             // Reply downvote (dislike) button
             BHTSettingSwitches(@[
                 @"conversational_replies_ios_downvote_enabled",
@@ -341,6 +365,12 @@ NSArray<BHTFeatureSwitchRule*>* BHTFeatureSwitchRules(void) {
                 @"ios_home_timeline_logo_pull_to_refresh_enabled",
             ],
                                @NO, @YES),
+
+            // X 12.51 can repeatedly prompt for App Store sign-in when loading the cart.
+            BHTFixedSwitches(@[
+                @"complat_app_transaction_on_cart_enabled",
+            ],
+                             @NO),
 
             // Premium / verification upsells. Not all gate on !isPremiumTierUser, so
             // every upsell surface present in 12.3 is disabled here.

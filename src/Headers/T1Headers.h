@@ -43,15 +43,11 @@
 @interface TUIFollowControlCustomScreenshot : UIView
 @end
 
-// Follow/block control on profiles and user rows. Each destructive action is
-// split in two: -_blockUser:event: puts up the confirmation and -_doBlockUser:
-// event: is what its confirm button ends up calling.
+// Follow/block control on profiles and user rows. -_unblockUser:event: puts up the
+// confirmation and -_doUnblockUser:event: is what its confirm button ends up calling.
 @interface TUIFollowControl : UIView
 @property (nonatomic) BOOL confirmBlock;
-- (void)_doBlockUser:(id)user event:(id)event;
 - (void)_doUnblockUser:(id)user event:(id)event;
-- (void)_doBlockMessageUser:(id)user event:(id)event;
-- (void)_doUnblockMessageUser:(id)user event:(id)event;
 @end
 
 @interface TUIFollowButtonV2 : UIControl
@@ -120,18 +116,6 @@
 - (void)recalculateVisiblePanels;
 @end
 
-#pragma mark - Settings
-
-// T1GenericSettingsViewController backs the 12.3 "settings revamp" root and its
-// sub-pages; T1SettingsViewController is the legacy fallback root.
-@interface T1GenericSettingsViewController : TFNItemsDataViewController
-@property (nonatomic, strong) TFNTwitterAccount* account;
-@end
-
-@interface T1SettingsViewController : TFNItemsDataViewController
-@property (nonatomic, strong) TFNTwitterAccount* account;
-@end
-
 #pragma mark - Profile
 
 @interface T1ProfileUserViewModel : NSObject
@@ -183,6 +167,10 @@
 
 @interface T1ImmersiveFullScreenViewController : UIViewController
 @property (retain, nonatomic) UIPanGestureRecognizer* dismissGesture;
+@end
+
+@interface T1ImmersiveFullscreenHandler : NSObject
+- (void)setInitiallyMuted:(BOOL)muted;
 @end
 
 @interface T1ImmersiveViewController : UIViewController
@@ -396,6 +384,9 @@
 @interface _TtC14T1TwitterSwift28FleetLineAccessoryController : NSObject
 @end
 
+@interface T1FleetLineView : UIView
+@end
+
 @interface T1AppSplitViewController : UIViewController
 @property (nonatomic, readonly) UIViewController* extendedContentViewController;
 @property (nonatomic, weak) id delegate;
@@ -425,4 +416,7 @@
 @interface T1ConversationFooterItem : NSObject
 @property (nonatomic, retain) NSNumber* viewCount;
 @property (nonatomic, copy) NSString* timeAgo;
+@end
+
+@interface _TtC22TwitterHomeRefreshLogo19HomeRefreshLogoView : UIView
 @end

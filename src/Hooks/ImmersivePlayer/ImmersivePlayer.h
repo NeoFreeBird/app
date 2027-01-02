@@ -1,6 +1,5 @@
 #import "../HookHelpers.h"
 
-static const void* kBHTRestoredTimestampKey = &kBHTRestoredTimestampKey;
 static const void* kBHTTwoFingerTapKey = &kBHTTwoFingerTapKey;
 
 // Field indexes in ImmersiveCardState's declaration order.
@@ -21,6 +20,8 @@ BOOL isImmersiveCardPan(id viewController,
 BOOL isUpwardPan(UIGestureRecognizer* gesture);
 TAVPlayer* immersivePagePlayer(UIView* pageView);
 void togglePlayback(TAVPlayer* player);
+BOOL timelineVideosHaveSound(void);
 
+void BHTRestoreVideoTimestamp(UIView* controls);
 void BHTUpdateDimVideoControls(UIView* controls);
 BOOL BHTRestoringVideoControlsBackground(void);

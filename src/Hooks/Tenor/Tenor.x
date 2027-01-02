@@ -37,7 +37,7 @@
 }
 
 - (void)startLoading {
-    NSDictionary* variables = variablesFromRequest(self.request);
+    NSDictionary* variables = GraphQLRequestVariables(self.request);
     BHTGifOperation operation = operationForRequest(self.request);
     NSURL* url = tenorURLForOperation(operation, variables);
     if (!url) {

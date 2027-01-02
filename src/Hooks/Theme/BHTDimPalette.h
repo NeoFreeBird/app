@@ -63,6 +63,7 @@ void BHTApplyScrollEdgeFade(UIView* fade);
 void BHTApplyDimScrollEdgeChildren(UIView* treatment);
 UIColor* BHTThemeViewBackground(UIView* view, UIColor* color);
 void BHTRefreshDimBackground(UIView* view);
+UIColor* BHTThemeSolidColor(UIView* view, UIColor* color);
 void BHTApplyDimSolidColorView(UIView* view);
 void BHTApplyDimBarBackground(UIView* bar);
 void BHTApplyDisabledBarButtonTextColor(UIViewController* controller);

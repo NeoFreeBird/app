@@ -2,27 +2,18 @@
 
 // MARK: - NeoFreeBird settings entry
 
-%hook T1GenericSettingsViewController
+%hook _TtC9XSettings26SettingsListViewController
+
 - (void)viewWillAppear:(BOOL)animated {
     %orig;
-    insertNeoFreeBirdSettingsIfRoot(self);
+    UpdateNeoFreeBirdSettingsRow((UIViewController*)self);
 }
-%end
 
-%hook T1SettingsViewController
-- (void)viewWillAppear:(BOOL)animated {
+- (void)viewDidLayoutSubviews {
     %orig;
-    insertNeoFreeBirdSettingsIfRoot(self);
+    UpdateNeoFreeBirdSettingsRow((UIViewController*)self);
 }
-%end
 
-// Every sections rebuild runs through this transform right before setSections:,
-// so hooking it on the base class covers both settings roots.
-%hook TFNItemsDataViewController
-- (NSArray*)updatedSections:(NSArray*)sections forStyle:(NSInteger)style {
-    NSArray* updatedSections = %orig;
-    return sectionsWithNeoFreeBirdEntry(self, updatedSections);
-}
 %end
 
 // MARK: - NeoFreeBird settings gesture
@@ -64,16 +55,7 @@
         [[UIImpactFeedbackGenerator alloc] initWithStyle:UIImpactFeedbackStyleMedium];
     [haptic impactOccurred];
 
-    id account = nil;
-    Class hostClass = objc_getClass("T1HostViewController");
-    if ([hostClass respondsToSelector:@selector(sharedHostViewController)]) {
-        id host = [hostClass sharedHostViewController];
-        if ([host respondsToSelector:@selector(currentAccount)]) {
-            account = [host currentAccount];
-        }
-    }
-
-    UIViewController* settings = [BHTManager BHTSettingsWithAccount:account];
+    UIViewController* settings = NeoFreeBirdSettingsForCurrentAccount();
     if (!settings) {
         return;
     }

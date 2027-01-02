@@ -50,17 +50,27 @@
 "HIDE_WHO_TO_FOLLOW_DETAIL" = "Remove follow suggestions.";
 "HIDE_TIMELINE_PROMPTS_TITLE" = "No timeline prompts";
 "HIDE_TIMELINE_PROMPTS_DETAIL" = "Remove banners like 'Add contacts'.";
+"HIDE_TIMELINE_COMPOSER_TITLE" = "Hide Home composer";
+"HIDE_TIMELINE_COMPOSER_DETAIL" = "Hides the “What’s happening?” box on Home.";
+"KEEP_HOME_TAB_BAR_COMPACT_TITLE" = "Keep Home tab bar compact";
+"KEEP_HOME_TAB_BAR_COMPACT_DETAIL" = "Collapses the bottom bar when scrolling in either direction. Tap the compact Home button to expand it.";
+"DEFAULT_FOLLOWING_TITLE" = "Default to 'Following'";
+"DEFAULT_FOLLOWING_DETAIL" = "Always open the app to 'Following' instead of 'For you'.";
+"HIDE_FOR_YOU_TITLE" = "Hide 'For You'";
+"HIDE_FOR_YOU_DETAIL" = "Remove the 'For You' tab from Home. Restart the app to apply changes.";
 "HIDE_VIDEOS_FOR_YOU_TITLE" = "Hide 'Videos for you'";
 "HIDE_VIDEOS_FOR_YOU_DETAIL" = "Hides the 'Videos for you' module in your timeline.";
 "HIDE_SPACES_TITLE" = "Hide the Spaces bar";
 "HIDE_CUSTOM_TIMELINES_TITLE" = "Hide custom timelines";
-"HIDE_CUSTOM_TIMELINES_DETAIL" = "Remove the Add button from the home timeline tabs.";
+"HIDE_CUSTOM_TIMELINES_DETAIL" = "Remove the Add button from the home timeline tabs.Restart the app to apply changes.";
 "SHOW_QUOTE_NUMBERS_TITLE" = "Show quote numbers";
 "SHOW_QUOTE_NUMBERS_DETAIL" = "Show the number of quotes and retweets a Tweet has received.";
 "SHOW_UNROUNDED_QUOTE_NUMBERS_TITLE" = "Show unrounded quote numbers";
 "SHOW_UNROUNDED_QUOTE_NUMBERS_DETAIL" = "Show the exact number of quotes and retweets a Tweet has received. Can cause overflow issues.";
 "HIDE_BLOCKED_RETWEETS_TITLE" = "Hide blocked retweets";
 "HIDE_BLOCKED_RETWEETS_DETAIL" = "Hide retweets of accounts who've blocked you.";
+"HIDE_QUICK_COMPOSE_TITLE" = "Hide Quick Compose";
+"HIDE_QUICK_COMPOSE_DETAIL" = "Removes the Quick Compose button from the navigation bar (only on Liquid Glass).";
 "HIDE_TWEET_BUTTON_TITLE" = "Hide Tweet button";
 "HIDE_TWEET_BUTTON_DETAIL" = "Removes the Tweet button from the navigation bar.";
 "HIDE_RETWEETS_TITLE" = "Hide retweets";
@@ -87,6 +97,8 @@
 "HIDE_GROK_SIDEBAR_TITLE" = "Hide Grok in sidebar";
 "HIDE_GROK_CREATE_TITLE" = "Hide Grok creation buttons";
 "HIDE_GROK_CREATE_DETAIL" = "Removes the options to create or edit images and videos with Grok.";
+"HIDE_GROK_BOT_TITLE" = "Hide Grok Bot";
+"HIDE_GROK_BOT_DETAIL" = "Removes Grok Bot ads and buttons throughout the app.";
 "DISABLE_AUTO_TRANSLATE_TITLE" = "Disable auto translate";
 "DISABLE_AUTO_TRANSLATE_DETAIL" = "Never translate posts or bios automatically.";
 
@@ -97,7 +109,7 @@
 "DOWNLOAD_VIDEOS_TITLE" = "Download media";
 "DOWNLOAD_VIDEOS_DETAIL" = "Save videos or GIFs right from the Tweet overflow menu.";
 "DOWNLOAD_HIGHEST_QUALITY_TITLE" = "Always download highest quality";
-"DOWNLOAD_HIGHEST_QUALITY_DETAIL" = "Skip the quality picker and save the best MP4 straight away.";
+"DOWNLOAD_HIGHEST_QUALITY_DETAIL" = "Skip the quality picker and choose to download the best MP4 or just its audio.";
 "DOWNLOAD_ALL_VIDEOS_TITLE" = "Download all videos";
 "DOWNLOAD_ALL_VIDEOS_DETAIL" = "Add an option to download every video in a Tweet.";
 "DIRECT_SAVE_TITLE" = "Save to Photos";
@@ -108,6 +120,8 @@
 "FORCE_TWEET_FULL_FRAME_TITLE" = "Large images";
 "RESTORE_VIDEO_TIMESTAMP_TITLE" = "Video timestamp";
 "RESTORE_VIDEO_TIMESTAMP_DETAIL" = "Shows timestamp on immersive player.";
+"MUTE_FULLSCREEN_VIDEOS_TITLE" = "Start full-screen videos muted";
+"MUTE_FULLSCREEN_VIDEOS_DETAIL" = "Videos open without sound until you tap the speaker button.";
 "DISABLE_DOUBLE_TAP_LIKE_TITLE" = "Disable double-tap to like";
 "DISABLE_DOUBLE_TAP_LIKE_DETAIL" = "Prevents double-tapping a video to like it.";
 "DISABLE_IMMERSIVE_SCROLL_TITLE" = "No video feed scrolling";
@@ -188,6 +202,8 @@
 "UPLOAD_FULL_HD_VIDEOS_DETAIL" = "Unlock the ability to upload videos in 1080p.";
 "CUSTOM_SEND_SOUND_TITLE" = "Import send sound";
 "CUSTOM_SEND_SOUND_DEFAULT" = "No custom sound selected";
+"CUSTOM_REFRESH_PULL_SOUND_TITLE" = "Import refresh pull sound";
+"CUSTOM_REFRESH_POP_SOUND_TITLE" = "Import refresh pop sound";
 "BYPASS_AGE_VERIFICATION_TITLE" = "Bypass age verification";
 "BYPASS_AGE_VERIFICATION_DETAIL" = "Skips the age verification flow for sensitive content.";
 "REPLY_SORTING_TITLE" = "No reply sorting";
@@ -203,6 +219,8 @@
 "MODERN_SETTINGS_SEARCH_SUBTITLE" = "Change what you see in the Search tab.";
 "NO_HISTORY_TITLE" = "No search history";
 "NO_HISTORY_DETAIL" = "Twitter will no longer keep track of your searches.";
+"DEFAULT_LATEST_SEARCH_TITLE" = "Default to latest search results";
+"DEFAULT_LATEST_SEARCH_DETAIL" = "Always show the latest search results instead of the top results.";
 "HIDE_TRENDS_TITLE" = "Hide trending content";
 "HIDE_TRENDS_DETAIL" = "Show only the search bar on the Explore tab, hiding all trends, news and the page tabs.";
 "HIDE_TREND_VIDEOS_TITLE" = "No trending videos";
@@ -233,6 +251,9 @@
 
 "MODERN_SETTINGS_EXPERIMENTAL_TITLE" = "Labs";
 "MODERN_SETTINGS_EXPERIMENTAL_SUBTITLE" = "Try features we're currently testing.";
+"WIDE_TIMELINE_MARGINS_TITLE" = "Wide timeline margins";
+"WIDE_TIMELINE_MARGINS_DETAIL" = "Adds space on both sides of posts on the unfolded iPhone Duo. Turn off to use the full width. Requires a restart.";
+"WIDE_TIMELINE_MARGINS_RESTART_ALERT_MESSAGE" = "Restart the app to apply the timeline margin setting.";
 "REPLY_IN_WEBVIEW_TITLE" = "Reply in web view";
 "REPLY_IN_WEBVIEW_DETAIL" = "Fallback if replies fail to send. Replies on x.com instead of in the app.";
 "LIQUID_GLASS_TITLE" = "Enable Liquid Glass";
@@ -294,6 +315,8 @@
 "FETCHING_PROGRESS_TITLE" = "Just a second...";
 "DOWNLOAD_AS_GIF_OPTION_TITLE" = "Download as GIF";
 "DOWNLOAD_AS_MP4_OPTION_TITLE" = "Download as MP4";
+"DOWNLOAD_VIDEO_OPTION_TITLE" = "Download video";
+"DOWNLOAD_AUDIO_OPTION_TITLE" = "Download audio";
 "DOWNLOAD_ALL_VIDEOS_OPTION_TITLE" = "Download all videos";
 "APP_ICON_SETTINGS_MAC_ALERT_TITLE" = "Icon change failed";
 "APP_ICON_SETTINGS_MAC_ALERT_MESSAGE" = "Icons can't be changed on macOS, this is an Apple limitation.";
@@ -312,8 +335,6 @@
 "CUSTOM_TAB_BAR_GRID_DETAIL" = "Tap a destination to add or remove it. Drag the bar below to reorder.";
 "CUSTOM_TAB_BAR_RESET_MESSAGE" = "Are you sure you'd like to restore the navigation bar to its default state?";
 "REFRESH_PILL_TEXT" = "posted";
-"HIDE_QUICK_COMPOSE_TITLE" = "Hide Quick Compose";
-"HIDE_QUICK_COMPOSE_DETAIL" = "Removes the Quick Compose button from the navigation bar (only on Liquid Glass).";
 "MODERN_SETTINGS_PLACEHOLDER_TEXT" = "Nothing to see here - yet";
 "MODERN_SETTINGS_PLACEHOLDER_DETAIL_TEXT" = "This section is coming soon. Stay tuned for more NeoFreeBird features!";
 "SOURCE_UNAVAILABLE" = "Source Unavailable";
@@ -333,7 +354,13 @@
 "PHONE_OR_EMAIL_OR_USERNAME_LABEL" = "Phone, email, or username";
 "PASSWORD_LABEL" = "Password";
 "LOG_IN_ACTION_LABEL" = "Log in";
-"LOG_IN_TITLE" = "Log in";
+"LOG_IN_TITLE" = "Log in to X";
+"WEB_LOGIN_RETRY" = "Couldn’t add your account. Retrying…";
+"WEB_LOGIN_FINISH_ACTION" = "Finish login";
+"WEB_LOGIN_NOT_READY_TITLE" = "Couldn't finish login";
+"WEB_LOGIN_SESSION_NOT_READY_MESSAGE" = "Your login session isn't ready yet. Finish signing in on this page, then tap Finish login again.";
+"WEB_LOGIN_ACCOUNT_NOT_READY_MESSAGE" = "You're signed in, but your account details aren't ready yet. Open your home timeline in this window, wait for it to load, then tap Finish login again.";
+"WEB_LOGIN_HANDOFF_FAILED_MESSAGE" = "Your login session was found, but the app couldn't add your account. Tap Finish login to try again.";
 "LEGACY_LOGIN_CLASSES_MISSING_MESSAGE" = "Login classes missing.";
 "LEGACY_LOGIN_BUILD_COMMAND_FAILED_MESSAGE" = "Could not build command.";
 "LEGACY_LOGIN_CRASH_AVOIDED_TITLE" = "Crash avoided";
@@ -363,6 +390,8 @@
 "SETTINGS_RESET_SUCCESS_MESSAGE" = "All settings have been restored. Restart the app for all changes to take effect.";
 "CUSTOM_SEND_SOUND_FAILED_TITLE" = "Send sound import failed";
 "CUSTOM_SEND_SOUND_TOO_LONG" = "The sound you selected is too long. It must be 7 seconds or shorter.";
+"CUSTOM_REFRESH_SOUND_FAILED_TITLE" = "Refresh sound import failed";
+"CUSTOM_REFRESH_SOUND_TOO_LONG" = "The sound you selected is too long. It must be 1.5 seconds or shorter.";
 "SETTINGS_EXPORT_FAILED_TITLE" = "Export failed";
 "SETTINGS_EXPORT_WRITE_FAILED" = "The settings file couldn't be created.";
 "SETTINGS_IMPORT_CONFIRM_TITLE" = "Import settings?";
@@ -390,3 +419,15 @@
 "COMPOSITION_COMPLETE_SENDING_TWEET_TOAST_NOTIFICATION_MESSAGE" = "Your reply has been sent!";
 "DM_MESSAGE_ACTION_OPEN_GENERIC_TITLE" = "Open Tweet";
 "DISMISS_LABEL" = "Dismiss";
+
+// Account creation date
+"ACCOUNT_CREATION_DATE_FORMAT_TITLE" = "Date format";
+"ACCOUNT_CREATION_DATE_TIME_FORMAT_TITLE" = "Time format";
+"ACCOUNT_CREATION_DATE_DMY" = "DD/MM/YYYY";
+"ACCOUNT_CREATION_DATE_MDY" = "MM/DD/YYYY";
+"ACCOUNT_CREATION_DATE_YMD" = "YYYY-MM-DD";
+"ACCOUNT_CREATION_DATE_LONG" = "Long date";
+"ACCOUNT_CREATION_DATE_DEFAULT" = "Automatic";
+"ACCOUNT_CREATION_DATE_NO_TIME" = "Don't show time";
+"ACCOUNT_CREATION_DATE_24H" = "24-hour";
+"ACCOUNT_CREATION_DATE_12H" = "12-hour";

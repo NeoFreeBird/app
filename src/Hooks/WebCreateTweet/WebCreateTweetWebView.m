@@ -12,6 +12,7 @@ static NSMutableDictionary<NSString*, NSArray<NSString*>*>* WebXTIDWaiters = nil
 // until this time, so a broken helper costs one bounded wait per cooldown, not one per request.
 static CFAbsoluteTime WebXTIDGiveUpUntil = 0;
 static NSObject* WebXTIDLock = nil;
+static NSString* WebXTIDLastError = nil;
 
 static UIWindow* WebHarvestWindow = nil;
 static BOOL WebBootstrapInFlight = NO;
@@ -73,8 +74,9 @@ static void onHelperWebViewLoaded(WKWebView* webView);
 }
 - (void)webView:(WKWebView*)webView
     didFailProvisionalNavigation:(__unused WKNavigation*)navigation
-                       withError:(__unused NSError*)error {
+                       withError:(NSError*)error {
     if (webView != WebHelperWebView) return;
+    WebXTIDLastError = [NSString stringWithFormat:@"Helper page does not load: %@", error.localizedDescription ?: @"?"];
     [webView stopLoading];
     [webView removeFromSuperview];
     webView.navigationDelegate = nil;
@@ -205,6 +207,9 @@ static void onHelperWebViewLoaded(WKWebView* webView) {
 
     [webView evaluateJavaScript:script
               completionHandler:^(__unused id result, __unused NSError* error) {
+                  if (error) {
+                      WebXTIDLastError = [NSString stringWithFormat:@"Script start: %@", error.localizedDescription ?: @"?"];
+                  }
                   if (error || webView != WebHelperWebView) return;
                   WebHelperReady = YES;
                   prewarmCreateTweetXTID();
@@ -231,6 +236,49 @@ static NSString* cachedXTIDForKey(NSString* key) {
     @synchronized(xtidLock()) {
         return WebXTIDByPath[key];
     }
+}
+
+// Diagnostic alerts are off unless built with --debug or switched on with the
+// NSUserDefaults flag "nfb_debug_alerts".
+#ifndef NFB_DEBUG_ALERTS
+#define NFB_DEBUG_ALERTS 0
+#endif
+void BHTShowSendDiagnostic(NSString* text) {
+    if (!NFB_DEBUG_ALERTS && ![[NSUserDefaults standardUserDefaults] boolForKey:@"nfb_debug_alerts"]) {
+        return;
+    }
+    static CFAbsoluteTime lastShown = 0;
+    @synchronized(xtidLock()) {
+        CFAbsoluteTime now = CFAbsoluteTimeGetCurrent();
+        if (now - lastShown < 30) return;
+        lastShown = now;
+    }
+    dispatch_async(dispatch_get_main_queue(), ^{
+        NSString* page = WebHelperWebView.URL.absoluteString ?: @"-";
+        NSString* body = [NSString stringWithFormat:@"%@\n\nHelper ready: %@\nLast error: %@\nPage: %@",
+                                                    text, WebHelperReady ? @"yes" : @"no", WebXTIDLastError ?: @"-", page];
+        UIWindow* window = nil;
+        for (UIWindow* w in [UIApplication sharedApplication].windows) {
+            if (w.isKeyWindow) {
+                window = w;
+                break;
+            }
+        }
+        UIViewController* top = window.rootViewController;
+        while (top.presentedViewController)
+            top = top.presentedViewController;
+        if (!top) return;
+        UIAlertController* alert = [UIAlertController alertControllerWithTitle:@"NeoFreeBird: Sending failed"
+                                                                       message:body
+                                                                preferredStyle:UIAlertControllerStyleAlert];
+        [alert addAction:[UIAlertAction actionWithTitle:@"Copy"
+                                                  style:UIAlertActionStyleDefault
+                                                handler:^(__unused UIAlertAction* action) {
+                                                    [UIPasteboard generalPasteboard].string = body;
+                                                }]];
+        [alert addAction:[UIAlertAction actionWithTitle:@"OK" style:UIAlertActionStyleDefault handler:nil]];
+        [top presentViewController:alert animated:YES completion:nil];
+    });
 }
 
 // Mint (or rotate) the transaction id for one (method, path) by calling the web
@@ -267,10 +315,15 @@ static void refreshXTIDForMethodPath(NSString* method, NSString* path) {
                                arguments:@{@"method": method ?: @"POST", @"path": path}
                                  inFrame:nil
                           inContentWorld:WKContentWorld.pageWorld
-                       completionHandler:^(id result, __unused NSError* error) {
+                       completionHandler:^(id result, NSError* error) {
                            BOOL ok = [result isKindOfClass:[NSString class]] &&
                                      [(NSString*)result length] > 10 &&
                                      ![(NSString*)result hasPrefix:@"ERR:"];
+                           if (!ok) {
+                               NSString* why = [result isKindOfClass:[NSString class]] ? (NSString*)result
+                                                                                       : (error.localizedDescription ?: @"no answer");
+                               WebXTIDLastError = [why copy];
+                           }
                            @synchronized(xtidLock()) {
                                [WebXTIDInFlightKeys removeObject:key];
                                if (ok) {
@@ -305,7 +358,7 @@ static void serveXTIDWaiters(void) {
 
 // The wait runs on the app's shared network queue, so it is kept short: a healthy helper answers in
 // about a second. Sending without an id is what already happens when the wait times out.
-static const NSTimeInterval XTIDMaxWait = 6.0;
+static const NSTimeInterval XTIDMaxWait = 12.0;
 static const NSTimeInterval XTIDGiveUpCooldown = 30.0;
 
 static BOOL isPostMutationPath(NSString* path) {
@@ -321,7 +374,7 @@ static void kickXTIDGeneration(NSString* method, NSString* path) {
     }
 }
 
-NSString* BHTTransactionIDForRequest(NSURLRequest* request) {
+NSString* BHTTransactionIDForRequest(NSURLRequest* request, BOOL* shouldWait) {
     NSURL* url = request.URL;
     if (url.path.length == 0) {
         return nil;
@@ -341,13 +394,15 @@ NSString* BHTTransactionIDForRequest(NSURLRequest* request) {
     BOOL coolingDown;
     @synchronized(xtidLock()) {
         coolingDown = CFAbsoluteTimeGetCurrent() < WebXTIDGiveUpUntil;
-        if (!coolingDown || isPost) {
-            WebXTIDWaiters[key] = @[method, url.path];
-        }
     }
-    if (coolingDown && !isPost) {
+    BOOL skipWait = coolingDown && !isPost;
+    if (skipWait || shouldWait) {
         dispatch_async(dispatch_get_main_queue(), ^{ kickXTIDGeneration(method, url.path); });
+        if (shouldWait) *shouldWait = !skipWait;
         return nil;
+    }
+    @synchronized(xtidLock()) {
+        WebXTIDWaiters[key] = @[method, url.path];
     }
 
     BOOL got = waitUntil(
@@ -360,6 +415,9 @@ NSString* BHTTransactionIDForRequest(NSURLRequest* request) {
         if (!got && ![NSThread isMainThread]) {
             WebXTIDGiveUpUntil = CFAbsoluteTimeGetCurrent() + XTIDGiveUpCooldown;
         }
+    }
+    if (!got) {
+        BHTShowSendDiagnostic(@"No transaction id received (timeout).");
     }
     return cachedXTIDForKey(key);
 }

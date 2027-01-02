@@ -74,17 +74,108 @@
   throw new Error(lastErr||("generator export not found (cands="+cands.length+")"));
  }
 
- window.__bhtTransactionId=async function(path,method){
-  try{
-   var t=await realGen("https://x.com",path,method);
-   if(typeof t==="string"&&t.length>10){
-    var dec="";try{dec=atob(t);}catch(e){}
-    if(dec.slice(0,2)!=="e:")return t; // the client returns btoa("e:"+err) on failure
-    return "ERR:client-returned-error";
+ // X's current web client is an ES-module build (Vite) and has no webpack container any
+ // more. The generator lives in a module whose minified names change on every deploy, so
+ // it is located by structure: a script that mentions the transaction header + its flag
+ // and builds the id from `<url>.hostname, <url>.pathname, <method>.toUpperCase()`.
+ function isToken(t){
+  if(typeof t!=="string"||t.length<=10)return false;
+  var d="";try{d=atob(t);}catch(e){}
+  return d.slice(0,2)!=="e:";
+ }
+ function scriptUrls(){
+  var seen={},out=[];
+  function add(u){ if(u&&/\.js(\?|$)/.test(u)&&!seen[u]){seen[u]=1;out.push(u);} }
+  var i;
+  try{ var s=document.scripts; for(i=0;i<s.length;i++)add(s[i].src); }catch(e){}
+  try{ var l=document.querySelectorAll('link[rel="modulepreload"],link[rel="preload"][as="script"]'); for(i=0;i<l.length;i++)add(l[i].href); }catch(e){}
+  try{ var r=performance.getEntriesByType("resource"); for(i=0;i<r.length;i++)add(r[i].name); }catch(e){}
+  return out;
+ }
+ function looksLikeGenerator(src){
+  return src.indexOf("x-client-transaction-id")!==-1 &&
+         src.indexOf("rweb_client_transaction_id_enabled")!==-1 &&
+         /\w+\.hostname,\w+\.pathname,\w+\.toUpperCase\(\)/.test(src);
+ }
+ async function findModuleUrl(){
+  if(window.__bhtModUrl)return window.__bhtModUrl;
+  if(window.__bhtModUrlPromise)return await window.__bhtModUrlPromise;
+  window.__bhtModUrlPromise=(async function(){
+   var urls=scriptUrls(),next=0,found=null;
+   async function worker(){
+    while(!found){
+     var k=next++; if(k>=urls.length)return;
+     try{
+      var res=await fetch(urls[k],{credentials:"omit"});
+      var text=await res.text();
+      if(looksLikeGenerator(text)){found=urls[k];return;}
+     }catch(e){}
+    }
    }
-   return "ERR:gen-returned:"+String(t).slice(0,60);
-  }catch(e){
-   return "ERR:"+(((e&&e.message)?e.message:String(e))||"unknown").slice(0,120);
+   await Promise.all([worker(),worker(),worker(),worker(),worker(),worker()]);
+   if(!found)throw new Error("generator module not found ("+urls.length+" scripts)");
+   window.__bhtModUrl=found;
+   return found;
+  })();
+  try{ return await window.__bhtModUrlPromise; }
+  catch(e){ window.__bhtModUrlPromise=null; throw e; }
+ }
+ async function moduleGen(path,method){
+  if(window.__bhtModGen)return await window.__bhtModGen(path,method);
+  var url=await findModuleUrl();
+  var mod=await import(url);
+  var fns=[];
+  for(var k in mod){
+   var f;try{f=mod[k];}catch(e){continue;}
+   if(typeof f!=="function")continue;
+   var s="";try{s=Function.prototype.toString.call(f);}catch(e){continue;}
+   if(s.length<600&&s.indexOf(".hostname")!==-1&&s.indexOf(".pathname")!==-1&&s.indexOf("toUpperCase")!==-1)fns.push(f);
   }
+  if(!fns.length)throw new Error("no generator export ("+Object.keys(mod).length+" exports)");
+  var yes=function(){return true;};
+  var shapes=[
+   function(f,p,m){return f(new URL("https://api.x.com"+p),m,yes);},
+   function(f,p,m){return f(new URL("https://x.com"+p),m,yes);},
+   function(f,p,m){return f("x.com",p,m);}
+  ];
+  var last=null;
+  for(var a=0;a<fns.length;a++){
+   for(var b=0;b<shapes.length;b++){
+    try{
+     var out=await shapes[b](fns[a],path,method);
+     if(isToken(out)){
+      var fn=fns[a],shape=shapes[b];
+      window.__bhtModGen=function(p,m){return shape(fn,p,m);};
+      return out;
+     }
+    }catch(e){last=String((e&&e.message)||e).slice(0,80);}
+   }
+  }
+  throw new Error(last||"generator returned no token");
+ }
+ // Start looking right away so the first post doesn't wait for the search.
+ setTimeout(function(){ if(!window["webpackChunk_twitter_responsive_web"])findModuleUrl().catch(function(){}); },0);
+
+ window.__bhtTransactionId=async function(path,method){
+  var errors=[];
+  var attempts=[];
+  if(window["webpackChunk_twitter_responsive_web"])attempts.push(function(){return realGen("https://x.com",path,method);});
+  attempts.push(function(){return withTimeout(moduleGen(path,method),20000);});
+  // The generator sometimes answers with an error token right after the page started
+  // (its keys are not loaded yet); a short pause and another try usually fixes that.
+  for(var round=0;round<3;round++){
+   for(var i=0;i<attempts.length;i++){
+    try{
+     var t=await attempts[i]();
+     if(isToken(t))return t;
+     errors.push("bad token");
+    }catch(e){
+     errors.push(((e&&e.message)?e.message:String(e))||"unknown");
+    }
+   }
+   window.__bhtModGen=null;
+   await new Promise(function(r){setTimeout(r,1500);});
+  }
+  return ("ERR:"+errors.slice(0,3).join(" | ")).slice(0,160);
  };
 })();

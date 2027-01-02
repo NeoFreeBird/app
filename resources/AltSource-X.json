@@ -10,7 +10,7 @@
       "name": "X",
       "bundleIdentifier": "com.atebits.Tweetie2",
       "developerName": "actuallyaridan, orionblur, nyaathea",
-      "subtitle": "NeoFreeBird version 7.4.0",
+      "subtitle": "NeoFreeBird version 7.5.0",
       "localizedDescription": "NeoFreeBird, looking like the modern X app.",
       "iconURL": "https://raw.githubusercontent.com/orionblur/NeoFreeBird/v7/resources/x_icon_rounded.png",
       "tintColor": "#000000",
@@ -23,6 +23,24 @@
         "https://raw.githubusercontent.com/NeoFreeBird/app/v7/resources/timeline/timeline5.png"
       ],
       "versions": [
+        {
+          "version": "12.53",
+          "buildVersion": "29",
+          "date": "2026-12-17T18:58:08Z",
+          "downloadURL": "https://github.com/NeoFreeBird/app/releases/download/v7.5.0/NeoFreeBird-sideloaded-X_7.5.0_12.53.ipa",
+          "size": 280271774,
+          "minOSVersion": "15.4",
+          "localizedDescription": "New Features\n- Updated X to 12.53\n- Updated the “Copy Profile Details” menu to use the newer menu design\n- Added an option to download only audio from a video\n- Added an option to change the format of the date and time a user joined\n- Added an option to open the app to the “Following” tab by default\n\nFixes\n- Fixed basically all the login and tweeting issues. Do a fresh install if you have been experiencing issues\n- Fixed an Apple Account sign-in prompt showing up during some launches\n- Fixed share sheets showing up in the wrong places on iPads\n- Fixed the Tenor module not replacing GIPHY results\n- Fixed tracking params not being stripped from share sheet shares to other apps\n- Fixed the Twitter logo changing size when the startup zoom animation plays\n- Fixed Liquid Glass tab labels not hiding when the bar was minimized"
+        },
+        {
+          "version": "12.51",
+          "buildVersion": "29",
+          "date": "2026-12-10T22:06:40Z",
+          "downloadURL": "https://github.com/NeoFreeBird/app/releases/download/v7.4.2/NeoFreeBird-sideloaded-X_7.4.2_12.51.ipa",
+          "size": 268423146,
+          "minOSVersion": "15.4",
+          "localizedDescription": "Fixes\n- Fixed tweets and replies being unable to be sent\n- Fixed extremely slow loading times"
+        },
         {
           "version": "12.46.1",
           "buildVersion": "1",

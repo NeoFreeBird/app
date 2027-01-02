@@ -38,13 +38,13 @@
 
 Hold down the Twitter/X icon at the top of the main feed (the home timeline). The NeoFreeBird settings page opens.
 
-There is no NeoFreeBird entry in Twitter's own Settings and privacy menu, in Privacy and safety, or in the iOS Settings app. If you cannot find the settings, you are most likely looking in the wrong place.
+You can also open Twitter's own settings from the side menu and tap NeoFreeBird at the top of the list. There is no entry in the iOS Settings app.
 
 # Which build do I need?
 
 | Build | Tweak | Branding and icons | For |
 |---|---|---|---|
-| `.ipa` (sideloaded) | yes | yes | AltStore, SideStore, Feather, Sideloadly |
+| `.ipa` (sideloaded) | yes | yes | AltStore, SideStore, Feather, Sideloadly, [BeamIPA](https://beamipa.app/install?repo=NeoFreeBird/app) |
 | `.tipa` (TrollStore) | yes | yes | TrollStore |
 | `.deb` | yes | no (intended) | Jailbroken devices |
 
@@ -103,6 +103,16 @@ I welcome all help on NeoFreeBird! Translations, bug fixes, and new features are
 1. Install [Theos](https://github.com/theos/theos).
 
 > Note for Linux users: the current toolchain that ships with Theos is too outdated to build successfully ("Undefined symbols for architecture arm64"). Download the latest toolchain for your distro from [here](https://github.com/L1ghtmann/swift-toolchain-linux/releases/latest) and replace `$THEOS/toolchain/linux` with its contents.
+
+> Theos does not include the iOS 26.5 SDK that this project builds with. Download it into `$THEOS/sdks`:
+>
+> ```bash
+> git clone -n --depth=1 --filter=tree:0 https://github.com/xybp888/iOS-SDKs
+> git -C iOS-SDKs sparse-checkout set --no-cone iPhoneOS26.5.sdk
+> git -C iOS-SDKs checkout
+> mv iOS-SDKs/iPhoneOS26.5.sdk "$THEOS/sdks/"
+> rm -rf iOS-SDKs
+> ```
 
 2. Install [cyan](https://github.com/asdfzxcvbn/pyzule-rw) if you want sideload or TrollStore builds.
 3. Clone the NeoFreeBird repository:

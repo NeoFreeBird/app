@@ -1,5 +1,7 @@
 #import "WebReply.h"
 
+const void* const KeepReplyInWebViewKey = &KeepReplyInWebViewKey;
+
 static void openStatusNatively(NSString* statusID) {
     if (statusID.length == 0) {
         return;

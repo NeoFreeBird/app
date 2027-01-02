@@ -193,6 +193,17 @@
     BHTLayoutGlassTabItem((UIView*)self);
 }
 
+// Hiding or fading an item doesn't always trigger a layout pass.
+- (void)setAlpha:(CGFloat)alpha {
+    %orig(alpha);
+    BHTLayoutGlassTabItem((UIView*)self);
+}
+
+- (void)setHidden:(BOOL)hidden {
+    %orig(hidden);
+    BHTLayoutGlassTabItem((UIView*)self);
+}
+
 %new
 - (void)nfb_applyGlassTabAccent {
     BHTApplyGlassTabAccent((UIView*)self);

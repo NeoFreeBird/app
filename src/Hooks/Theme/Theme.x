@@ -179,11 +179,20 @@
 
 %hook TFNSolidColorView
 
+- (void)setColor:(UIColor*)color {
+    %orig(BHTThemeSolidColor((UIView*)self, color));
+}
+
 - (void)didMoveToWindow {
     %orig;
     if (((UIView*)self).window) {
         BHTApplyDimSolidColorView((UIView*)self);
     }
+}
+
+- (void)traitCollectionDidChange:(UITraitCollection*)previousTraitCollection {
+    %orig;
+    BHTApplyDimSolidColorView((UIView*)self);
 }
 
 %end
@@ -365,6 +374,27 @@
     }
 
     return titleView;
+}
+
+%end
+
+// MARK: - Lottie top-bar logo
+
+%hook _TtC22TwitterHomeRefreshLogo19HomeRefreshLogoView
+
+- (void)didMoveToWindow {
+    %orig;
+    if (self.window) BHTApplyLogoTint(self);
+}
+
+- (void)layoutSubviews {
+    %orig;
+    BHTApplyLogoTint(self);
+}
+
+- (void)traitCollectionDidChange:(UITraitCollection*)previousTraitCollection {
+    %orig;
+    BHTApplyLogoTint(self);
 }
 
 %end

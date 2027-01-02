@@ -40,6 +40,15 @@
 
 %end
 
+%hook T1ConversationContainerViewController
+
+- (void)viewDidLoad {
+    %orig;
+    ApplyPreferredReplyRankingMode(self);
+}
+
+%end
+
 %ctor {
     %init;
 

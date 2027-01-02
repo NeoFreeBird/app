@@ -25,6 +25,56 @@
                      webviewFactory);
 }
 
+// The same builder as X 12.53 and later have it, with one more argument.
++ (id)_t1_handlerForURL:(NSURL*)url
+                             expandedURL:(NSURL*)expandedURL
+                                 account:(id)account
+                           scribeContext:(id)scribeContext
+                    sourceViewController:(id)sourceViewController
+                          webviewFactory:(id)webviewFactory
+    preferFactoryIfExclusionListUnloaded:(BOOL)preferFactory {
+    if (![url isKindOfClass:[NSURL class]]) {
+        return %orig;
+    }
+
+    NSURL* destination = DestinationForLink(url, expandedURL);
+    if (destination == url) {
+        return %orig;
+    }
+
+    return %orig(destination, destination, account, scribeContext, sourceViewController,
+                     webviewFactory, preferFactory);
+}
+
+%end
+
+// The webviewFactory handed to the builder already holds the address as it was
+// tapped, so the browsers it makes are given the destination once more.
+%hook T1SafariViewController
+
+- (id)initWithRootURL:(NSURL*)rootURL
+                    account:(id)account
+               sourceStatus:(id)sourceStatus
+    entersReaderIfAvailable:(BOOL)entersReader
+            scribeComponent:(id)scribeComponent
+           scribeParameters:(id)scribeParameters {
+    return %orig(DestinationForLink(rootURL, nil), account, sourceStatus, entersReader,
+                     scribeComponent, scribeParameters);
+}
+
+%end
+
+%hook T1WebViewController
+
+- (void)_t1_sharedInitWithRootURL:(NSURL*)rootURL
+                          account:(id)account
+                     sourceStatus:(id)sourceStatus
+                  scribeComponent:(id)scribeComponent
+                 scribeParameters:(id)scribeParameters {
+    %orig(DestinationForLink(rootURL, nil), account, sourceStatus, scribeComponent,
+              scribeParameters);
+}
+
 %end
 
 // Links built from URL entities (the visible text, copied links) use the
@@ -210,6 +260,18 @@
 %end
 
 // MARK: - Strip tracking params from shared links
+
+// iOS Share Sheet
+%hook T1ActivityItemProvider
+
+- (NSString*)_tfn_statusURLStringForActivityType:(UIActivityType)activityType
+                                          sParam:(unsigned long long)sParam
+                                        fallback:(NSString*)fallback {
+    NSString* url = %orig;
+    return CleanedShareURLString(url);
+}
+
+%end
 
 // Profile links
 %hook TFSTwitterUserReference

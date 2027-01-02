@@ -119,14 +119,7 @@
                 URLByAppendingPathComponent:[NSString
                                                 stringWithFormat:@"%@.png", [[NSUUID UUID] UUIDString]]];
             [pngData writeToURL:pngURL atomically:YES];
-            UIActivityViewController* acVC =
-                [[UIActivityViewController alloc] initWithActivityItems:@[pngURL]
-                                                  applicationActivities:nil];
-            if (is_iPad()) {
-                acVC.popoverPresentationController.sourceView = self;
-                acVC.popoverPresentationController.sourceRect = self.frame;
-            }
-            [topMostController() presentViewController:acVC animated:true completion:nil];
+            [BHTManager showSaveVC:pngURL fromSourceView:self];
             return;
         }
     }

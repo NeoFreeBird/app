@@ -124,6 +124,9 @@
 
 // MARK: - Fast block/mute
 
+static __thread BOOL awaitingBlockAlert;
+static char blockConfirmationKey;
+
 %hook TFNTwitterAccount
 
 - (BOOL)isXDSAlertBlockUserEnabled {
@@ -178,28 +181,47 @@
     }
 }
 
-- (void)_showBlockMessageForContext:(id)context source:(long long)source {
-    BOOL saved = awaitingBlockAlert;
-    awaitingBlockAlert = FastBlockEnabled();
-    @try {
-        %orig;
-    } @finally {
-        awaitingBlockAlert = saved;
+%end
+
+%hook UIAlertController
+
+- (UIAlertAction*)tfn_addActionWithTitle:(NSString*)title
+                                   style:(UIAlertActionStyle)style
+                                 handler:(void (^)(UIAlertAction*))handler {
+    UIAlertAction* action = %orig;
+    if (awaitingBlockAlert && style == UIAlertActionStyleDestructive && handler && action) {
+        __weak UIAlertAction* blockAction = action;
+        objc_setAssociatedObject(self, &blockConfirmationKey, ^{ handler(blockAction); }, OBJC_ASSOCIATION_COPY_NONATOMIC);
     }
+    return action;
+}
+
+- (void)tfn_presentFromViewController:(UIViewController*)viewController {
+    if (!awaitingBlockAlert) {
+        return %orig;
+    }
+
+    void (^confirm)(void) = objc_getAssociatedObject(self, &blockConfirmationKey);
+    if (!confirm) {
+        return %orig;
+    }
+
+    // Run X's action once and allow its follow-up alerts to present normally.
+    awaitingBlockAlert = NO;
+    objc_setAssociatedObject(self, &blockConfirmationKey, nil, OBJC_ASSOCIATION_COPY_NONATOMIC);
+    confirm();
 }
 
 %end
 
-// Block from the follow control on profiles and user rows, which shows a menu
-// sheet rather than an alert. Its action calls -_doBlockUser:event:, so the
-// sheet can be skipped by going there directly.
+// The follow control on profiles and user rows blocks without asking, but shows a
+// menu before it unblocks. The button asks -confirmBlock whether to open that menu,
+// while the action reads the ivar and goes to -_unblockUser:event:, so both have to
+// be answered.
 %hook TUIFollowControl
 
-- (void)_blockUser:(id)user event:(id)event {
-    if (!FastBlockEnabled()) {
-        return %orig;
-    }
-    [self _doBlockUser:user event:event];
+- (BOOL)confirmBlock {
+    return FastBlockEnabled() ? NO : %orig;
 }
 
 - (void)_unblockUser:(id)user event:(id)event {
@@ -207,20 +229,6 @@
         return %orig;
     }
     [self _doUnblockUser:user event:event];
-}
-
-- (void)_blockMessageUser:(id)user event:(id)event {
-    if (!FastBlockEnabled()) {
-        return %orig;
-    }
-    [self _doBlockMessageUser:user event:event];
-}
-
-- (void)_unblockMessageUser:(id)user event:(id)event {
-    if (!FastBlockEnabled()) {
-        return %orig;
-    }
-    [self _doUnblockMessageUser:user event:event];
 }
 
 %end

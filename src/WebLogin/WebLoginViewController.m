@@ -6,42 +6,7 @@
 #import "Hooks/WebCreateTweet/WebCreateTweet.h"
 
 static NSString* const kWebLoginUserAgent =
-    @"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safari/537.36";
-
-// uid comes from the same site's native cookie snapshot.
-static NSString* const kWebLoginScannerJS =
-    @"const validHandle = value => typeof value === 'string' && /^[a-zA-Z0-9_]{1,15}$/.test(value);"
-     "const state = window.__INITIAL_STATE__;"
-     "const user = state?.entities?.users?.entities?.[uid];"
-     "if (validHandle(user?.screen_name)) return user.screen_name;"
-     "const visited = new Set();"
-     "for (const element of [document.querySelector('main'), document.querySelector('article'), document]) {"
-     "  if (!element) continue;"
-     "  for (const key of Object.keys(element)) {"
-     "    if (!/^__react(?:Fiber|Container)\\$/.test(key)) continue;"
-     "    let fiber = element[key];"
-     "    while (fiber?.return) fiber = fiber.return;"
-     "    const root = fiber?.stateNode?.current;"
-     "    if (!root) continue;"
-     "    const pending = [root];"
-     "    while (pending.length) {"
-     "      const node = pending.pop();"
-     "      if (visited.has(node)) continue;"
-     "      visited.add(node);"
-     "      for (const router of [node.memoizedProps?.router, node.memoizedProps?.value]) {"
-     "        const context = router?.options?.context;"
-     "        if (typeof router?.navigate !== 'function' || String(context?.viewerId) !== uid) continue;"
-     "        if (validHandle(context.viewerScreenName)) return context.viewerScreenName;"
-     "      }"
-     "      if (node.sibling) pending.push(node.sibling);"
-     "      if (node.child) pending.push(node.child);"
-     "    }"
-     "  }"
-     "}"
-     "if (!allowLegacyProfile) return null;"
-     "const profile = document.querySelector('a[data-testid=\"AppTabBar_Profile_Link\"]');"
-     "const handle = /^\\/([a-zA-Z0-9_]{1,15})\\/?$/.exec(profile?.getAttribute('href') ?? '')?.[1];"
-     "return handle ?? null;";
+    @"Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.2 Mobile/15E148 Safari/604.1";
 
 static NSString* loginSiteForHost(NSString* host) {
     NSString* domain = host.lowercaseString;
@@ -93,6 +58,17 @@ static id performShared(id target, SEL selector) {
 }
 
 static NSString* stringOrEmpty(NSString* value) { return value ?: @""; }
+
+static NSString* webLoginLocalizedString(NSString* key) {
+    BHTBundle* bundle = [BHTBundle sharedBundle];
+    NSString* localized = [bundle localizedStringForKey:key];
+    if (![localized isEqualToString:key]) {
+        return localized;
+    }
+    // New login messages remain readable until the selected language is translated.
+    NSString* path = [bundle.mainBundle pathForResource:@"en" ofType:@"lproj"];
+    return [[NSBundle bundleWithPath:path] localizedStringForKey:key value:key table:nil] ?: key;
+}
 
 static BOOL getAccountUserID(id account, long long* userID) {
     if (!account || !userID || ![account respondsToSelector:@selector(userID)]) {
@@ -163,7 +139,8 @@ static id accountWithUsernameAndUserID(Class accountClass, NSString* username,
 @property (nonatomic, assign) BOOL asRootScreen;
 @property (nonatomic, assign) BOOL finished;
 @property (nonatomic, assign) BOOL sessionCheckInFlight;
-@property (nonatomic, assign) BOOL reportedHandoffFailure;
+@property (nonatomic, copy) NSString* accountLookup;
+@property (nonatomic, assign) NSUInteger sessionRevision;
 @end
 
 @implementation WebLoginViewController
@@ -214,6 +191,11 @@ static id accountWithUsernameAndUserID(Class accountClass, NSString* username,
     self.view.backgroundColor = [UIColor systemBackgroundColor];
     self.title = [[BHTBundle sharedBundle] localizedStringForKey:@"LOG_IN_TITLE"];
 
+    self.navigationItem.rightBarButtonItem =
+        [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemRefresh
+                                                      target:self
+                                                      action:@selector(reloadTapped)];
+
     if (!self.asRootScreen) {
         self.navigationItem.leftBarButtonItem =
             [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemCancel
@@ -224,14 +206,29 @@ static id accountWithUsernameAndUserID(Class accountClass, NSString* username,
     WKWebViewConfiguration* cfg = [[WKWebViewConfiguration alloc] init];
     // Make sure the webview is always logged out, otherwise it'll duplicate the existing session
     cfg.websiteDataStore = [WKWebsiteDataStore nonPersistentDataStore];
-    self.webView = [[WKWebView alloc] initWithFrame:self.view.bounds configuration:cfg];
+    cfg.defaultWebpagePreferences.preferredContentMode = WKContentModeMobile;
+    self.webView = [[WKWebView alloc] initWithFrame:CGRectZero configuration:cfg];
     self.webView.navigationDelegate = self;
     self.webView.customUserAgent = kWebLoginUserAgent;
+    self.webView.allowsBackForwardNavigationGestures = YES;
     if (@available(iOS 16.4, *)) {
         self.webView.inspectable = YES;
     }
-    self.webView.autoresizingMask = UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleHeight;
+    // Keep the web header below the navigation bar, including after rotation.
+    self.webView.translatesAutoresizingMaskIntoConstraints = NO;
     [self.view addSubview:self.webView];
+    UILayoutGuide* area = self.view.safeAreaLayoutGuide;
+    [NSLayoutConstraint activateConstraints:@[
+        [self.webView.topAnchor constraintEqualToAnchor:area.topAnchor],
+        [self.webView.bottomAnchor constraintEqualToAnchor:area.bottomAnchor],
+        [self.webView.leadingAnchor constraintEqualToAnchor:area.leadingAnchor],
+        [self.webView.trailingAnchor constraintEqualToAnchor:area.trailingAnchor],
+    ]];
+
+    NSURL* scriptURL = [[BHTBundle sharedBundle] pathForFile:@"WebLogin.js"];
+    if (scriptURL) {
+        self.accountLookup = [NSString stringWithContentsOfURL:scriptURL encoding:NSUTF8StringEncoding error:nil];
+    }
 
     NSURL* url = [NSURL URLWithString:@"https://x.com/login"];
     [self.webView loadRequest:[NSURLRequest requestWithURL:url]];
@@ -263,10 +260,18 @@ static id accountWithUsernameAndUserID(Class accountClass, NSString* username,
 }
 
 - (void)stopSessionMonitoring {
+    self.sessionRevision++;
     [self.pollTimer invalidate];
     self.pollTimer = nil;
     [self.observedCookieStore removeObserver:self];
     self.observedCookieStore = nil;
+}
+
+- (void)reloadTapped {
+    if (self.finished) return;
+    self.navigationItem.prompt = nil;
+    self.sessionRevision++;
+    [self.webView reload];
 }
 
 - (void)cancelTapped {
@@ -286,15 +291,18 @@ static id accountWithUsernameAndUserID(Class accountClass, NSString* username,
 
 - (void)cookiesDidChangeInCookieStore:(WKHTTPCookieStore*)cookieStore {
     if (cookieStore == self.observedCookieStore) {
+        self.sessionRevision++;
         [self checkForSession];
     }
 }
 
 - (void)checkForSession {
-    if (self.finished || self.sessionCheckInFlight || !self.observedCookieStore || !self.view.window) {
+    if (self.finished || self.sessionCheckInFlight || !self.observedCookieStore || !self.accountLookup.length ||
+        !self.view.window || self.presentedViewController) {
         return;
     }
     self.sessionCheckInFlight = YES;
+    NSUInteger revision = self.sessionRevision;
 
     [self.observedCookieStore getAllCookies:^(NSArray<NSHTTPCookie*>* cookies) {
         if (self.finished || !self.observedCookieStore || !self.view.window) {
@@ -303,8 +311,12 @@ static id accountWithUsernameAndUserID(Class accountClass, NSString* username,
         }
 
         WKWebView* webView = self.webView;
-        NSString* pageSite = loginSiteForHost(webView.URL.host);
-        if (!pageSite) {
+        NSURL* pageURL = webView.URL;
+        NSString* pageSite = loginSiteForHost(pageURL.host);
+        NSString* host = pageURL.host.lowercaseString;
+        if (!pageSite || ![pageURL.scheme.lowercaseString isEqualToString:@"https"] ||
+            (![host isEqualToString:pageSite] && ![host isEqualToString:[@"www." stringByAppendingString:pageSite]] &&
+             ![host isEqualToString:[@"mobile." stringByAppendingString:pageSite]])) {
             self.sessionCheckInFlight = NO;
             return;
         }
@@ -320,26 +332,25 @@ static id accountWithUsernameAndUserID(Class accountClass, NSString* username,
                 continue;
             }
 
-            [webView callAsyncJavaScript:kWebLoginScannerJS
+            [webView callAsyncJavaScript:self.accountLookup
                 arguments:@{
                     @"uid": userID,
                     @"allowLegacyProfile": @([site isEqualToString:pageSite]),
                 }
                 inFrame:nil
                 inContentWorld:WKContentWorld.pageWorld
-                completionHandler:^(id result, __unused NSError* error) {
+                completionHandler:^(id result, NSError* error) {
                     self.sessionCheckInFlight = NO;
-                    if (self.finished || !self.observedCookieStore || !self.view.window ||
-                        ![loginSiteForHost(webView.URL.host) isEqualToString:pageSite]) {
+                    if (error || revision != self.sessionRevision || self.finished || !self.observedCookieStore || !self.view.window ||
+                        self.presentedViewController || ![webView.URL isEqual:pageURL]) {
                         return;
                     }
-                    NSString* username = [result isKindOfClass:[NSString class]] ? result : nil;
+                    // The page can finish loading before X publishes the viewer.
+                    // A cookie change or the next poll will retry in place.
+                    if (![result isKindOfClass:NSString.class]) return;
+                    NSString* username = result;
                     id existing = [self existingAccountForUserID:userID.longLongValue];
-                    if (!username.length && (!existing || ![site isEqualToString:pageSite])) {
-                        // A new native account needs the real handle. Recheck after hydration.
-                        return;
-                    }
-
+                    if (!username.length && !existing) return;
                     [self syncCookies:cookies forSite:site];
                     [self finishWithUserID:userID
                                   username:username
@@ -390,9 +401,7 @@ static id accountWithUsernameAndUserID(Class accountClass, NSString* username,
                                                                 username:username
                                                                authToken:authToken];
     if (!account) {
-        if (!self.reportedHandoffFailure) {
-            self.reportedHandoffFailure = YES;
-        }
+        self.navigationItem.prompt = webLoginLocalizedString(@"WEB_LOGIN_RETRY");
         return;
     }
 

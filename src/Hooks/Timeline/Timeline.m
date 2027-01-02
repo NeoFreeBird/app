@@ -130,6 +130,38 @@ static BOOL ItemIsRetweetOfBlockingUser(id viewModel) {
         ((id (*)(id, SEL))objc_msgSend)(viewModel, authorSelector));
 }
 
+static BOOL UserIsBlockedByCurrentAccount(id user) {
+    SEL relationshipSelector = @selector(relationship);
+    if (![user respondsToSelector:relationshipSelector]) {
+        return NO;
+    }
+
+    id relationship = ((id (*)(id, SEL))objc_msgSend)(user, relationshipSelector);
+    SEL blockedSelector = @selector(blockedByCurrentAccountState);
+    if (![relationship respondsToSelector:blockedSelector]) {
+        return NO;
+    }
+
+    NSInteger blockedState =
+        ((NSInteger (*)(id, SEL))objc_msgSend)(relationship, blockedSelector);
+    return blockedState == kBlockedByCurrentAccountStateBlocked;
+}
+
+static BOOL ItemIsFromBlockedUser(id viewModel) {
+    // Check both the displayed author and, for retweets, the account reposting it.
+    SEL authorSelector = @selector(representedFromUser);
+    if ([viewModel respondsToSelector:authorSelector] &&
+        UserIsBlockedByCurrentAccount(
+            ((id (*)(id, SEL))objc_msgSend)(viewModel, authorSelector))) {
+        return YES;
+    }
+
+    SEL fromUserSelector = @selector(fromUser);
+    return [viewModel respondsToSelector:fromUserSelector] &&
+           UserIsBlockedByCurrentAccount(
+               ((id (*)(id, SEL))objc_msgSend)(viewModel, fromUserSelector));
+}
+
 static BOOL ItemIsQuoteTweet(id viewModel) {
     if (!ItemRespondsAndInvokesBOOL(viewModel, @selector(isQuoteStatus))) {
         return NO;
@@ -249,7 +281,9 @@ static BOOL ShouldHideTimelineItem(id item, BHTimelineFilterContext* context) {
         return NO;
     }
 
-    if (context.hideBlockedRetweets && ItemIsRetweetOfBlockingUser(viewModel)) {
+    if (context.hideBlockedRetweets &&
+        (ItemIsRetweetOfBlockingUser(viewModel) ||
+         (context.inList && ItemIsFromBlockedUser(viewModel)))) {
         return YES;
     }
 
@@ -396,6 +430,33 @@ BOOL IsInHierarchyOfClass(UIViewController* viewController, NSString* className)
             currentVC = currentVC.presentingViewController;
         } else {
             break;
+        }
+    }
+
+    return NO;
+}
+
+BOOL IsInListTimeline(UIViewController* viewController) {
+    Class detailsClass = NSClassFromString(@"T1ListDetailsViewController");
+    Class contentClass = NSClassFromString(
+        @"_TtC33TwitterListsFeatureImplementation32ListDetailsContentViewController");
+    Class pinnedClass = NSClassFromString(
+        @"_TtC32TwitterHomeFeatureImplementation28PinnedTimelineViewController");
+
+    for (UIViewController* current = viewController; current;
+         current = current.parentViewController) {
+        if ((detailsClass && [current isKindOfClass:detailsClass]) ||
+            (contentClass && [current isKindOfClass:contentClass])) {
+            return YES;
+        }
+
+        if (pinnedClass && [current isKindOfClass:pinnedClass] &&
+            [current respondsToSelector:@selector(pinnedTimeline)]) {
+            id timeline = ObjectForSelector(current, @selector(pinnedTimeline));
+            if ([timeline respondsToSelector:@selector(listID)] &&
+                [ObjectForSelector(timeline, @selector(listID)) isKindOfClass:[NSNumber class]]) {
+                return YES;
+            }
         }
     }
 
@@ -575,4 +636,27 @@ NSArray* FilteredTimelineSections(TFNItemsDataViewController* dataViewController
     }
 
     return modified ? [filteredSections copy] : sections;
+}
+
+static BOOL HomeTimelineIsStuck(UIViewController* viewController) {
+    return viewController.viewIfLoaded.window &&
+           ItemRespondsAndInvokesBOOL(viewController, @selector(_isShowingShimmer)) &&
+           !ItemRespondsAndInvokesBOOL(viewController, @selector(_isActivelyFetchingFromAPI));
+}
+
+// X loads only For You at launch and after signing in, and opening an empty
+// Following just shows loading rows. Ask for posts once if X hasn't by then.
+void LoadHomeTimelineIfStuck(UIViewController* viewController) {
+    if (![viewController respondsToSelector:@selector(_loadTopWithSource:)]) {
+        return;
+    }
+
+    __weak UIViewController* weakViewController = viewController;
+    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, 3 * NSEC_PER_SEC), dispatch_get_main_queue(), ^{
+        UIViewController* visible = weakViewController;
+        if (HomeTimelineIsStuck(visible)) {
+            // 200 is a pull to refresh.
+            ((void (*)(id, SEL, NSInteger))objc_msgSend)(visible, @selector(_loadTopWithSource:), 200);
+        }
+    });
 }

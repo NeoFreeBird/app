@@ -36,8 +36,17 @@
 @property (readonly, nonatomic) NSString* adDisplayLocation;
 @end
 
+@interface TFNLayoutMetrics : NSObject
+@property (nonatomic, readonly) CGFloat canvasWidth;
+@property (nonatomic, readonly) UIEdgeInsets displayAreaEdgeInsets;
+@property (nonatomic, readonly) UIEdgeInsets contentEdgeInsets;
+- (instancetype)layoutMetricsWithDisplayAreaEdgeInsets:(UIEdgeInsets)insets;
+- (instancetype)layoutMetricsWithContentEdgeInsets:(UIEdgeInsets)insets;
+@end
+
 @interface TFNItemsDataViewController : TFNDataViewController
 @property (copy, nonatomic) NSArray* sections;
+- (TFNLayoutMetrics*)calculatedLayoutMetricsForItem:(id)item atIndexPath:(NSIndexPath*)indexPath;
 @end
 
 @interface TFNNavigationController : UINavigationController
@@ -97,16 +106,6 @@
 - (void)hide;
 @end
 
-@interface TFNSettingsNavigationItem : NSObject
-- (instancetype)initWithTitle:(NSString*)arg1
-                       detail:(NSString*)arg2
-                     iconName:(NSString*)arg3
-            controllerFactory:(UIViewController* (^)(void))arg4;
-- (instancetype)initWithTitle:(NSString*)arg1
-                       detail:(NSString*)arg2
-            controllerFactory:(UIViewController* (^)(void))arg4;
-@end
-
 @interface TFNButton : UIButton
 @property (nonatomic, assign) NSString* _mapsui_title;
 + (id)buttonWithImage:(id)arg1 style:(long long)arg2 sizeClass:(long long)arg3;
@@ -161,6 +160,7 @@
 
 @interface TFNSolidColorView : UIView
 @property (nonatomic, strong) UIColor* backgroundColor;
+@property (nonatomic, strong) UIColor* color;
 @end
 
 @interface UIImage (TFNAdditions)
@@ -209,4 +209,10 @@
 
 @interface TFNPullToRefreshControl : UIView
 - (BOOL)loading;
+@end
+
+@interface _TtC10TFNUISwift29LegacySegmentedViewController : UIViewController
+@property (nonatomic, readonly) id dataSource;
+@property (nonatomic, readonly) UIViewController* pagingViewController;
+- (void)setSelectedIndex:(long long)index animated:(BOOL)animated;
 @end
