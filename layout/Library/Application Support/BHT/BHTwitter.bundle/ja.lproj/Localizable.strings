@@ -50,8 +50,14 @@
 "HIDE_WHO_TO_FOLLOW_DETAIL" = "フォロー候補として表示されるアカウントを非表示にします。";
 "HIDE_TIMELINE_PROMPTS_TITLE" = "タイムラインの案内を非表示";
 "HIDE_TIMELINE_PROMPTS_DETAIL" = "「連絡先を追加」などの案内バナーを非表示にします。";
+"HIDE_TIMELINE_COMPOSER_TITLE" = "ホームのポスト作成欄を非表示";
+"HIDE_TIMELINE_COMPOSER_DETAIL" = "ホームの「いまどうしてる？」欄を非表示にします。";
+"KEEP_HOME_TAB_BAR_COMPACT_TITLE" = "ホームのタブバーをコンパクトに保つ";
+"KEEP_HOME_TAB_BAR_COMPACT_DETAIL" = "どちらの方向にスクロールしても下部バーを折りたたみます。コンパクトなホームボタンをタップすると展開します。";
 "DEFAULT_FOLLOWING_TITLE" = "「フォロー中」をデフォルト表示";
 "DEFAULT_FOLLOWING_DETAIL" = "アプリを開いたときに「おすすめ」ではなく、常に「フォロー中」を表示します。";
+"HIDE_FOR_YOU_TITLE" = "「おすすめ」を非表示";
+"HIDE_FOR_YOU_DETAIL" = "ホームから「おすすめ」タブを削除します。変更を適用するにはアプリを再起動してください。";
 "HIDE_VIDEOS_FOR_YOU_TITLE" = "「おすすめ動画」を非表示";
 "HIDE_VIDEOS_FOR_YOU_DETAIL" = "タイムライン上の「おすすめ動画」セクションを非表示にします。";
 "HIDE_SPACES_TITLE" = "スペースを非表示";
@@ -89,6 +95,8 @@
 "HIDE_GROK_SIDEBAR_TITLE" = "サイドバーのGrokを非表示";
 "HIDE_GROK_CREATE_TITLE" = "Grokの作成ボタンを非表示";
 "HIDE_GROK_CREATE_DETAIL" = "Grokで画像や動画を作成・編集するためのボタンを非表示にします。";
+"HIDE_GROK_BOT_TITLE" = "Grok Botを非表示";
+"HIDE_GROK_BOT_DETAIL" = "アプリ全体でGrok Botの広告とボタンを削除します。";
 "DISABLE_AUTO_TRANSLATE_TITLE" = "自動翻訳を無効にする";
 "DISABLE_AUTO_TRANSLATE_DETAIL" = "ポストやプロフィールを自動的に翻訳しないようにします。";
 
@@ -110,6 +118,8 @@
 "FORCE_TWEET_FULL_FRAME_TITLE" = "画像を大きく表示";
 "RESTORE_VIDEO_TIMESTAMP_TITLE" = "動画のタイムスタンプ";
 "RESTORE_VIDEO_TIMESTAMP_DETAIL" = "没入型プレーヤーにタイムスタンプを表示します。";
+"MUTE_FULLSCREEN_VIDEOS_TITLE" = "全画面動画をミュートで開始";
+"MUTE_FULLSCREEN_VIDEOS_DETAIL" = "スピーカーボタンをタップするまで、動画は音声なしで開きます。";
 "DISABLE_DOUBLE_TAP_LIKE_TITLE" = "ダブルタップによる「いいね」を無効化";
 "DISABLE_DOUBLE_TAP_LIKE_DETAIL" = "動画をダブルタップして「いいね」を付ける機能を防ぎます。";
 "DISABLE_IMMERSIVE_SCROLL_TITLE" = "動画フィードのスクロール無効";
@@ -207,6 +217,8 @@
 "MODERN_SETTINGS_SEARCH_SUBTITLE" = "「話題を検索」タブに表示される内容をカスタマイズできます。";
 "NO_HISTORY_TITLE" = "検索履歴を残さない";
 "NO_HISTORY_DETAIL" = "検索履歴を保存しないようにします。";
+"DEFAULT_LATEST_SEARCH_TITLE" = "最新の検索結果をデフォルト表示";
+"DEFAULT_LATEST_SEARCH_DETAIL" = "トップの結果ではなく、常に最新の検索結果を表示します。";
 "HIDE_TRENDS_TITLE" = "トレンドを非表示";
 "HIDE_TRENDS_DETAIL" = "「話題を検索」タブでは検索バーのみを表示し、トレンド、ニュース、ページタブを非表示にします。";
 "HIDE_TREND_VIDEOS_TITLE" = "トレンド動画を非表示";
@@ -407,3 +419,15 @@
 "COMPOSITION_COMPLETE_SENDING_TWEET_TOAST_NOTIFICATION_MESSAGE" = "返信が送信されました！";
 "DM_MESSAGE_ACTION_OPEN_GENERIC_TITLE" = "ツイートを開く";
 "DISMISS_LABEL" = "閉じる";
+
+// Account creation date
+"ACCOUNT_CREATION_DATE_FORMAT_TITLE" = "日付形式";
+"ACCOUNT_CREATION_DATE_TIME_FORMAT_TITLE" = "時刻形式";
+"ACCOUNT_CREATION_DATE_DMY" = "DD/MM/YYYY";
+"ACCOUNT_CREATION_DATE_MDY" = "MM/DD/YYYY";
+"ACCOUNT_CREATION_DATE_YMD" = "YYYY-MM-DD";
+"ACCOUNT_CREATION_DATE_LONG" = "長い日付";
+"ACCOUNT_CREATION_DATE_DEFAULT" = "自動";
+"ACCOUNT_CREATION_DATE_NO_TIME" = "時刻を表示しない";
+"ACCOUNT_CREATION_DATE_24H" = "24時間表示";
+"ACCOUNT_CREATION_DATE_12H" = "12時間表示";
