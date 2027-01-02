@@ -50,6 +50,14 @@
 "HIDE_WHO_TO_FOLLOW_DETAIL" = "Elimina las sugerencias de seguimiento.";
 "HIDE_TIMELINE_PROMPTS_TITLE" = "Sin avisos en la cronología";
 "HIDE_TIMELINE_PROMPTS_DETAIL" = "Elimina los banners como \"Añadir contactos\".";
+"HIDE_TIMELINE_COMPOSER_TITLE" = "Ocultar barra de redactar del inicio";
+"HIDE_TIMELINE_COMPOSER_DETAIL" = "Oculta la barra de \"¿Qué esta pasando?\" del Inicio.";
+"KEEP_HOME_TAB_BAR_COMPACT_TITLE" = "Mantener la barra de pestañas de Inicio compacta";
+"KEEP_HOME_TAB_BAR_COMPACT_DETAIL" = "Colapsa la barra inferior al deslizar en cualquier dirección. Toca el botón compacto de Inicio para expandirla.";
+"DEFAULT_FOLLOWING_TITLE" = "Abrir pestaña de \"Siguiendo\" por defecto";
+"DEFAULT_FOLLOWING_DETAIL" = "Muestra siempre la pestaña de \"Siguiendo\" en lugar de \"Para ti\" de forma predeterminada al abrir la aplicación.";
+"HIDE_FOR_YOU_TITLE" = "Ocultar \"Para ti\"";
+"HIDE_FOR_YOU_DETAIL" = "Elimina la pestaña de \"Para ti\" del Inicio. Reinicia la aplicación para que los cambios surtan efecto.";
 "HIDE_VIDEOS_FOR_YOU_TITLE" = "Ocultar \"videos para ti\"";
 "HIDE_VIDEOS_FOR_YOU_DETAIL" = "Elimina el módulo de \"videos para ti\" en la cronología.";
 "HIDE_SPACES_TITLE" = "Ocultar la barra de Spaces";
@@ -87,6 +95,8 @@
 "HIDE_GROK_SIDEBAR_TITLE" = "Ocultar Grok en la barra lateral";
 "HIDE_GROK_CREATE_TITLE" = "Ocultar botones de creación de Grok";
 "HIDE_GROK_CREATE_DETAIL" = "Elimina las opciones para crear o editar imágenes y videos con Grok.";
+"HIDE_GROK_BOT_TITLE" = "Ocultar Grok Bot";
+"HIDE_GROK_BOT_DETAIL" = "Oculta los anuncios y botones de Grok Bot por toda la app.";
 "DISABLE_AUTO_TRANSLATE_TITLE" = "Desactivar traducción automática";
 "DISABLE_AUTO_TRANSLATE_DETAIL" = "No traduce nunca publicaciones ni biografías automáticamente.";
 
@@ -108,6 +118,8 @@
 "FORCE_TWEET_FULL_FRAME_TITLE" = "Imágenes grandes";
 "RESTORE_VIDEO_TIMESTAMP_TITLE" = "Marca de tiempo en videos";
 "RESTORE_VIDEO_TIMESTAMP_DETAIL" = "Muestra la marca de tiempo en el reproductor inmersivo.";
+"MUTE_FULLSCREEN_VIDEOS_TITLE" = "Abrir videos en silencio";
+"MUTE_FULLSCREEN_VIDEOS_DETAIL" = "Los videos se abrirán sin sonido hasta que toques el ícono de volumen.";
 "DISABLE_DOUBLE_TAP_LIKE_TITLE" = "Desactivar doble toque para dar me gusta";
 "DISABLE_DOUBLE_TAP_LIKE_DETAIL" = "Evita que se dé me gusta a un video al tocarlo dos veces.";
 "DISABLE_IMMERSIVE_SCROLL_TITLE" = "Desactivar scroll infinito de videos";
@@ -188,6 +200,8 @@
 "UPLOAD_FULL_HD_VIDEOS_DETAIL" = "Desbloquea la posibilidad de subir videos en 1080p.";
 "CUSTOM_SEND_SOUND_TITLE" = "Importar sonido de envío";
 "CUSTOM_SEND_SOUND_DEFAULT" = "Ningún sonido personalizado seleccionado";
+"CUSTOM_REFRESH_PULL_SOUND_TITLE" = "Importar sonido de actualización al tirar";
+"CUSTOM_REFRESH_POP_SOUND_TITLE" = "Importar sonido de actualización al soltar";
 "BYPASS_AGE_VERIFICATION_TITLE" = "Omitir verificación de edad";
 "BYPASS_AGE_VERIFICATION_DETAIL" = "Salta el proceso de verificación de edad para contenido sensible.";
 "REPLY_SORTING_TITLE" = "Ocultar orden de respuestas";
@@ -203,6 +217,8 @@
 "MODERN_SETTINGS_SEARCH_SUBTITLE" = "Cambia lo que ves en la pestaña de Búsqueda.";
 "NO_HISTORY_TITLE" = "Sin historial de búsqueda";
 "NO_HISTORY_DETAIL" = "Twitter dejará de registrar tus búsquedas.";
+"DEFAULT_LATEST_SEARCH_TITLE" = "Mostrar resultados de búsqueda más recientes por defecto";
+"DEFAULT_LATEST_SEARCH_DETAIL" = "Muestra los resultados de búsqueda más recientes en lugar de los más populares.";
 "HIDE_TRENDS_TITLE" = "Ocultar contenido de tendencias";
 "HIDE_TRENDS_DETAIL" = "Muestra solo la barra de búsqueda en la pestaña Explorar, ocultando todas las tendencias, noticias y pestañas de la página.";
 "HIDE_TREND_VIDEOS_TITLE" = "Sin videos de tendencias";
@@ -233,6 +249,9 @@
 
 "MODERN_SETTINGS_EXPERIMENTAL_TITLE" = "Laboratorio";
 "MODERN_SETTINGS_EXPERIMENTAL_SUBTITLE" = "Prueba funciones que estamos probando actualmente.";
+"WIDE_TIMELINE_MARGINS_TITLE" = "Márgenes amplios en la cronología";
+"WIDE_TIMELINE_MARGINS_DETAIL" = "Añade espacio a ambos lados de los Tweets en el iPhone Duo desplegado. Desactívalo para usar todo el ancho. Requiere reiniciar.";
+"WIDE_TIMELINE_MARGINS_RESTART_ALERT_MESSAGE" = "Reinicia la app para aplicar el ajuste de márgenes de la cronología.";
 "REPLY_IN_WEBVIEW_TITLE" = "Responder en vista web";
 "REPLY_IN_WEBVIEW_DETAIL" = "Alternativa si las respuestas no se envían. Responde en x.com en lugar de en la app.";
 "LIQUID_GLASS_TITLE" = "Activar Liquid Glass";
@@ -295,6 +314,8 @@
 "FETCHING_PROGRESS_TITLE" = "Un momento...";
 "DOWNLOAD_AS_GIF_OPTION_TITLE" = "Descargar como GIF";
 "DOWNLOAD_AS_MP4_OPTION_TITLE" = "Descargar como MP4";
+"DOWNLOAD_VIDEO_OPTION_TITLE" = "Descargar video";
+"DOWNLOAD_AUDIO_OPTION_TITLE" = "Desacargar audio";
 "DOWNLOAD_ALL_VIDEOS_OPTION_TITLE" = "Descargar todos los videos";
 "APP_ICON_SETTINGS_MAC_ALERT_TITLE" = "Error al cambiar el icono";
 "APP_ICON_SETTINGS_MAC_ALERT_MESSAGE" = "Los iconos no se pueden cambiar en macOS. Esto es una limitación de Apple.";
@@ -337,6 +358,12 @@
 "PASSWORD_LABEL" = "Contraseña";
 "LOG_IN_ACTION_LABEL" = "Iniciar sesión";
 "LOG_IN_TITLE" = "Iniciar sesión";
+"WEB_LOGIN_RETRY" = "No se pudo añadir tu cuenta. Reintentando…";
+"WEB_LOGIN_FINISH_ACTION" = "Finalizar inicio de sesión";
+"WEB_LOGIN_NOT_READY_TITLE" = "No se pudo finalizar el inicio de sesión";
+"WEB_LOGIN_SESSION_NOT_READY_MESSAGE" = "Tu sesión aún no está lista. Termina de iniciar sesión en esta página y luego toca \"Finalizar inicio de sesión\" de nuevo.";
+"WEB_LOGIN_ACCOUNT_NOT_READY_MESSAGE" = "Ya iniciaste sesión, pero los datos de tu cuenta aún no están listos. Abre tu cronología de inicio en esta ventana, espera a que cargue y luego toca \"Finalizar inicio de sesión\" de nuevo.";
+"WEB_LOGIN_HANDOFF_FAILED_MESSAGE" = "Se encontró tu sesión, pero la app no pudo añadir tu cuenta. Toca \"Finalizar inicio de sesión\" para intentarlo de nuevo.";
 "LEGACY_LOGIN_CLASSES_MISSING_MESSAGE" = "Faltan las clases de inicio de sesión.";
 "LEGACY_LOGIN_BUILD_COMMAND_FAILED_MESSAGE" = "No se ha podido crear el comando.";
 "LEGACY_LOGIN_CRASH_AVOIDED_TITLE" = "Bloqueo evitado";
@@ -364,7 +391,9 @@
 "SETTINGS_RESET_CONFIRM_BUTTON" = "Restablecer";
 "SETTINGS_RESET_SUCCESS_TITLE" = "Ajustes restablecidos";
 "SETTINGS_RESET_SUCCESS_MESSAGE" = "Todos los ajustes se han restablecido. Reinicia la app para aplicar todos los cambios.";
-"CUSTOM_SEND_SOUND_FAILED_TITLE" = "Error al importar el sonido de envío";
+"CUSTOM_REFRESH_SOUND_FAILED_TITLE" = "Error al importar sonido de actualización.";
+"CUSTOM_REFRESH_SOUND_TOO_LONG" = "El sonido que elegiste es demasiado largo. Debe durar 1.5 segundos o menos.";
+"CUSTOM_SEND_SOUND_FAILED_TITLE" = "Error al importar sonido de envío";
 "CUSTOM_SEND_SOUND_TOO_LONG" = "El sonido que elegiste es demasiado largo. Debe durar 7 segundos o menos.";
 "SETTINGS_EXPORT_FAILED_TITLE" = "Error al exportar";
 "SETTINGS_EXPORT_WRITE_FAILED" = "No se pudo crear el archivo de ajustes.";
@@ -393,3 +422,15 @@
 "COMPOSITION_COMPLETE_SENDING_TWEET_TOAST_NOTIFICATION_MESSAGE" = "Tu respuesta ha sido enviada!";
 "DM_MESSAGE_ACTION_OPEN_GENERIC_TITLE" = "Abrir Tweet";
 "DISMISS_LABEL" = "Descartar";
+
+//Account creation date
+"ACCOUNT_CREATION_DATE_FORMAT_TITLE" = "Formato de fecha";
+"ACCOUNT_CREATION_DATE_TIME_FORMAT_TITLE" = "Formato de hora";
+"ACCOUNT_CREATION_DATE_DMY" = "DD/MM/AAAA";
+"ACCOUNT_CREATION_DATE_MDY" = "MM/DD/AAAA";
+"ACCOUNT_CREATION_DATE_YMD" = "AAAA-MM-DD";
+"ACCOUNT_CREATION_DATE_LONG" = "Fecha larga";
+"ACCOUNT_CREATION_DATE_DEFAULT" = "Automático";
+"ACCOUNT_CREATION_DATE_NO_TIME" = "No mostrar la hora";
+"ACCOUNT_CREATION_DATE_24H" = "24 horas";
+"ACCOUNT_CREATION_DATE_12H" = "12 horas";
