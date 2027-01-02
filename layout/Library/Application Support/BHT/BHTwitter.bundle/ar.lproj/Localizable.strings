@@ -50,6 +50,10 @@
 "HIDE_WHO_TO_FOLLOW_DETAIL" = "إزالة اقتراحات المتابعة.";
 "HIDE_TIMELINE_PROMPTS_TITLE" = "إخفاء لافتات الخط الزمني";
 "HIDE_TIMELINE_PROMPTS_DETAIL" = "إزالة لافتات مثل «إضافة جهات الاتصال».";
+"HIDE_TIMELINE_COMPOSER_TITLE" = "إخفاء مربع النشر في الصفحة الرئيسية";
+"HIDE_TIMELINE_COMPOSER_DETAIL" = "إخفاء مربع «ماذا يحدث؟» في الصفحة الرئيسية.";
+"KEEP_HOME_TAB_BAR_COMPACT_TITLE" = "إبقاء شريط تبويبات الصفحة الرئيسية مصغرًا";
+"KEEP_HOME_TAB_BAR_COMPACT_DETAIL" = "تصغير الشريط السفلي عند التمرير في أي اتجاه. اضغط على زر الصفحة الرئيسية المصغر لتوسيعه.";
 "DEFAULT_FOLLOWING_TITLE" = "«أتابعهم» افتراضيًا";
 "DEFAULT_FOLLOWING_DETAIL" = "فتح التطبيق دائمًا على «أتابعهم» بدل «لك».";
 "HIDE_FOR_YOU_TITLE" = "إخفاء «لك»";
@@ -114,6 +118,8 @@
 "FORCE_TWEET_FULL_FRAME_TITLE" = "صور كبيرة";
 "RESTORE_VIDEO_TIMESTAMP_TITLE" = "توقيت الفيديو";
 "RESTORE_VIDEO_TIMESTAMP_DETAIL" = "عرض توقيت الفيديو في مشغل ملء الشاشة.";
+"MUTE_FULLSCREEN_VIDEOS_TITLE" = "بدء فيديوهات ملء الشاشة دون صوت";
+"MUTE_FULLSCREEN_VIDEOS_DETAIL" = "تفتح الفيديوهات دون صوت حتى تضغط على زر مكبر الصوت.";
 "DISABLE_DOUBLE_TAP_LIKE_TITLE" = "تعطيل النقر المزدوج للإعجاب";
 "DISABLE_DOUBLE_TAP_LIKE_DETAIL" = "منع النقر المزدوج على الفيديو للإعجاب به.";
 "DISABLE_IMMERSIVE_SCROLL_TITLE" = "تعطيل التمرير في موجز الفيديو";
