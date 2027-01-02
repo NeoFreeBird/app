@@ -1,4 +1,5 @@
 #import "Fonts.h"
+#import "FontImport.h"
 
 #import "Settings/Pages/AppearanceSettingsViewController.h"
 
@@ -6,26 +7,6 @@ static void BHTOpenIFontAppStorePage(void) {
     NSURL* url = [NSURL URLWithString:@"https://apps.apple.com/sa/app/"
                                       @"ifont-find-install-any-font/id1173222289"];
     [[UIApplication sharedApplication] openURL:url options:@{} completionHandler:nil];
-}
-
-static void BHTShowInstalledFontsHelp(UIViewController* presenter) {
-    BHTBundle* bundle = [BHTBundle sharedBundle];
-    UIAlertController* alert = [UIAlertController
-        alertControllerWithTitle:@"BHTwitter"
-                         message:[bundle localizedStringForKey:@"CUSTOM_FONTS_TUT_ALERT_MESSAGE"]
-                  preferredStyle:UIAlertControllerStyleAlert];
-
-    [alert addAction:[UIAlertAction
-                         actionWithTitle:[bundle localizedStringForKey:@"INSTALL_IFONT_BUTTON_TITLE"]
-                                   style:UIAlertActionStyleDefault
-                                 handler:^(UIAlertAction* action) {
-                                     BHTOpenIFontAppStorePage();
-                                 }]];
-    [alert addAction:[UIAlertAction
-                         actionWithTitle:[bundle localizedTwitterStringForKey:@"OK_ACTION_LABEL"]
-                                   style:UIAlertActionStyleCancel
-                                 handler:nil]];
-    [presenter presentViewController:alert animated:YES completion:nil];
 }
 
 %hook UIFontPickerViewController
@@ -49,11 +30,6 @@ static void BHTShowInstalledFontsHelp(UIViewController* presenter) {
 
     NSString* installedFontsPath = @"/var/mobile/Library/Fonts/AddedFontCache.plist";
     BOOL hasInstalledFonts = [[NSFileManager defaultManager] fileExistsAtPath:installedFontsPath];
-    if (chirpNames.count == 0 && !hasInstalledFonts) {
-        BHTShowInstalledFontsHelp(self);
-        return;
-    }
-
     BHTBundle* bundle = [BHTBundle sharedBundle];
     NSMutableArray<TFNActionItem*>* actions = [NSMutableArray array];
     void (^addFontAction)(NSString*, NSString*, NSString*) =
@@ -70,6 +46,31 @@ static void BHTShowInstalledFontsHelp(UIViewController* presenter) {
     for (NSString* name in chirpNames) {
         addFontAction([name stringByReplacingOccurrencesOfString:@"-" withString:@" "], name,
                       UIFontDescriptorNameAttribute);
+    }
+
+    // The regular picker stores a family, the bold picker (includeFaces) a face.
+    void (^useImportedFont)(NSString*) = ^(NSString* postScriptName) {
+        UIFont* face = [UIFont fontWithName:postScriptName size:12.0];
+        NSString* name = includeFaces ? postScriptName : (face.familyName ?: postScriptName);
+        NSString* attribute =
+            includeFaces ? UIFontDescriptorNameAttribute : UIFontDescriptorFamilyAttribute;
+        self.selectedFontDescriptor =
+            [UIFontDescriptor fontDescriptorWithFontAttributes:@{attribute: name}];
+        [self.delegate fontPickerViewControllerDidPickFont:self];
+    };
+
+    [actions addObject:[%c(TFNActionItem)
+                           actionItemWithTitle:[bundle
+                                                   localizedStringForKey:@"FONT_IMPORT_ACTION_TITLE"]
+                                        action:^{
+                                            BHTPresentFontImport(self, useImportedFont);
+                                        }]];
+    for (NSDictionary* importedFont in BHTImportedFonts()) {
+        NSString* postScriptName = importedFont[@"name"];
+        [actions addObject:[%c(TFNActionItem) actionItemWithTitle:importedFont[@"display"]
+                                                               action:^{
+                                                                   useImportedFont(postScriptName);
+                                                               }]];
     }
 
     if (hasInstalledFonts) {

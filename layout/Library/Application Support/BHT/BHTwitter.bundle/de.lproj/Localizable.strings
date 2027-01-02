@@ -297,6 +297,9 @@
 "CUSTOM_FONTS_NAVIGATION_BUTTON_TITLE" = "Benutzerdefinierte Schriftarten";
 "CUSTOM_FONTS_MENU_TITLE" = "\nSchriftart auswählen";
 "CUSTOM_FONTS_TUT_ALERT_MESSAGE" = "Noch keine benutzerdefinierten Schriftarten. Installiere welche mit der iFont-App aus dem App Store.";
+"FONT_IMPORT_ACTION_TITLE" = "Schriftdatei importieren...";
+"FONT_IMPORT_FAILED_TITLE" = "Schriftart konnte nicht importiert werden";
+"FONT_IMPORT_INVALID_MESSAGE" = "Diese Datei enthält keine verwendbare Schriftart. Verwende eine .ttf- oder .otf-Datei.";
 "DOWNLOAD_MENU_TITLE" = "\nVideoqualität auswählen";
 "FETCHING_PROGRESS_TITLE" = "Einen Moment...";
 "DOWNLOAD_AS_GIF_OPTION_TITLE" = "Als GIF herunterladen";
