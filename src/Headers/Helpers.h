@@ -77,14 +77,17 @@ static UIViewController* _Nullable _topMostController(
     }
     return (topController != cont ? topController : nil);
 }
-static UIViewController* _Nonnull topMostController() {
-    UIViewController* topController =
-        [UIApplication sharedApplication].keyWindow.rootViewController;
+static UIViewController* _Nullable topMostControllerInWindow(UIWindow* _Nullable window) {
+    UIViewController* topController = window.rootViewController;
     UIViewController* next = nil;
     while ((next = _topMostController(topController)) != nil) {
         topController = next;
     }
     return topController;
+}
+
+static UIViewController* _Nonnull topMostController() {
+    return topMostControllerInWindow([UIApplication sharedApplication].keyWindow);
 }
 
 @interface UIImageView (TwitterLogo)

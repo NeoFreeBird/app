@@ -1,12 +1,51 @@
 #import "Fonts.h"
 
+#import <CoreText/CoreText.h>
+
+static NSArray<NSString*>* BHTChirpFontNames(BOOL isBold) {
+    return isBold ? @[@"Chirp-Bold", @"Chirp-Heavy"] : @[@"Chirp-Regular", @"Chirp-Medium"];
+}
+
+static void BHTRegisterChirpFonts(void) {
+    static dispatch_once_t onceToken;
+    dispatch_once(&onceToken, ^{
+        NSBundle* appBundle = [NSBundle mainBundle];
+        NSURL* resourcesURL = [appBundle URLForResource:@"TwitterSharedResources_TFNUIAppResources"
+                                          withExtension:@"bundle"];
+        NSBundle* fontBundle = resourcesURL ? [NSBundle bundleWithURL:resourcesURL] : nil;
+        for (NSString* name in [BHTChirpFontNames(NO)
+                 arrayByAddingObjectsFromArray:BHTChirpFontNames(YES)]) {
+            NSURL* fontURL = [fontBundle URLForResource:name withExtension:@"otf"];
+            if (fontURL) {
+                CTFontManagerRegisterFontsForURL((__bridge CFURLRef)fontURL,
+                                                 kCTFontManagerScopeProcess, NULL);
+            }
+        }
+    });
+}
+
+NSArray<NSString*>* BHTAvailableChirpFontNames(BOOL isBold) {
+    BHTRegisterChirpFonts();
+    NSMutableArray<NSString*>* names = [NSMutableArray array];
+    for (NSString* name in BHTChirpFontNames(isBold)) {
+        if ([UIFont fontWithName:name size:17.0]) {
+            [names addObject:name];
+        }
+    }
+    return names;
+}
+
 // The picked font name for a weight, or nil when the user runs Twitter's own.
 NSString* CustomFontName(BOOL isBold) {
     NSUserDefaults* defaults = [NSUserDefaults standardUserDefaults];
     if (![defaults boolForKey:@"custom_fonts"]) {
         return nil;
     }
-    return [defaults objectForKey:isBold ? @"bhtwitter_font_2" : @"bhtwitter_font_1"];
+    NSString* name = [defaults stringForKey:isBold ? @"bhtwitter_font_2" : @"bhtwitter_font_1"];
+    if ([name hasPrefix:@"Chirp-"]) {
+        BHTRegisterChirpFonts();
+    }
+    return name;
 }
 
 BOOL BHTFontIsBold(UIFont* font) {

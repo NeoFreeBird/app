@@ -205,6 +205,16 @@ static __thread NSUInteger NFBLiquidGlassInstallationDepth;
 
 %end
 
+// MARK: - High quality videos
+
+%hook TAVTechnologicalPlayerInternalState
+
+- (BOOL)allowsRaisedMaximumResolution {
+    return [BHTSettings boolForKey:@"auto_highest_load"] ? YES : %orig;
+}
+
+%end
+
 // MARK: - Promoted content
 
 %hook TFNTwitterAPICommandContext
@@ -550,11 +560,6 @@ static __thread NSUInteger NFBLiquidGlassInstallationDepth;
 %end
 
 %hook _TtC14T1TwitterSwift27LiquidGlassRedesignFeatures
-
-- (instancetype)initWithFeatureSwitches:(id)switches
-                isSecondFactorSatisfied:(BOOL)satisfied {
-    return %orig(switches, NFBLiquidGlassEnabled());
-}
 
 - (BOOL)isRedesignEnabled {
     return NFBLiquidGlassEnabled();

@@ -123,6 +123,20 @@ void togglePlayback(TAVPlayer* player) {
     }
 }
 
+// X keeps this while the sound of the videos in the timeline is on, and forgets it
+// when the app goes to the background.
+BOOL timelineVideosHaveSound(void) {
+    Class settingsClass = objc_getClass("T1MediaAutoplaySettings");
+    if (![settingsClass respondsToSelector:@selector(sharedSettings)]) {
+        return NO;
+    }
+
+    id settings = ObjectForSelector(settingsClass, @selector(sharedSettings));
+    SEL soundSelector = @selector(isAutoplayAudioEnabled);
+    return [settings respondsToSelector:soundSelector] &&
+           ((BOOL (*)(id, SEL))objc_msgSend)(settings, soundSelector);
+}
+
 // The app owns the controls' container and may replace or reparent it.
 @interface BHTVideoControlsBackground : NSObject
 @property (nonatomic, weak) UIView* container;

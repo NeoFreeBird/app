@@ -1,6 +1,5 @@
 #import "Timeline.h"
 #import "../Ads/Ads.h"
-#import "../ReplySorting/ConversationOrder.h"
 #import "TimelineLayout.h"
 
 // MARK: - Hide "Discover more", who-to-follow and prompts
@@ -142,41 +141,7 @@
 
 @end
 
-// MARK: - Conversation order and Videos for you
-
-%hook TNLResponseInfo
-
-- (instancetype)initWithFinalURLRequest:(NSURLRequest*)request
-                            URLResponse:(NSURLResponse*)response
-                                 source:(NSInteger)source
-                                   data:(NSData*)data
-                     temporarySavedFile:(id)temporarySavedFile {
-    if (!data || !IsGraphQLResponse(request.URL)) {
-        return %orig;
-    }
-
-    NSString* operation = request.URL.lastPathComponent;
-    if ([operation isEqualToString:@"ConversationTimeline"] || [operation isEqualToString:@"TweetDetail"]) {
-        data = RepairLikedConversationOrder(data, GraphQLRequestVariables(request));
-    }
-
-    if ([BHTSettings boolForKey:@"hide_videos_for_you"]) {
-        NSData* marker = [@"video-carousel-" dataUsingEncoding:NSUTF8StringEncoding];
-        if ([data rangeOfData:marker options:0 range:NSMakeRange(0, data.length)].location !=
-            NSNotFound) {
-            id json = [NSJSONSerialization JSONObjectWithData:data options:0 error:nil];
-            BOOL removed = NO;
-            id filtered = json ? RemoveVideoCarouselEntries(json, &removed) : nil;
-            if (removed) {
-                data = [NSJSONSerialization dataWithJSONObject:filtered options:0 error:nil] ?: data;
-            }
-        }
-    }
-
-    return %orig(request, response, source, data, temporarySavedFile);
-}
-
-%end
+// MARK: - Timeline margins and filtered items
 
 %hook TFNItemsDataViewController
 
@@ -241,6 +206,17 @@
                     completion:(id)completion {
     sections = FilteredTimelineSections(self, sections);
     %orig(FilteredSections(self, sections), identifiers, animation, completion);
+}
+
+%end
+
+// MARK: - Following stuck loading
+
+%hook THFHomeTimelineItemsViewController
+
+- (void)viewDidAppear:(BOOL)animated {
+    %orig;
+    LoadHomeTimelineIfStuck((UIViewController*)self);
 }
 
 %end

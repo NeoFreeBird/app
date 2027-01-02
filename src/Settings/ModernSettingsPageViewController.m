@@ -153,6 +153,19 @@
     return entry[@"subtitleDefault"];
 }
 
+- (NSString*)subtitleForEntry:(NSDictionary*)entry {
+    NSString* prefKey = entry[@"prefKeyForSubtitle"];
+    if (!prefKey) return @"";
+
+    NSString* defaultSubtitle = [self defaultSubtitleForEntry:entry];
+    NSString* subtitle = [[NSUserDefaults standardUserDefaults] objectForKey:prefKey] ?: defaultSubtitle;
+    if ([entry[@"isSecure"] boolValue] && subtitle.length > 0 &&
+        ![subtitle isEqualToString:defaultSubtitle]) {
+        return @"••••••••••••••••";
+    }
+    return subtitle;
+}
+
 - (UITableViewCell*)tableView:(UITableView*)tableView
         cellForRowAtIndexPath:(NSIndexPath*)indexPath {
     NSDictionary* toggleData = self.visibleToggles[indexPath.row];
@@ -162,34 +175,14 @@
             [tableView dequeueReusableCellWithIdentifier:@"CompactButtonCell"
                                             forIndexPath:indexPath];
         NSString* title = [self localizedTitleForEntry:toggleData];
-        NSString* subtitle = @"";
-        NSString* prefKey = toggleData[@"prefKeyForSubtitle"];
-        if (prefKey) {
-            NSString* defaultSubtitle = [self defaultSubtitleForEntry:toggleData];
-            subtitle = [[NSUserDefaults standardUserDefaults] objectForKey:prefKey] ?: defaultSubtitle;
-            if ([toggleData[@"isSecure"] boolValue] && subtitle.length > 0 &&
-                ![subtitle isEqualToString:defaultSubtitle]) {
-                subtitle = @"••••••••••••••••";
-            }
-        }
-        [cell configureWithTitle:title subtitle:subtitle];
+        [cell configureWithTitle:title subtitle:[self subtitleForEntry:toggleData]];
         return cell;
     } else if ([type isEqualToString:@"button"]) {
         ModernSettingsTableViewCell* cell = [tableView dequeueReusableCellWithIdentifier:@"ButtonCell"
                                                                             forIndexPath:indexPath];
         NSString* title = [self localizedTitleForEntry:toggleData];
-        NSString* subtitle = @"";
-        NSString* prefKey = toggleData[@"prefKeyForSubtitle"];
-        if (prefKey) {
-            NSString* defaultSubtitle = [self defaultSubtitleForEntry:toggleData];
-            subtitle = [[NSUserDefaults standardUserDefaults] objectForKey:prefKey] ?: defaultSubtitle;
-            if ([toggleData[@"isSecure"] boolValue] && subtitle.length > 0 &&
-                ![subtitle isEqualToString:defaultSubtitle]) {
-                subtitle = @"••••••••••••••••";
-            }
-        }
         NSString* iconName = toggleData[@"icon"];
-        [cell configureWithTitle:title subtitle:subtitle iconName:iconName];
+        [cell configureWithTitle:title subtitle:[self subtitleForEntry:toggleData] iconName:iconName];
         cell.lastInSection =
             indexPath.row == [tableView numberOfRowsInSection:indexPath.section] - 1;
         return cell;

@@ -242,11 +242,13 @@ extern void BHTDimSettingDidChange(BOOL enabled);
     NSString* fontFamily =
         viewController.selectedFontDescriptor.fontAttributes[UIFontDescriptorFamilyAttribute];
     NSString* fontType = objc_getAssociatedObject(viewController, @"fontType");
-    if ([fontType isEqualToString:@"bold"]) {
-        [[NSUserDefaults standardUserDefaults] setObject:fontName forKey:@"bhtwitter_font_2"];
-    } else {
-        [[NSUserDefaults standardUserDefaults] setObject:fontFamily forKey:@"bhtwitter_font_1"];
+    BOOL isBold = [fontType isEqualToString:@"bold"];
+    NSString* selection = isBold ? fontName : (fontFamily ?: fontName);
+    if (selection.length == 0) {
+        return;
     }
+    [[NSUserDefaults standardUserDefaults] setObject:selection
+                                              forKey:isBold ? @"bhtwitter_font_2" : @"bhtwitter_font_1"];
     [self updateVisibleToggles];
     [self.tableView reloadData];
     [viewController.navigationController popViewControllerAnimated:YES];

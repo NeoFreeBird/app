@@ -50,6 +50,8 @@
 "HIDE_WHO_TO_FOLLOW_DETAIL" = "フォロー候補として表示されるアカウントを非表示にします。";
 "HIDE_TIMELINE_PROMPTS_TITLE" = "タイムラインの案内を非表示";
 "HIDE_TIMELINE_PROMPTS_DETAIL" = "「連絡先を追加」などの案内バナーを非表示にします。";
+"DEFAULT_FOLLOWING_TITLE" = "「フォロー中」をデフォルト表示";
+"DEFAULT_FOLLOWING_DETAIL" = "アプリを開いたときに「おすすめ」ではなく、常に「フォロー中」を表示します。";
 "HIDE_VIDEOS_FOR_YOU_TITLE" = "「おすすめ動画」を非表示";
 "HIDE_VIDEOS_FOR_YOU_DETAIL" = "タイムライン上の「おすすめ動画」セクションを非表示にします。";
 "HIDE_SPACES_TITLE" = "スペースを非表示";
@@ -97,7 +99,7 @@
 "DOWNLOAD_VIDEOS_TITLE" = "メディアをダウンロード";
 "DOWNLOAD_VIDEOS_DETAIL" = "ポストに含まれる動画やGIFを直接保存できます。";
 "DOWNLOAD_HIGHEST_QUALITY_TITLE" = "常に最高画質でダウンロード";
-"DOWNLOAD_HIGHEST_QUALITY_DETAIL" = "画質の選択画面をスキップして、最高画質のMP4をすぐに保存します。";
+"DOWNLOAD_HIGHEST_QUALITY_DETAIL" = "画質の選択画面をスキップして、最高画質のMP4か、その音声だけをダウンロードするか選べます。";
 "DOWNLOAD_ALL_VIDEOS_TITLE" = "すべての動画をダウンロード";
 "DOWNLOAD_ALL_VIDEOS_DETAIL" = "ポスト内のすべての動画をダウンロードするオプションを追加します。";
 "DIRECT_SAVE_TITLE" = "写真アプリに保存";
@@ -299,6 +301,8 @@
 "FETCHING_PROGRESS_TITLE" = "少々お待ちください…";
 "DOWNLOAD_AS_GIF_OPTION_TITLE" = "GIFとしてダウンロード";
 "DOWNLOAD_AS_MP4_OPTION_TITLE" = "MP4としてダウンロード";
+"DOWNLOAD_VIDEO_OPTION_TITLE" = "動画をダウンロード";
+"DOWNLOAD_AUDIO_OPTION_TITLE" = "音声をダウンロード";
 "DOWNLOAD_ALL_VIDEOS_OPTION_TITLE" = "すべての動画をダウンロード";
 "APP_ICON_SETTINGS_MAC_ALERT_TITLE" = "アイコンの変更に失敗しました";
 "APP_ICON_SETTINGS_MAC_ALERT_MESSAGE" = "macOSではアイコンを変更できません。これはApple社の制限によるものです。";

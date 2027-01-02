@@ -23,27 +23,21 @@
     %orig;
 }
 
+- (BOOL)gestureRecognizerShouldBegin:(UIGestureRecognizer*)gesture {
+    if ([gesture isKindOfClass:UIPanGestureRecognizer.class]) {
+        RemovePromotedImmersiveCards(self);
+    }
+    return %orig;
+}
+
 %end
 
-%hook TNLResponseInfo
+%hook _TtC14T1TwitterSwift28ImmersiveTimelineCoordinator
 
-- (instancetype)initWithFinalURLRequest:(NSURLRequest*)request
-                            URLResponse:(NSURLResponse*)response
-                                 source:(NSInteger)source
-                                   data:(NSData*)data
-                     temporarySavedFile:(id)temporarySavedFile {
-    if ([BHTSettings boolForKey:@"hide_promoted"] && data &&
-        IsImmersiveTimelineURL(request.URL)) {
-        id json = [NSJSONSerialization JSONObjectWithData:data options:0 error:nil];
-        BOOL removed = NO;
-        id filtered = json ? RemovePromotedEntries(json, &removed) : nil;
-        if (removed) {
-            data = [NSJSONSerialization dataWithJSONObject:filtered options:0 error:nil]
-                       ?: data;
-        }
+- (void)googleAdManagerDidCacheAdWithNotification:(NSNotification*)notification {
+    if (![BHTSettings boolForKey:@"hide_promoted"]) {
+        %orig;
     }
-
-    return %orig(request, response, source, data, temporarySavedFile);
 }
 
 %end

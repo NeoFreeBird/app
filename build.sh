@@ -2,7 +2,7 @@
 set -Eeuo pipefail
 
 # NeoFreeBird builder with required flags.
-# Usage: build.sh [--sideloaded | --rootless | --trollstore | --rootfull]
+# Usage: build.sh [--sideloaded | --rootless | --trollstore | --rootfull] [--no-sideload-fix]
 
 is_tty=0
 if [[ -t 1 ]]; then is_tty=1; fi
@@ -56,16 +56,17 @@ die() { err "$1"; exit 1; }
 
 usage() {
   cat <<EOF
-Usage: $(basename "$0") [--sideloaded | --rootless | --trollstore | --rootfull]
-TL;DR: You need to select one flag to build NeoFreeBird.
+Usage: $(basename "$0") [--sideloaded | --rootless | --trollstore | --rootfull] [--no-sideload-fix]
+TL;DR: You need to select one build mode to build NeoFreeBird.
 
-Flags (required):
+Build modes (choose one):
   --sideloaded   Compile NeoFreeBird as a .ipa so you can sideload it with AltStore, Sideloadly or similar.
   --rootless     Compile NeoFreeBird as a .deb file that does not require a jailbreak.
   --trollstore   Compile NeoFreeBird as a .tipa so you can install it using TrollStore.
   --rootfull     Compile NeoFreeBird as a .deb file that requires a jailbreak.
 
 Options:
+  --no-sideload-fix  Skip building and injecting zxPluginsInject (--sideloaded only).
   -h, --help     Show this help
 
 Branding (name/icons) is applied separately with rebrand.sh on a built IPA.
@@ -80,6 +81,7 @@ require_cmd make
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 MODE=""
+NO_SIDELOAD_FIX=0
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
@@ -98,6 +100,9 @@ while [[ $# -gt 0 ]]; do
     --rootfull)
       [[ -n "$MODE" ]] && die "Multiple flags provided. Choose one."
       MODE="rootfull"; shift
+      ;;
+    --no-sideload-fix)
+      NO_SIDELOAD_FIX=1; shift
       ;;
     -h|--help)
       usage; exit 0
@@ -120,6 +125,10 @@ if [[ -z "$MODE" ]]; then
   exit 2
 fi
 
+if [[ "$NO_SIDELOAD_FIX" == 1 && "$MODE" != "sideloaded" ]]; then
+  die "--no-sideload-fix requires --sideloaded."
+fi
+
 clean_tree() {
   if [[ -d .theos ]]; then rm -rf .theos; fi
   if [[ -f Makefile ]]; then make clean || true; fi
@@ -136,7 +145,14 @@ case "$MODE" in
   sideloaded)
     say "Preparing to compile NeoFreeBird. Argument added: --sideloaded."
     clean_tree
-    make SIDELOADED=1
+    dylibs=(.theos/obj/debug/libbhFLEX.dylib)
+    if [[ "$NO_SIDELOAD_FIX" == 1 ]]; then
+      say "Skipping zxPluginsInject."
+      make SIDELOADED=1 NO_SIDELOAD_FIX=1
+    else
+      dylibs=(.theos/obj/debug/zxPluginsInject.dylib "${dylibs[@]}")
+      make SIDELOADED=1
+    fi
     if [[ $? -ne 0 ]]; then
       die "An error occurred when building."
     fi
@@ -144,7 +160,7 @@ case "$MODE" in
       say "Building the IPA."
       if command -v cyan >/dev/null 2>&1; then
         cyan -i packages/com.atebits.Tweetie2.ipa -o packages/NeoFreeBird-sideloaded --ignore-encrypted \
-          -uwf .theos/obj/debug/zxPluginsInject.dylib .theos/obj/debug/libbhFLEX.dylib \
+          -uwf "${dylibs[@]}" \
           .theos/obj/debug/BHTwitter.dylib layout/Library/Application\ Support/BHT/BHTwitter.bundle \
           .theos/obj/debug/CallessKit.dylib
         say "Injecting OpenTwitterSafariExtension.appex into the IPA."  

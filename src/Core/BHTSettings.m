@@ -91,8 +91,14 @@ static NSDictionary<NSString*, NSDictionary*>* BHTSettingsPages(void) {
                       @"default": @YES},
                     @{@"key": @"hide_timeline_prompts",
                       @"default": @YES},
-                    @{@"key": @"default_following",
+                    @{@"key": @"hide_timeline_composer",
                       @"default": @YES},
+                    @{@"key": @"keep_home_tab_bar_compact",
+                      @"default": @YES},
+                    @{@"key": @"default_following",
+                      @"default": @NO},
+                    @{@"key": @"hide_for_you",
+                      @"default": @NO},
                     @{@"key": @"hide_videos_for_you",
                       @"default": @NO},
                     @{@"key": @"hide_spaces",
@@ -105,6 +111,8 @@ static NSDictionary<NSString*, NSDictionary*>* BHTSettingsPages(void) {
                       @"parentKey": @"show_quote_numbers",
                       @"default": @NO},
                     @{@"key": @"hide_blocked_retweets",
+                      @"default": @NO},
+                    @{@"key": @"hide_quick_compose",
                       @"default": @NO},
                     @{@"key": @"hide_tweet_button",
                       @"default": @NO},
@@ -162,6 +170,11 @@ static NSDictionary<NSString*, NSDictionary*>* BHTSettingsPages(void) {
                         @"type": @"toggle"
                     },
                     @{
+                        @"key": @"hide_grok_bot",
+                        @"default": @YES,
+                        @"type": @"toggle"
+                    },
+                    @{
                         @"key": @"disable_auto_translate",
                         @"default": @NO,
                         @"type": @"toggle"
@@ -213,6 +226,11 @@ static NSDictionary<NSString*, NSDictionary*>* BHTSettingsPages(void) {
                         @"type": @"toggle"
                     },
                     @{
+                        @"key": @"mute_fullscreen_videos",
+                        @"default": @NO,
+                        @"type": @"toggle"
+                    },
+                    @{
                         @"key": @"disable_double_tap_like",
                         @"default": @NO,
                         @"type": @"toggle"
@@ -245,6 +263,21 @@ static NSDictionary<NSString*, NSDictionary*>* BHTSettingsPages(void) {
                         @"key": @"copy_profile_info",
                         @"default": @NO,
                         @"type": @"toggle"
+                    },
+                    @{
+                        @"key": @"profile_date_style",
+                        @"default": @0,
+                        @"type": @"compactButton",
+                        @"titleKey": @"ACCOUNT_CREATION_DATE_FORMAT_TITLE",
+                        @"action": @"showProfileFormatPicker:",
+                        @"parentKey": @"copy_profile_info"
+                    },
+                    @{
+                        @"key": @"profile_time_format",
+                        @"type": @"compactButton",
+                        @"titleKey": @"ACCOUNT_CREATION_DATE_TIME_FORMAT_TITLE",
+                        @"action": @"showProfileFormatPicker:",
+                        @"parentKey": @"copy_profile_info"
                     },
                     @{
                         @"key": @"fast_block",
@@ -421,6 +454,9 @@ static NSDictionary<NSString*, NSDictionary*>* BHTSettingsPages(void) {
                 @"subtitleKey": @"MODERN_SETTINGS_SEARCH_SUBTITLE",
                 @"settings": @[
                     @{@"key": @"no_history",
+                      @"default": @NO,
+                      @"type": @"toggle"},
+                    @{@"key": @"default_latest_search",
                       @"default": @NO,
                       @"type": @"toggle"},
                     @{@"key": @"hide_trends",
