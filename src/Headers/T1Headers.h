@@ -120,18 +120,6 @@
 - (void)recalculateVisiblePanels;
 @end
 
-#pragma mark - Settings
-
-// T1GenericSettingsViewController backs the 12.3 "settings revamp" root and its
-// sub-pages; T1SettingsViewController is the legacy fallback root.
-@interface T1GenericSettingsViewController : TFNItemsDataViewController
-@property (nonatomic, strong) TFNTwitterAccount* account;
-@end
-
-@interface T1SettingsViewController : TFNItemsDataViewController
-@property (nonatomic, strong) TFNTwitterAccount* account;
-@end
-
 #pragma mark - Profile
 
 @interface T1ProfileUserViewModel : NSObject

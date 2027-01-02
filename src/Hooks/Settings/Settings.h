@@ -1,9 +1,9 @@
 #import "../HookHelpers.h"
 
-static const void* SettingsEntryKey = &SettingsEntryKey;
-static const void* SettingsRootKey = &SettingsRootKey;
+static const void* SettingsRowKey = &SettingsRowKey;
 static const void* SettingsGestureKey = &SettingsGestureKey;
 
-void insertNeoFreeBirdSettingsIfRoot(TFNItemsDataViewController* settingsVC);
-NSArray* sectionsWithNeoFreeBirdEntry(TFNItemsDataViewController* settingsVC,
-                                      NSArray* sections);
+UIViewController* NeoFreeBirdSettingsForCurrentAccount(void);
+
+// Puts the NeoFreeBird row on top of X's settings, and keeps it in shape.
+void UpdateNeoFreeBirdSettingsRow(UIViewController* settings);
