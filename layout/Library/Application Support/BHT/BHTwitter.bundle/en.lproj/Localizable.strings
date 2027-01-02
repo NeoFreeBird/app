@@ -36,6 +36,8 @@
 "RESTORE_TAB_LABELS_DETAIL" = "Show labels under icons in the tab bar.";
 "ENABLE_DIM_THEME_TITLE" = "Enable dim theme";
 "ENABLE_DIM_THEME_DETAIL" = "Uses Twitter's removed dim theme instead of the black theme when dark mode is on.";
+"KEEP_BLUE_VERIFIED_TITLE" = "Keep verified badges blue";
+"KEEP_BLUE_VERIFIED_DETAIL" = "Keeps the verified checkmark in X's blue when you use a custom theme color. Reopen the app to apply.";
 "CUSTOM_FONTS_TITLE" = "Custom fonts";
 "CUSTOM_FONTS_DETAIL" = "Select a custom font for Twitter.";
 "REGULAR_FONTS_PICKER_OPTION_TITLE" = "Choose a font";

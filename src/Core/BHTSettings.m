@@ -61,6 +61,8 @@ static NSDictionary<NSString*, NSDictionary*>* BHTSettingsPages(void) {
                       @"default": @NO},
                     @{@"key": @"enable_dim_theme",
                       @"default": @NO},
+                    @{@"key": @"keep_blue_verified",
+                      @"default": @YES},
                     @{@"key": @"custom_fonts",
                       @"default": @NO},
                     @{
